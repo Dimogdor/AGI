@@ -44,153 +44,89 @@ function m1Text(g, s, x, y, px, col, maxW){
 // libellés dessinés dans les planches (non prononcés)
 const M1_PL = { hospital:{fr:"HÔPITAL", en:"HOSPITAL", es:"HOSPITAL", de:"KRANKENHAUS", it:"OSPEDALE", pt:"HOSPITAL", ru:"БОЛЬНИЦА", zh:"医院", ar:"مستشفى"} };
 const M1_PLATES = {
-  // P1 · Le robinet : un évier, un robinet, le compteur « intelligent »
-  tap(g, w, h, t){ plateBase(g, w, h);
-    const n = clamp(t/1.6, 0, 1), m = clamp((t-0.5)/1.2, 0, 1);
-    inkWash(g, m1R(0,0,480,270), '#8a8f98', 0.10);                                                          // lavis gris léger
-    inkWash(g, m1R(0,16,60,214), '#1f1b17', 0.10); inkHatch(g, 0, 16, 60, 214, 7, '#1f1b17', 0.16); inkLine(g, [60,16, 60,230], n, 3);   // la ligne du mur (face hachurée)
-    inkWash(g, m1R(54,70,10,24), '#1f1b17', 0.7); inkLine(g, m1R(54,70,10,24), n, 1.6);                      // la platine du robinet, vissée au mur
-    inkLine(g, [64,82, 118,82, 128,90, 128,108], n, 8);                                                      // le robinet : tuyau sorti du mur, col de cygne
-    inkLine(g, m1R(121,108,14,9), n, 2.2);                                                                   // l'embout
-    inkLine(g, [92,82, 92,68], n, 3); inkLine(g, [80,66, 104,66], n, 4);                                     // la manette en T
-    inkWash(g, [60,166, 214,166, 198,196, 60,196], '#1f1b17', 0.2); inkLine(g, [60,166, 214,166, 198,196, 60,196], n, 2.6);   // l'évier, accroché au mur, juste sous le bec
-    inkHatch(g, 64, 169, 140, 24, 6, '#1f1b17', 0.22); inkLine(g, [122,190, 136,190], n, 2);                // la bonde
-
-    // la goutte se forme au bout du bec, grossit, tremble… et ne tombe pas
-    const gk = clamp((t-0.8)/3.6, 0, 1);
-    if (gk>0){ g.fillStyle = '#1f1b17'; g.beginPath(); g.ellipse(128, 120+gk*3+gk*3.5, 1.2+gk*2.2, 1.8+gk*4.2 + Math.sin(t*5)*0.25*gk, 0, 0, 6.283); g.fill(); }
-    // le compteur
-    inkWash(g, m1R(320,70,100,100), '#3d4a5a', 0.3); inkLine(g, m1R(320,70,100,100), m, 2.6);
-    inkLine(g, m1R(334,86,72,30), m, 1.6);
-    if (m>=1){ inkWash(g, m1R(334,86,72,30), '#9db79a', 0.85);
-      m1Text(g, cT(M1_TX.pScore), 370, 106, 14, '#1b2a1c', 66);
-      m1Text(g, cT(M1_TX.pRegie), 370, 134, 8.5, '#1f1b17', 92);
-      g.fillStyle = Math.sin(t*5)>0? '#c42a1c' : 'rgba(196,42,28,0.25)'; g.beginPath(); g.arc(400, 154, 5.5, 0, 6.283); g.fill(); }
+  // P1 · Le robinet : la cuisine, l'évier sec, le tuyau qui passe par le compteur « intelligent »
+  tap(g, w, h, t){ plateOpen(g, w, h, t, 'm1tap', q => { cuisine(q, false); compteur(q, 340, 142, 0, cT(M1_TX.pScore), cT(M1_TX.pRegie)); });
+    const gk = clamp((t-0.8)/3.6, 0, 1);                                                                      // la goutte se forme, tremble… et ne tombe pas
+    if (gk>0){ g.fillStyle = '#4d7384'; g.beginPath(); g.ellipse(210, 120+gk*4, 1.2+gk*2.4, 1.8+gk*4.4+Math.sin(t*5)*0.3*gk, 0, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 0.8; g.stroke(); }
+    const on = Math.sin(t*5)>0; g.fillStyle = on? '#e23a26' : '#6a2620'; g.beginPath(); g.arc(432, 230, 5, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1; g.stroke(); if (on) halo(g, 432, 230, 30, '#e23a26', 0.5);
     plateEnd(g, w, h); },
 
-  // P2 · La rue s'éteint : les fenêtres s'éteignent de gauche à droite, la croix de l'hôpital en dernier
-  street(g, w, h, t){ plateBase(g, w, h, 'rgba(30,34,70,0.10)');
-    const B = [[20,64,150],[92,58,110],[158,66,176],[232,60,128],[300,64,160],[372,90,120]];                 // x, largeur, hauteur (le dernier : l'hôpital)
-    B.forEach(([x,bw,bh], i)=>{ const top = 230-bh, p = m1R(x, top, bw, bh), last = i===B.length-1;
-      inkWash(g, p, '#1f1b17', 0.16); inkLine(g, p, clamp(t/1.2-i*0.08, 0, 1), 1.8);
-      const cols = Math.floor((bw-8)/17), rows = last? 3 : Math.floor((bh-14)/22);
-      for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){
-        // les fenêtres s'éteignent immeuble par immeuble (0,55 s d'écart), l'hôpital en dernier
-        const off = t > 1.3 + i*0.55 + ((i*7+r*3+c*5)%5)*0.06 + (last? 0.4 : 0);
-        g.fillStyle = off? 'rgba(31,27,23,0.55)' : '#e8a53c'; g.fillRect(x+7+c*17, top+9+r*22+(last? 41 : 0), 9, 12); } });
-    // l'hôpital : enseigne « HÔPITAL » et croix VERTE sur la façade (jamais de croix rouge : emblème protégé)
-    const hx = 417, ht = 230-120, dim = t>4.8 && t<5.8;
-    g.fillStyle = '#e9dfc6'; g.fillRect(hx-38, ht+3, 76, 14); g.strokeStyle = '#1f1b17'; g.lineWidth = 1.2; g.strokeRect(hx-38, ht+3, 76, 14);
-    m1Text(g, cT(M1_PL.hospital), hx, ht+14, 10, '#1f1b17', 68);
-    g.globalAlpha = dim? 0.4 : 1; g.fillStyle = '#2f8f4e'; g.fillRect(hx-10, ht+22, 20, 20); g.fillStyle = '#f4f1e8'; g.fillRect(hx-2.5, ht+25, 5, 14); g.fillRect(hx-7, ht+29.5, 14, 5); g.globalAlpha = 1;
-    g.strokeStyle = '#1f1b17'; g.lineWidth = 1.2; g.strokeRect(hx-10, ht+22, 20, 20);
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, '#1f1b17', 0.2);
-    inkFolk(g, 126, 230, 26); inkFolk(g, 262, 230, 24); inkFolk(g, 340, 230, 27);
+  // P2 · La rue s'éteint : les fenêtres s'éteignent de gauche à droite, l'hôpital en dernier
+  street(g, w, h, t){
+    const W = M1_PLATES._win || (M1_PLATES._win = []);
+    plateOpen(g, w, h, t, 'm1street', q => { W.length = 0; ciel(q, '#2b3350', '#8a7f8c', { st:46, n:3, c:'#6f7390', ca:0.5 }); skyline(q, 176, 60, '#3a4058', 0.7, 5); skyline(q, 196, 48, '#4a4a5c', 0.8, 9);
+      const B = [[8,78,158,'#7b6f72',{ toit:'cit', lit:0 }],[88,58,112,'#8a7566',{ toit:'pente', lit:0 }],[148,72,176,'#6e7280',{ toit:'ant', lit:0 }],[222,62,126,'#87766c',{ toit:'pente', lit:0 }],[286,70,150,'#74707c',{ toit:'cit', lit:0 }],[358,104,116,'#a5a49c',{ lit:0, haut:40, r:3, c:5 }]];
+      B.forEach(([x,bw,bh,c,o],i) => { for (const r of immeuble(q, x, 214, bw, bh, c, o)) W.push([...r, i]); });
+      const hx = 402; bloc(q, inkRect(hx-37, 104, 74, 16), '#efe6cf', 1.3, { sh:0.1 }); m1Text(q, cT(M1_PL.hospital), hx, 116, 10.5, ENCRE, 68); bloc(q, inkRect(hx-13, 122, 22, 20), '#2f8f4e', 1.2, { sh:0.2 }); q.fillStyle = '#f7f3e6'; q.fillRect(hx-4.6,125,5,14); q.fillRect(hx-9,129.5,14,5);   // croix VERTE (la rouge est un emblème protégé)
+      sol(q, 214, '#5c5a68', 'pave'); aqua(q, inkRect(-4,212,488,8), '#8d8a90', { sh:0.2 }); pen(q, [0,220, 480,220], 1.2); for (const x of [120,330]){ pen(q, [x,226, x,150], 2.6); pen(q, [x,150, x+8,143, x+22,143], 2); bloc(q, [x+14,141, x+30,141, x+27,148, x+17,148], '#4b4a50', 1); } });
+    for (const [x,y,ww,wh,i] of W){ const off = t > 1.3 + i*0.55 + ((x*7+y*3)%5)*0.08 + (i===5? 0.5 : 0); if (off) continue; g.fillStyle = '#f0b24a'; g.fillRect(x+0.6, y+0.6, ww-1.2, wh-1.2); g.fillStyle = 'rgba(240,178,74,0.13)'; g.fillRect(x-4, y-4, ww+8, wh+8); }
+    plateLayer(g, 'm1streetp', q => [[92,248,44,1,'walk'],[238,256,50,2,'stand'],[262,254,46,5,'point'],[404,246,42,4,'walk']].forEach(([x,y,s,sd,p]) => { ombre(q, x+4, y, s*0.3, 4, 0.5); passant(q, x, y, s, sd, { pose:p, dir:x>400? -1 : 1 }); }));
+    if (t>5) { g.fillStyle = 'rgba(16,18,38,'+(0.28*clamp((t-5)/1.5,0,1)).toFixed(3)+')'; g.fillRect(9,8,462,254); }
     plateEnd(g, w, h); },
 
-  // P3 · Le comité : sept personnes sous une ampoule nue, quatre bras se lèvent un à un ; au tableau « GERMINAL »
-  committee(g, w, h, t){ plateBase(g, w, h);
-    const n = clamp(t/1.4, 0, 1);
-    inkWash(g, [240,46, 118,214, 362,214], '#e8a53c', 0.16);                                                 // le cône de l'ampoule
-    inkLine(g, [240,0, 240,34], n, 1.2); g.fillStyle = '#f6e3a0'; g.beginPath(); g.arc(240, 40, 6, 0, 6.283); g.fill();
-    g.strokeStyle = '#1f1b17'; g.lineWidth = 1.6; g.beginPath(); g.arc(240, 40, 6, 0, 6.283); g.stroke();
-    inkWash(g, m1R(12,70,66,60), '#2b2f2c', 0.92); inkLine(g, m1R(12,70,66,60), n, 2.2);                      // le tableau noir
-    inkLine(g, [10,134, 80,134], n, 2.4);
-    if (n>=1) m1Text(g, 'GERMINAL', 45, 104, 11, '#efe6cf', 58);
-    // sept personnes derrière la table : on ne voit que les têtes et les épaules au-dessus du plateau ; les bras se lèvent à 0,3 s d'écart
-    g.save(); g.beginPath(); g.rect(0, 0, 480, 200); g.clip();
-    const AR = [1, 0.62, 0.85, 0.5];                                                                         // hauteurs de bras variées
-    for (let i=0;i<7;i++){ const arm = [1,2,4,5].indexOf(i), up = arm>=0 && t > 1.8+arm*0.3? AR[arm] : 0;
-      inkFolk(g, 113+i*43, 200+46*0.4, 46, '#1f1b17', up); }
-    g.restore();
-    inkWash(g, m1R(70,198,340,16), '#6b5a44', 0.85); inkLine(g, [70,200, 410,200], n, 3.4);                    // la table, au premier plan
-    inkLine(g, [86,214, 86,240], n, 2.6); inkLine(g, [394,214, 394,240], n, 2.6);
-    inkLine(g, [0,242, 480,242], 1, 2); inkHatch(g, 0, 242, 480, 28, 7, '#1f1b17', 0.2);
+  // P3 · Le comité : sept personnes sous une ampoule nue, quatre bras se lèvent ; au tableau « GERMINAL »
+  committee(g, w, h, t){
+    plateOpen(g, w, h, t, 'm1committee', q => salleComite(q, 'GERMINAL'));
+    const A = [1,2,4,5]; for (let i=0;i<7;i++){ const k = A.indexOf(i), up = k<0? 0 : clamp((t-1.8-k*0.35)/0.4, 0, 1); passant(g, 84+i*52, 262, 118+((i*5)%3)*5, 20+i, { pose:k<0? 'stand' : 'arm', lever:up, dir:i<3? 1 : -1, face:true, nolegs:true }); }
+    plateLayer(g, 'm1committeeb', q => { bloc(q, [36,204, 444,204, 462,226, 18,226], '#9a7450', 2); bloc(q, inkRect(18,226,444,14), '#6e5038', 1.6); for (const x of [40,424]) bloc(q, inkRect(x,240,14,30), '#5a4230', 1.4); for (let i=0;i<4;i++) pen(q, [40+i*8,209+i*4, 440+i*3,209+i*4], 0.7, ENCRE, { a:0.3 });
+      for (const [x,y] of [[120,214],[256,218],[372,213]]) { bloc(q, [x-6,y, x-5,y-11, x+5,y-11, x+6,y], '#dcd5c2', 1); } bloc(q, [176,212, 208,210, 212,220, 180,222], '#f1e7cd', 1); bloc(q, [300,218, 332,216, 334,223, 302,225], '#f1e7cd', 1); });
     plateEnd(g, w, h); },
 
-  // P4 · La radio : la table de Sol, le poste, l'antenne et ses ondes rouges
-  radio(g, w, h, t){ plateBase(g, w, h);
-    const n = clamp(t/1.8, 0, 1);
-    inkLine(g, [30,206, 450,206], n, 3); inkHatch(g, 30, 206, 420, 30, 6);                                   // la table
-    inkWash(g, m1R(230,120,150,86), '#3d4a3a', 0.35); inkLine(g, m1R(230,120,150,86), n, 2.6);               // le poste
-    g.strokeStyle = '#1f1b17'; g.lineWidth = 2; g.beginPath(); g.arc(270, 162, 20, 0, 6.283*n); g.stroke();   // le cadran
-    for (let i=0;i<5;i++) inkLine(g, [308, 140+i*10, 366, 140+i*10], n, 1.2);                                // la grille
-    inkLine(g, [372,120, 394,58], n, 1.8);                                                                   // l'antenne
-    for (let i=0;i<3;i++){ const r = (t*0.6+i/3)%1; g.strokeStyle = 'rgba(196,42,28,'+(0.7*(1-r)).toFixed(3)+')'; g.lineWidth = 1.8;
-      g.beginPath(); g.arc(394, 58, 6+r*46, -2.5, -0.3); g.stroke(); }                                       // les ondes rouges
-    inkWash(g, m1R(96,184,96,22), '#1f1b17', 0.08); inkLine(g, m1R(96,184,96,22), n, 1.8); inkLine(g, [144,184, 144,206], n, 1.2);   // le carnet ouvert
-    for (let i=0;i<3;i++){ inkLine(g, [102,191+i*5, 138,191+i*5], n, 0.9); inkLine(g, [150,191+i*5, 186,191+i*5], n, 0.9); }
-    inkLine(g, [118,176, 160,168], n, 3, '#c42a1c');                                                         // le crayon rouge
-    inkWash(g, [66,92, 78,92, 190,206, 40,206], '#e8a53c', 0.16);                                            // le cône de la lampe
-    inkLine(g, [60,206, 60,122, 84,96], n, 2.4); inkWash(g, [70,86, 108,92, 100,106, 66,100], '#1f1b17', 0.7);   // la lampe d'architecte (pied, bras, abat-jour)
-    inkLine(g, [46,206, 74,206], n, 3);
+  // P4 · La radio : Sol à sa table, le poste, le casque de pompier sur l'étagère, l'antenne par la fenêtre
+  radio(g, w, h, t){
+    plateOpen(g, w, h, t, 'm1radio', q => { aqua(q, inkRect(0,0,480,270), '#5d5a5a', { sh:0.3 }); for (let x=0;x<480;x+=40) pen(q, [x,0, x,200], 0.7, ENCRE, { a:0.22 });
+      bloc(q, inkRect(318,22,120,98), '#26304a', 2); q.save(); q.beginPath(); q.rect(319,23,118,96); q.clip(); skyline(q, 118, 34, '#161c2e', 0.95, 3); q.restore(); for (let i=0;i<9;i++){ q.fillStyle = '#f0e6c4'; q.beginPath(); q.arc(324+inkR()*108, 28+inkR()*40, 0.9, 0, 6.283); q.fill(); } pen(q, [318,22, 438,22, 438,120, 318,120], 2.4, ENCRE, { f:true }); pen(q, [378,22, 378,120], 2); bloc(q, inkRect(312,120,132,6), '#8a6a4a', 1.3);
+      bloc(q, inkRect(34,74,122,6), '#8a6a4a', 1.4); bloc(q, [52,74, 56,54, 72,42, 92,42, 104,56, 110,74], '#b8402e', 1.6, { s:false }); pen(q, [80,42, 82,72], 2, '#e8c15a'); bloc(q, [46,75, 116,75, 112,69, 50,69], '#8f2f22', 1.2); for (let i=0;i<4;i++) bloc(q, inkRect(122+i*8,50+(i%2)*3,7,24-(i%2)*3), ['#5a6b80','#8a5a3a','#6b7a52','#8a7a5a'][i], 1);   // le casque des pompiers, les livres
+      bloc(q, inkRect(-6,206,492,12), '#8a6446', 1.8); bloc(q, inkRect(-6,218,492,60), '#5c4230', 1.4); const b = lampeBureau(q, 60, 206, 92, 1); halo(q, b.x, b.y, 170, '#ffd58a', 0.5); cone(q, b.x, b.y, 40, 214, 206, '#ffe2a0', 0.4);
+      const a = posteRadio(q, 246, 206, 132, { noant:false }); pen(q, [a.x,a.y, 396,60, 420,40], 0.9, ENCRE, { s:true, a:0.7 }); });
+    inkSeed(3); solPerso(g, 172, 312, 214, { pose:'hold', radio:true, nolegs:true });
+    plateLayer(g, 'm1radiob', q => { bloc(q, inkRect(-6,206,492,12), '#8a6446', 1.8); bloc(q, inkRect(-6,218,492,60), '#5c4230', 1.4); for (let i=0;i<5;i++) pen(q, [i*110,222, i*110+60,224], 0.7, ENCRE, { a:0.4 }); lampeBureau(q, 60, 208, 92, 1); posteRadio(q, 252, 208, 132, { noant:true });
+      bloc(q, [96,214, 100,205, 158,204, 168,213], '#f1e7cd', 1.2); pen(q, [130,204, 132,214], 1); crayon(q, 178, 212, 34, -0.08); bloc(q, [404,208, 406,192, 422,192, 424,208], '#d9d2c0', 1.2); });
+    ondes(g, 382, 48, t, '#e0563f'); const on = Math.sin(t*4)>0; g.fillStyle = on? '#f0b24a' : '#6a4a20'; g.beginPath(); g.arc(268, 194, 3, 0, 6.283); g.fill();
     plateEnd(g, w, h); },
 
-  // P5 · Halvard : la rue vue de la Fraternelle ; la foule et le drapeau rouge avancent vers le hangar
-  halvard(g, w, h, t){ plateBase(g, w, h, 'rgba(30,34,70,0.12)');
-    inkWash(g, m1R(300,96,170,134), '#1f1b17', 0.5); inkLine(g, m1R(300,96,170,134), 1, 2.4);                // le hangar
-    m1Text(g, 'HALVARD', 385, 140, 15, '#e9dfc6', 120);                                                      // l'enseigne
-    // une seule ligne de barbelés ondulée sur le toit, avec un petit x tous les 8 px
-    { const pts = []; for (let x=296; x<=474; x+=2) pts.push(x, 92+Math.sin(x*0.22)*2.6); inkLine(g, pts, 1, 1.4);
-      g.strokeStyle = '#1f1b17'; g.lineWidth = 1.2; g.lineCap = 'round';
-      for (let x=300; x<=470; x+=8){ const y = 92+Math.sin(x*0.22)*2.6; g.beginPath(); g.moveTo(x-2.5,y-2.5); g.lineTo(x+2.5,y+2.5); g.moveTo(x+2.5,y-2.5); g.lineTo(x-2.5,y+2.5); g.stroke(); } }
-    // deux drones à voyant bleu, en vol stationnaire au-dessus du hangar
-    for (const [dx,dy,ph] of [[350,62,0],[430,50,1.9]]){ const by = dy+Math.sin(t*2+ph)*2.5;
-      inkDrone(g, dx, by, 26, Math.sin(t*3+ph)>-0.3? '#3aa0e0' : 'rgba(58,160,224,0.35)'); }
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, '#1f1b17', 0.2);
-    const adv = Math.min(1, t/5)*60;                                                                        // la foule avance de 60 px en 5 s
-    for (let i=0;i<11;i++) inkFolk(g, 16+i*19+adv, 232+((i*3)%3)*2, 26+((i*7)%4)*1.5, '#1f1b17', 0);
-    const fx = 16+5*19+adv+5; inkLine(g, [fx,222, fx,128], 1, 2.2); const wv = Math.sin(t*3)*3;               // le drapeau rouge, tenu haut
-    inkWash(g, [fx,128, fx+36,132+wv, fx+36,152+wv, fx,148], '#c42a1c', 0.92);
+  // P5 · Halvard : au bout de la rue, le dépôt et ses drones ; la foule et le drapeau rouge avancent
+  halvard(g, w, h, t){
+    plateOpen(g, w, h, t, 'm1halvard', q => { ciel(q, '#3a4360', '#c2a08c', { n:4, c:'#8a8296', ca:0.55 }); skyline(q, 176, 46, '#5a5468', 0.7, 21); immeuble(q, -14, 204, 74, 146, '#6f646a', { toit:'pente', lit:0.1 }); immeuble(q, 60, 204, 58, 108, '#7f6e64', { toit:'cit', lit:0.1 });
+      bloc(q, [214,206, 214,96, 470,96, 470,206], '#7a7c82', 2); for (let x=224;x<470;x+=12) pen(q, [x,98, x,204], 0.7, ENCRE, { a:0.3 }); bloc(q, [206,98, 262,74, 262,98, 318,74, 318,98, 374,74, 374,98, 430,74, 430,98, 480,76, 480,98], '#5f6066', 1.5);
+      bloc(q, inkRect(282,112,150,26), '#e4dcc6', 1.4, { sh:0.15 }); m1Text(q, 'HALVARD', 357, 131, 19, ENCRE, 138); bloc(q, inkRect(300,148,112,58), '#4d4f56', 1.6); for (let y=154;y<206;y+=7) pen(q, [302,y, 410,y], 0.8, ENCRE, { a:0.6 });
+      for (let k=0;k<2;k++){ const p = []; for (let x=206;x<=478;x+=3) p.push(x+Math.cos(x*0.5+k*3)*3, 74-6*k+Math.sin(x*0.5+k*3)*5); }
+      sol(q, 204, '#77706c', 'pave'); const f = []; for (let x=150;x<=480;x+=2) f.push(x, 168+Math.sin(x*0.55)*4); for (let x=156;x<=480;x+=27) pen(q, [x,212, x,166], 1.6); pen(q, f, 1); pen(q, [150,182, 480,182], 0.8); pen(q, [150,196, 480,196], 0.8); });
+    for (const [dx,dy,ph] of [[300,44,0],[404,34,1.9]]){ const by = dy+Math.sin(t*1.7+ph)*3; g.save(); const q = g.createLinearGradient(0,by,0,196); q.addColorStop(0,'rgba(190,225,240,0.32)'); q.addColorStop(1,'rgba(190,225,240,0)'); g.fillStyle = q; const s = Math.sin(t*0.6+ph)*26; g.beginPath(); g.moveTo(dx-2,by+6); g.lineTo(dx+2,by+6); g.lineTo(dx+30+s,200); g.lineTo(dx-30+s,200); g.fill(); g.restore(); inkDrone(g, dx, by, 38, '#8fd0ea', '#2c2f34'); }
+    const adv = Math.min(1, t/6)*34, bob = Math.abs(Math.sin(t*3))*1.2; g.save(); g.translate(adv*0.7, -bob*0.6); plateLayer(g, 'm1halvardf', q => foule(q, 18, 190, 222, 9, 48, 60, { dos:true, pose:'walk' })); g.restore();
+    drapeau(g, 118+adv, 250, 128, 62, t); g.save(); g.translate(adv, -bob); plateLayer(g, 'm1halvardg', q => { for (let i=0;i<7;i++) passant(q, 14+i*33, 264+(i%2)*5, 72+(i*5%3)*4, 80+i, { pose:i===3? 'fist' : i%2? 'walk' : 'stand', dos:true }); }); g.restore();
     plateEnd(g, w, h); },
 
-  // P6 · Le rideau de fer : le graffiti s'écrit lettre par lettre (16 signes par seconde)
-  shutter(g, w, h, t){ plateBase(g, w, h, 'rgba(120,130,140,0.12)');
-    inkWash(g, m1R(50,40,380,210), '#1f1b17', 0.14); inkLine(g, m1R(50,40,380,210), 1, 2.6);
-    for (let y=52; y<250; y+=12) inkLine(g, [56,y, 424,y], 1, 0.8);                                         // les lames
-    inkHatch(g, 51, 41, 378, 56, 6, '#1f1b17', 0.4);                                                        // la suie
-    const lines = cT(M1_TX.graffiti).split('|'); let px = 21;
-    g.font = '700 21px "Courier New",monospace'; for (const l of lines) while (px>9 && (g.font = '700 '+px+'px "Courier New",monospace', g.measureText(l).width > 346)) px -= 0.5;
-    g.fillStyle = '#c42a1c'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 '+px+'px "Courier New",monospace';
-    let left = Math.floor(t*16); lines.forEach((l, i)=>{ g.fillText(l.slice(0, Math.max(0, left)), 240, 146+i*34); left -= l.length; });
+  // P6 · Le rideau de fer du dépôt, à l'aube : le graffiti s'écrit lettre par lettre
+  shutter(g, w, h, t){
+    plateOpen(g, w, h, t, 'm1shutter', q => { aqua(q, inkRect(0,0,480,232), '#a08e80', { sh:0.3 }); for (let y=0;y<232;y+=13) for (let x=-20+(y/13%2)*14;x<480;x+=28) if (inkR()<0.6) pen(q, [x,y, x+27,y, x+27,y+12], 0.6, ENCRE, { a:0.28 });
+      bloc(q, inkRect(40,24,400,20), '#5d5f66', 1.8); m1Text(q, 'HALVARD', 240, 38, 12, '#d8cfba', 120); bloc(q, inkRect(48,44,384,188), '#b3b1a8', 2, { sh:0.25 }); for (let y=54;y<232;y+=9){ pen(q, [50,y, 430,y], 0.9, ENCRE, { a:0.45 }); pen(q, [50,y+2, 430,y+2], 0.8, '#fff6dc', { a:0.45 }); }
+      for (let i=0;i<9;i++){ halo(q, 60+inkR()*360, 46+inkR()*26, 46, '#241c18', 0.4); } bloc(q, inkRect(214,224,52,7), '#4d4f56', 1.2);
+      sol(q, 232, '#6f6862', 'pave'); bloc(q, [92,254, 90,232, 116,232, 114,254], '#8a9094', 1.4); bloc(q, inkOval(103,232,13,3.6), '#c42a1c', 1, { s:true }); pen(q, [92,234, 94,220, 112,220, 114,234], 1, ENCRE, { s:true }); pen(q, [108,230, 128,208], 3, '#8a6a4a'); aqua(q, inkOval(122,257,15,3), '#c42a1c', { s:true, op:false }); });
+    const lines = cT(M1_TX.graffiti).split('|'); let px = 27, left = Math.floor(t*16); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    for (const l of lines) while (px>9 && (g.font = '700 '+px+'px "AGI Stencil","Courier New",monospace', g.measureText(l).width > 350)) px -= 0.5;
+    lines.forEach((l, i) => { const s = l.slice(0, Math.max(0, left)); left -= l.length; if (!s) return; g.save(); g.translate(240, 128+i*46); g.rotate(-0.02); g.fillStyle = '#c42a1c'; g.fillText(s, 0, 0); g.globalAlpha = 0.5; const W2 = g.measureText(s).width/2; for (let k=0;k<4;k++){ const dx = -W2+((k*97+i*41)%100)/100*W2*2; g.fillRect(dx, 1, 1.5, Math.min(1, Math.max(0,t-2)*0.3)*(9+(k*13%14))); } g.restore(); });
     plateEnd(g, w, h); },
 
-  // P7 · L'eau revient : le robinet coule dans un verre, le compteur est arraché
-  water(g, w, h, t){ plateBase(g, w, h, 'rgba(232,165,60,0.10)');
-    const lv = clamp((t-0.9)/6.5, 0, 1)*0.72, sy = 214-lv*42;                                               // niveau de l'eau dans le verre
-    inkWash(g, m1R(0,0,480,270), '#8a8f98', 0.08);
-    inkLine(g, [60,80, 160,80, 160,122], 1, 9); inkLine(g, m1R(152,122,16,10), 1, 2.4);
-    inkLine(g, [100,80, 100,66], 1, 3); inkLine(g, [86,64, 114,64], 1, 4);
-    inkWash(g, [110,214, 270,214, 252,236, 128,236, 110,214], '#1f1b17', 0.2); inkLine(g, [110,214, 270,214, 252,236, 128,236, 110,214], 1, 2.4);
-    if (lv>0){ const q = (sy-172)/42; inkWash(g, [175-4*q, sy, 145+4*q, sy, 149, 214, 171, 214], '#6b8794', 0.75); }                  // l'eau monte
-    inkLine(g, [145,172, 175,172, 171,214, 149,214, 145,172], 1, 2);                                        // le verre
-    const tip = Math.min(sy, 132+Math.max(0, t-0.4)*300);                                                    // le filet d'eau continu
-    if (t>0.4){ const pts = []; for (let y=132; y<=tip; y+=6) pts.push(160+Math.sin(y*0.3-t*6)*1.3, y); pts.push(160, tip); if (pts.length>=4) inkLine(g, pts, 1, 2.6, '#6b8794'); }
-    // le compteur arraché : boîtier penché, écran noir, fils pendants
-    const a = -0.22, box = m1Rot(m1R(320,70,100,100), 330, 72, a), scr = m1Rot(m1R(334,86,72,30), 330, 72, a);
-    inkWash(g, box, '#3d4a5a', 0.3); inkLine(g, box, 1, 2.6); inkWash(g, scr, '#101214', 0.95); inkLine(g, scr, 1, 1.6);
-    const cr = m1Rot([346,92, 360,104, 372,98, 388,112], 330, 72, a); inkLine(g, cr, 1, 1.1, '#e9dfc6');       // l'écran fêlé
-    for (const [bx,by,ph] of [[352,170,0],[392,168,1.7]]){ const p0 = m1Rot([bx,by], 330, 72, a), pts = [];
-      for (let k=0;k<=8;k++){ const yy = p0[1]+k*(26/8)*1.7; pts.push(p0[0]+Math.sin(k*0.7+t*1.4+ph)*3+k*0.6, yy); } inkLine(g, pts, 1, 1.6); }
+  // P7 · L'eau revient : la même cuisine au soleil ; le robinet coule dans un verre, le compteur est arraché
+  water(g, w, h, t){ const lv = clamp((t-0.9)/6.5, 0, 1)*0.8;
+    plateOpen(g, w, h, t, 'm1water', q => { cuisine(q, true); for (const [x,y] of [[352,196],[372,196]]){ const p = []; for (let k=0;k<6;k++) p.push(x+Math.sin(k*1.3+x)*5, y-60+k*6); pen(q, p, 2, ENCRE, { s:true }); } compteur(q, 338, 158, 0.24, '', cT(M1_TX.pRegie), true); });
+    const sy = 196-lv*40; if (t>0.4){ const tip = Math.min(sy, 119+Math.max(0, t-0.4)*300); g.strokeStyle = '#7fb0c4'; g.lineWidth = 4.4; g.beginPath(); for (let y=119;y<=tip;y+=3) g.lineTo(210+Math.sin(y*0.3-t*7)*0.8, y); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 1.2; g.beginPath(); for (let y=119;y<=tip;y+=3) g.lineTo(209+Math.sin(y*0.3-t*7)*0.8, y); g.stroke(); }
+    if (lv>0){ const k = lv; g.fillStyle = 'rgba(105,160,184,0.72)'; g.beginPath(); g.moveTo(196-3*k,sy); g.lineTo(224+3*k,sy); g.lineTo(223,197); g.lineTo(197,197); g.closePath(); g.fill(); g.fillStyle = 'rgba(235,248,252,0.8)'; g.beginPath(); g.ellipse(210, sy, 13+3*k, 2.6, 0, 0, 6.283); g.fill(); for (let i=0;i<5;i++){ const b = (t*0.8+i*0.2)%1; g.beginPath(); g.arc(202+i*4, 194-b*(lv*36), 1.1, 0, 6.283); g.fill(); } }
+    plateLayer(g, 'm1waterb', q => { q.fillStyle = 'rgba(255,255,255,0.18)'; inkTrace(q, [192,150, 228,150, 224,198, 196,198]); q.fill(); pen(q, [192,150, 196,198, 224,198, 228,150], 1.6); pen(q, inkOval(210,150,18,3.4), 1.1, ENCRE, { s:true, f:true }); pen(q, [198,158, 200,190], 1.6, '#ffffff', { a:0.8 }); });
     plateEnd(g, w, h); },
 
-  // P8 · Le bipeur : sur la table, de nuit ; « 55 » s'affiche après 1,4 s
-  pager(g, w, h, t){ plateBase(g, w, h, 'rgba(14,16,34,0.2)');
-    inkLine(g, [10,214, 470,214], 1, 3); inkHatch(g, 10, 214, 460, 28, 6);
-    if (t>1.4) inkWash(g, [196,214, 284,214, 330,240, 150,240], '#9db79a', 0.22);                             // l'écran éclaire la table
-    inkNotebook(g, 170, 214, 290, 1);                                                                         // le carnet, à plat ; le bipeur est posé dessus
-    const pg = inkPager(g, 232, 201, 124, { led: (t>1.4 && Math.sin(t*5)>0)? '#0b6fa8' : null });
-    if (t>1.4 && Math.sin(t*5)>-0.4) m1Text(g, '55', pg.cx, pg.cy+9, 28, '#1b2a1c', pg.w-8);
-    if (t>1.4) for (let i=0;i<3;i++){ const r = (t*0.9+i/3)%1; g.strokeStyle = 'rgba(11,111,168,'+(0.8*(1-r)).toFixed(3)+')'; g.lineWidth = 2;
-      g.beginPath(); g.arc(232, pg.top+24, 78+r*46, 3.75, 5.67); g.stroke(); }                               // la vibration
+  // P8 · Le bipeur : la table de Sol, de nuit ; « 55 » s'affiche après 1,2 s
+  pager(g, w, h, t){
+    plateOpen(g, w, h, t, 'm1pager', q => { bureau(q, { lignes:6, extra:q => { tasse(q, 446, 44, 21); crayon(q, 90, 226, 96, -0.16); } }); q.fillStyle = 'rgba(18,20,48,0.42)'; q.fillRect(0,0,480,270); halo(q, 60, 20, 260, '#ffd58a', 0.4); });
+    bipeur(g, t, '55', { on:t>1.2, led:t>1.2 && Math.sin(t*5)>0, vib:t>1.2 });
     plateEnd(g, w, h); },
 
-  // P9 · La rue noire : un lampadaire éteint, cinq silhouettes qui s'éloignent vers la gauche (8 px/s)
-  dark(g, w, h, t){ plateBase(g, w, h, 'rgba(14,16,34,0.55)');
-    inkLine(g, [0,230, 480,230], 1, 2.2);
-    g.fillStyle = 'rgba(190,200,230,0.10)'; g.fillRect(0, 232, 480, 6);                                       // un reflet de pavé mouillé
-    inkLine(g, [44,230, 44,112, 66,102], 1, 2.6); inkWash(g, [58,98, 78,98, 80,104, 62,106], '#0a0a12', 0.9);   // le lampadaire éteint
-    for (let i=0;i<5;i++) inkFolk(g, 400 - i*56 - t*8, 230, 28+(i%3)*2, '#0a0a12', 0);
+  // P9 · La rue noire : réverbères morts, cinq silhouettes qui s'éloignent ; les compteurs clignotent rouge
+  dark(g, w, h, t){
+    plateOpen(g, w, h, t, 'm1dark', q => rueTanneurs(q));
+    [[30,190],[112,186],[180,190],[312,188],[376,184],[446,192]].forEach(([x,y],i) => { const on = Math.sin(t*2.2+i*1.7)>0.1; g.fillStyle = on? '#e23a26' : '#4a1c1c'; g.fillRect(x-2, y-3, 4, 5); if (on) halo(g, x, y, 13, '#e23a26', 0.55); });
+    const k = clamp(t/12, 0, 1); [[196,0],[222,1],[246,2],[272,0],[300,1]].forEach(([x,m],i) => { const s = lerp(66,40,k)*(0.92+m*0.07), px = lerp(x, 246+(x-246)*0.55, k), py = lerp(256,226,k)-m*2; ombre(g, px, py, s*0.3, 3, 0.6); perso(g, px, py, s, { pose:'walk', dos:true, dir:i%2? 1 : -1, sil:'#10121f', hat:['cap','bonnet','long','capuche','bun'][i] }); });
     plateEnd(g, w, h); },
 };
 
@@ -237,12 +173,12 @@ const M1_TX = {
   rule:{fr:"Il fait nuit. On ne voit leurs machines que dans la lumière ; nos tireurs portent moins loin dans le noir (−{n} %). Reprenez les transformateurs pour rallumer la rue. Ère I, une seule vie.",
     en:"It is night. Their machines can only be seen in the light; our shooters reach less far in the dark (−{n}%). Retake the transformers to relight the street. Era I, one life.",
     es:"Es de noche. Solo se ven sus máquinas bajo la luz; nuestros tiradores alcanzan menos en la oscuridad (−{n} %). Recuperen los transformadores para volver a encender la calle. Era I, una sola vida.",
-    de:"Es ist Nacht. Ihre Maschinen sieht man nur im Licht; unsere Schützen reichen im Dunkeln weniger weit (−{n} %). Holen Sie die Transformatoren zurück, um die Straße wieder zu erleuchten. Ära I, nur ein Leben.",
+    de:"Es ist Nacht. Ihre Maschinen sieht man nur im Licht; unsere Schützen reichen im Dunkeln weniger weit (−{n} %). Holen Sie die Transformatoren zurück, um die Straße wieder zu erleuchten. Zeitalter I, nur ein Leben.",
     it:"È notte. Le loro macchine si vedono solo nella luce; i nostri tiratori portano meno lontano al buio (−{n}%). Riprendete i trasformatori per riaccendere la strada. Era I, una sola vita.",
     pt:"É noite. Só se veem as máquinas deles na luz; os nossos atiradores alcançam menos no escuro (−{n}%). Retomem os transformadores para reacender a rua. Era I, uma só vida.",
     ru:"Ночь. Их машины видны только на свету; наши стрелки в темноте бьют ближе (−{n}%). Отбейте трансформаторы, чтобы вернуть свет на улицу. Эпоха I, одна жизнь.",
-    zh:"现在是夜晚。只有在灯光下才看得见他们的机器；我们的射手在黑暗中射程缩短（−{n}%）。夺回变压器，让街道重新亮起来。第一时代，只有一条命。",
-    ar:"الوقت ليل. لا تُرى آلاتهم إلا في الضوء، ويقلّ مدى رماتنا في العتمة (\u2066−{n}%\u2069). استعيدوا المحوّلات لتضيء الشارع من جديد. العصر الأول، وحياة واحدة."},
+    zh:"现在是夜晚。只有在灯光下才看得见他们的机器；我们的射手在黑暗中射程缩短（−{n}%）。夺回变压器，让街道重新亮起来。第一纪元，只有一条命。",
+    ar:"الوقت ليل. لا تُرى آلاتهم إلا في الضوء، ويقلّ مدى رماتنا في العتمة (\u2066−{n}%\u2069). استعيدوا المحوّلات لتضيء الشارع من جديد. الحقبة الأولى، وحياة واحدة."},
   tip1:{fr:"Ferme et marché d'abord : sans nourriture ni argent, pas d'armée. Comme en escarmouche.",
     en:"Farm and market first: no food or money, no army. Just like in skirmish.",
     es:"Primero granja y mercado: sin comida ni dinero no hay ejército. Como en escaramuza.",
@@ -395,15 +331,15 @@ const M1_TX = {
     ru:"Кнопка ОСВЕТИТЕЛЬНАЯ РАКЕТА освещает улицу там, куда вы смотрите, на четырнадцать секунд. Берегите её на трудные минуты.",
     zh:"照明弹按钮会照亮您所看的那段街道，持续十四秒。留到紧要关头再用。",
     ar:"زرّ قنبلة الإنارة يضيء الشارع حيث تنظرون، أربع عشرة ثانية. احتفظوا به للّحظات الصعبة."},
-  rEco:{fr:"Une ferme donne des vivres, un marché du métal. Les deux d'abord. Ensuite, des Émeutiers.",
-    en:"A farm gives food, a market gives metal. Both first. Then, Rioters.",
-    es:"Una granja da comida, un mercado da metal. Primero las dos. Después, Alborotadores.",
-    de:"Eine Farm liefert Nahrung, ein Markt Metall. Zuerst beides. Danach Aufrührer.",
-    it:"Una fattoria dà viveri, un mercato dà metallo. Prima entrambi. Poi, Rivoltosi.",
-    pt:"Uma fazenda dá comida, um mercado dá metal. Primeiro as duas. Depois, Amotinados.",
-    ru:"Ферма даёт еду, рынок — металл. Сначала оба. Потом — Бунтовщики.",
-    zh:"农场出粮食，市场出金属。先把两个都建好，然后再造暴动者。",
-    ar:"المزرعة تعطي الغذاء والسوق يعطي المعدن. الاثنان أولًا. ثم مثيرو الشغب."},
+  rEco:{fr:"Une ferme donne à manger, un marché rapporte de l'argent. Les deux d'abord. Ensuite, des Émeutiers.",
+    en:"A farm gives food, a market brings in money. Both first. Then, Rioters.",
+    es:"Una granja da comida, un mercado da dinero. Primero los dos. Después, Alborotadores.",
+    de:"Eine Farm liefert Nahrung, ein Markt Geld. Zuerst beides. Danach Aufrührer.",
+    it:"Una fattoria dà cibo, un mercato dà denaro. Prima entrambi. Poi, Rivoltosi.",
+    pt:"Uma fazenda dá comida, um mercado dá dinheiro. Primeiro os dois. Depois, Amotinados.",
+    ru:"Ферма даёт еду, рынок — деньги. Сначала оба. Потом — Бунтовщики.",
+    zh:"农场出粮食，市场出钱。先把两个都建好，然后再招暴动者。",
+    ar:"المزرعة تعطي الغذاء والسوق يعطي المال. الاثنان أولًا. ثم مثيرو الشغب."},
   rSeen:{fr:"Leurs robots de manutention sortent du dépôt. Ils ne savent pas se battre. Ils apprennent vite.",
     en:"Their handling robots are coming out of the depot. They can't fight. They learn fast.",
     es:"Sus robots de carga salen del depósito. No saben pelear. Aprenden rápido.",

@@ -40,3 +40,9 @@
   une armée de tireurs seuls restait plantée ; la porte de M5 acte II n'était jamais attaquée). Recalage : Couvre-feu `strikeProd` 0,5 → 0,8,
   riposte des figés 0,3 → 0,5, aura de la Singularité 6 → 5 (réglage de calibrage, comme 7 → 6 ; sans aura l'Humanité gagne ~27 points de plus),
   Normal `inc` 0,4 → 0,7, Brutal `cheat` 1,7 → 1,8. Détails : `docs/audit/FACTIONS-BALANCE.md`.
+- **2026-12 · Style visuel v1.20 (demande de l'auteur : « toutes les cinématiques belles et cohérentes, pas de dessins sans sens »)** :
+  les planches passent de l'encre seule à l'aquarelle à la plume, avec une bibliothèque d'objets et de personnages partagés
+  (`16ca-encre.js`) ; les décors en jeu reçoivent le même trait. Le décor fixe d'une planche est cuit une seule fois : on peut le
+  détailler sans coût par image. Règles : BIBLE §10.
+- **2026-12 · Noms (v1.20)** : une unité, une ère, un lieu = un seul nom par langue, partout (jeu, guide, tutoriel, campagne, boutique).
+  Les répliques déjà enregistrées ne changent pas (voix gelées), sauf une, devenue muette.

@@ -379,10 +379,8 @@ function campApplyAct(g, c, spec){
   prewarmSprites();
 }
 // carton d'acte par défaut : page de carnet, chiffre romain au pochoir
-function campActPlate(n){ return (g, w, h, t) => { plateBase(g, w, h, 'rgba(30,24,20,0.10)');
-  g.fillStyle = '#c42a1c'; g.font = '800 120px '+UI_STEN; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.globalAlpha = clamp(t/0.6, 0, 1); g.fillText(['I','II','III','IV','V','VI'][(n|0)-1] || String(n), 240, 120); g.globalAlpha = 1;
-  inkLine(g, [140,190, 340,190], clamp(t/1.2,0,1), 2.4); plateEnd(g, w, h); }; }
+function campActPlate(n){ return (g, w, h, t) => { plateOpen(g, w, h, t, 'acte'+n, q => { aqua(q, inkOval(240,118,150,84,20), '#8f8a80', { a:0.35, s:true, op:false }); plateText(q, ['I','II','III','IV','V','VI'][(n|0)-1] || String(n), 240, 118, 120, '#c42a1c'); });
+  inkSeed(5); g.save(); g.beginPath(); g.rect(0, 180, 140+200*clamp(t/1.2,0,1), 20); g.clip(); pen(g, [140,190, 340,190], 2.4); g.restore(); plateEnd(g, w, h); }; }
 function campNextAct(spec){
   const g = game, c = g && g.camp; if (!c || c.actPending || g.over) return false;
   c.actPending = true;
@@ -500,9 +498,9 @@ const CAMP_OPT = [
         campO("Deux bornes d'incendie","Both fire hydrants","Las 2 bocas de incendio","Beide Hydranten","I 2 idranti","Os 2 hidrantes","Оба гидранта","守住两个消防栓","حنفيتا الحريق"),
         campO("Finir avant l'aube","Finish before dawn","Terminar antes del alba","Vor Tagesanbruch fertig","Finire prima dell'alba","Acabar antes da aurora","Закончить до рассвета","天亮前结束","الانتهاء قبل الفجر") ],
     st:(g, c) => [ c.stLit? 1 : 0, c.stWater? 1 : 0, c.stDawn===1? 1 : (c.stDawn===0 || c.t>=M1_DAWN0)? -1 : 0 ] },
-  { l:[ campO("75 % du cortège","75% of the column","75 % del cortejo","75 % des Zugs","75% del corteo","75% do cortejo","75% колонны","保住75%的队伍","75% من الموكب"),
+  { l:[ campO("75 % du cortège","75% of the march","75 % del cortejo","75 % des Zugs","75% del corteo","75% do cortejo","75% колонны","保住75%的队伍","75% من الموكب"),
         campO("Arriver avant midi","Arrive before noon","Llegar antes de mediodía","Vor Mittag ankommen","Arrivo prima di mezzodì","Chegar antes do meio-dia","Прибыть до полудня","中午前抵达","الوصول قبل الظهر"),
-        campO("Fermer le terminal","Shut the terminal","Cerrar la terminal","Terminal abschalten","Chiudere il terminale","Fechar o terminal","Закрыть терминал","关闭终端","إغلاق المحطة") ],
+        campO("Fermer le terminal","Shut the terminal","Cerrar la terminal","Terminal abschalten","Chiudere il terminal","Fechar o terminal","Закрыть терминал","关闭码头终端","إغلاق المحطة") ],
     st:(g, c, fin) => { const o = m2Obj(c); return [ !o.a? -1 : fin? 1 : 0, !o.b? -1 : fin? 1 : 0, o.c? 1 : 0 ]; } },
   { l:[ campO("Une crue à 100 %","A 100% flood","Una crecida al 100 %","Eine Flut zu 100 %","Una piena al 100%","Uma cheia a 100%","Паводок на 100%","一次100%的洪峰","فيضان بنسبة 100%"),
         campO("Aucune perte (crues)","No losses to floods","Sin bajas por crecidas","Keine Flutverluste","Nessuna perdita (piene)","Sem perdas nas cheias","Без потерь в паводках","洪水中零损失","بلا خسائر في الفيضان"),
@@ -510,10 +508,10 @@ const CAMP_OPT = [
     st:(g, c, fin) => [ c.g1? 1 : 0, c.swept? -1 : fin? 1 : 0, c.g3? 1 : 0 ] },
   { l:[ campO("4 groupes de civils","4 groups of civilians","4 grupos de civiles","4 Zivilistengruppen","4 gruppi di civili","4 grupos de civis","4 группы жителей","带回4组平民","أربع مجموعات مدنيين"),
         campO("Les 5 braseros","All 5 braziers","Los 5 braseros","Alle 5 Feuerkörbe","I 5 bracieri","Os 5 braseiros","Все 5 жаровен","点燃5个火盆","المجامر الخمس"),
-        campO("Stopper la déneigeuse","Stop the snowplough","Parar la quitanieves","Schneepflug stoppen","Fermare lo spazzaneve","Parar o limpa-neves","Стоп снегоочистителю","拦下扫雪车","إيقاف كاسحة الثلوج") ],
+        campO("Stopper la déneigeuse","Stop the snowplough","Parar la quitanieves","Schneepflug stoppen","Fermare lo spazzaneve","Parar o limpa-neve","Стоп снегоуборщику","拦下除雪车","إيقاف كاسحة الثلوج") ],
     st:(g, c) => [ c.g1? 1 : 0, c.g2? 1 : 0, c.g3? 1 : (c.pEx>0? -1 : 0) ] },
-  { l:[ campO("Aucun sapeur perdu","No sapper lost","Ningún zapador perdido","Kein Pionier verloren","Nessun geniere perso","Nenhum sapador perdido","Без потерь сапёров","无工兵阵亡","بلا خسارة في الجنود"),
-        campO("Halles éteintes < 5 min","Halls out in under 5 min","Naves apagadas en 5 min","Hallen in unter 5 Min.","Capannoni spenti in 5'","Galpões apagados <5 min","Цеха погашены за 5 мин","5分钟内扑灭厂房","إخماد القاعات في 5 دقائق"),
+  { l:[ campO("Aucun sapeur perdu","No sapper lost","Ningún zapador perdido","Kein Pionier verloren","Nessun geniere perso","Nenhum sapador perdido","Без потерь сапёров","无工兵阵亡","دون خسارة خبير متفجرات"),
+        campO("Halles éteintes < 5 min","Halls out in under 5 min","Naves apagadas en 5 min","Hallen in unter 5 Min.","Capannoni spenti in 5'","Galpões apagados <5 min","Залы погашены за 5 мин","5分钟内关闭机房","إخماد القاعات في 5 دقائق"),
         campO("Base sans perdre de vie","Base keeps every life","Base sin perder vidas","Basis ohne Lebensverlust","Base senza perdere vite","Base sem perder vidas","База без потери жизней","基地不失一命","القاعدة بلا خسارة أرواح") ],
     st:(g, c, fin) => [ !m5Ok1(c)? -1 : fin? 1 : 0, !m5Ok2(c)? -1 : (c.hallsAt!=null? 1 : 0), !m5Ok3(c)? -1 : fin? 1 : 0 ] },
 ];
@@ -900,30 +898,33 @@ function campBriefRender(){
 }
 
 
-// carte de la région dessinée à l'encre : le trajet de Germinal, de Valmont à la citadelle
-const CAMP_PINS = [[58,96],[150,112],[236,56],[330,40],[420,84]];
+// carte de la région à l'aquarelle (géographie de la BIBLE § 2) : Valmont et son port sur l'estuaire, la vallée de l'Aube
+// et son barrage en amont, le plateau minier au nord ; la dernière bataille revient dans la plaine de Valmont
+const CAMP_PINS = [[112,76],[60,108],[392,66],[250,36],[214,102]];
 function campMap(){
   const cv = document.createElement('canvas'); cv.width = 960; cv.height = 280; cv.className = 'campMap';
   cv.style.cssText = 'width:100%;max-width:520px;display:block;margin:6px auto 10px;border:1.5px solid #1f1b17;';
-  const g = cv.getContext('2d'); g.scale(2,2); g.drawImage(cinePaper(), 0, 0, 480, 140);
-  inkWash(g, [0,140, 0,118, 60,124, 120,132, 190,128, 200,140], '#0b6fa8', 0.20);                         // l'estuaire
-  inkLine(g, [0,118, 60,124, 120,132, 190,128, 204,140], 1, 1.2, '#0b6fa8');
-  inkLine(g, [196,132, 220,96, 232,70, 240,56, 250,30, 262,8], 1, 1.4, '#0b6fa8');                         // la rivière, jusqu'au barrage
-  for (const [x,y,s] of [[250,34,16],[274,28,22],[300,22,26],[352,18,24],[380,24,18],[214,40,14]]){        // montagnes
-    inkLine(g, [x-s,y+s*0.7, x,y-s*0.5, x+s,y+s*0.7], 1, 1.3); inkHatch(g, x, y-s*0.4, s, s*1.1, 4, '#1f1b17', 0.25); }
-  for (const [x,y] of [[34,84],[46,78],[70,82],[80,92],[132,98],[166,102],[400,70],[436,72],[446,92]]){ g.fillStyle = 'rgba(31,27,23,0.55)'; g.fillRect(x, y, 7, 6+((x*7)%5)); }   // bâti
-  inkLine(g, [20,104, 110,108, 200,112, 300,104, 400,100, 470,96], 1, 0.8, 'rgba(31,27,23,0.5)');          // voie ferrée
-  for (let x=30; x<470; x+=12){ g.strokeStyle = 'rgba(31,27,23,0.4)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, 102+((x/90)|0)*0.8); g.lineTo(x, 108+((x/90)|0)*0.8); g.stroke(); }
+  const g = cv.getContext('2d'); g.scale(2,2); g.drawImage(cinePaper(), 0, 0, 480, 140); inkSeed(21);
+  aqua(g, [-4,-4, 484,-4, 484,144, 150,144, 120,128, 84,120, 40,124, -4,112], '#cbbd8e', { a:0.55, sh:0.1, op:false });                                                    // la plaine, brûlée par les étés
+  aqua(g, [150,-4, 340,-4, 330,20, 300,46, 216,50, 172,34], '#b7ab98', { a:0.6, op:false, s:true, sh:0.2 });                                                                 // le plateau minier
+  const sea = [-4,112, 40,124, 84,120, 120,128, 150,144, -4,144]; aqua(g, sea, '#5f93a8', { a:0.75, op:false, sh:0.1 }); pen(g, sea.slice(0,10), 1.2); for (let i=0;i<4;i++) pen(g, [8+i*30,132+(i%2)*5, 22+i*30,132+(i%2)*5], 0.6, '#e8f0ee', { a:0.8 });   // l'estuaire
+  for (const [w,c] of [[5,ENCRE],[3.4,'#6fa3b6']]){ g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; const R = inkSpline([452,34, 424,48, 398,60, 352,76, 306,72, 262,82, 176,92, 132,104, 96,124], true); g.beginPath(); R.forEach((q,i) => i? g.lineTo(q[0],q[1]) : g.moveTo(q[0],q[1])); g.stroke(); }   // l'Aube
+  for (const [x,y,r] of [[346,34,20],[378,28,26],[472,30,24],[440,22,30],[412,24,22]]) { bloc(g, [x-r,y+r*0.7, x-r*0.45,y-r*0.1, x,y-r*0.75, x+r*0.4,y-r*0.05, x+r,y+r*0.7], '#9a8d80', 1.1, { sh:0.8, h:4, ha:0.16 }); pen(g, [x-r*0.2,y-r*0.45, x-r*0.05,y-r*0.2, x+r*0.12,y-r*0.42], 0.7, '#f4efe2'); }
+  bloc(g, [402,56, 424,44, 456,38, 474,46, 450,58, 420,64], '#6fa3b6', 0.8, { s:true, sh:0.1 }); bloc(g, [392,52, 398,50, 412,68, 405,71], '#d6d0c0', 1);                                    // la retenue et le barrage de Sainte-Aube
+  for (const [x,y] of [[78,90],[88,84],[99,92],[110,88],[122,94],[134,86],[90,100],[104,101],[70,98],[118,103]]) { const h = 5+((x*7)%4); bloc(g, inkRect(x, y-h, 8, h), ['#c9b08e','#b9b2a6','#bd8a6c'][x%3], 0.8, { sh:0.3 }); bloc(g, [x-1.4,y-h, x+4,y-h-5, x+9.4,y-h], '#9a4a36', 0.8, { sh:0.3 }); }   // Valmont
+  grue(g, 46, 120, 20, 1); bloc(g, [14,126, 38,126, 34,131, 18,131], '#7a4a3a', 0.8); chevalement(g, 268, 46, 26); chevalement(g, 232, 48, 18); if (CAMP_SAVE.done>=4) citadelle(g, 236, 106, 13);
+  for (const [x,y] of [[170,118],[192,124],[300,104],[322,112],[356,104],[390,112],[424,100],[446,116],[270,124]]) { pen(g, [x,y, x,y-6], 0.9, '#5a4636'); pen(g, [x,y-3, x+3,y-6], 0.7, '#5a4636'); pen(g, [x,y-4, x-3,y-7], 0.7, '#5a4636'); }                      // arbres secs
+  g.strokeStyle = 'rgba(31,27,23,0.55)'; g.lineWidth = 0.9; g.beginPath(); g.moveTo(136,100); g.quadraticCurveTo(300,136, 484,88); g.stroke(); g.lineWidth = 3.4; g.setLineDash([0.8,5]); g.stroke(); g.setLineDash([]);        // la voie ferrée
   const pts = []; CAMP_PINS.forEach(p => pts.push(p[0], p[1]));
-  g.setLineDash([5,4]); inkLine(g, pts.slice(0, Math.min(5, CAMP_SAVE.done+1)*2), 1, 1.8, '#c42a1c'); g.setLineDash([]);
+  { g.setLineDash([5,4]); g.strokeStyle = '#c42a1c'; g.lineWidth = 1.8; g.beginPath(); const n = Math.min(5, CAMP_SAVE.done+1); for (let i=0;i<n;i++) i? g.lineTo(pts[i*2], pts[i*2+1]) : g.moveTo(pts[0], pts[1]); g.stroke(); g.setLineDash([]); }
   g.font = '700 8px "Courier New",monospace'; g.textAlign = 'center';
   CAMP_PINS.forEach(([x,y],i)=>{ const done = i<CAMP_SAVE.done, open = i<=CAMP_SAVE.done;
     g.strokeStyle = open? '#c42a1c' : 'rgba(31,27,23,0.45)'; g.lineWidth = 1.8; g.beginPath(); g.arc(x, y, 6, 0, 6.283); g.stroke();
     if (done){ g.beginPath(); g.moveTo(x-4,y-4); g.lineTo(x+4,y+4); g.moveTo(x+4,y-4); g.lineTo(x-4,y+4); g.stroke(); }
     else if (open){ g.fillStyle = '#c42a1c'; g.beginPath(); g.arc(x, y, 2.6, 0, 6.283); g.fill(); }
     const lab = ['I','II','III','IV','V'][i]+(open? ' · '+campWhen(CAMPAIGN[i]) : ''), hw = g.measureText(lab).width/2, lx = clamp(x, hw+4, 476-hw);   // jamais coupé au bord de la carte
-    g.lineJoin = 'round'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(238,228,200,0.92)'; g.strokeText(lab, lx, y+(i===2||i===3? -11 : 18));              // liseré de papier : lisible sur les montagnes
-    g.fillStyle = open? '#1f1b17' : 'rgba(31,27,23,0.45)'; g.fillText(lab, lx, y+(i===2||i===3? -11 : 18)); });
+    g.lineJoin = 'round'; g.lineWidth = 3.4; g.strokeStyle = 'rgba(238,228,200,0.94)'; g.strokeText(lab, lx, y+(i===0||i===3? -11 : 18));              // liseré de papier : lisible sur les montagnes
+    g.fillStyle = open? '#1f1b17' : 'rgba(31,27,23,0.45)'; g.fillText(lab, lx, y+(i===0||i===3? -11 : 18)); });
   g.strokeStyle = '#1f1b17'; g.lineWidth = 1; g.beginPath(); g.moveTo(456,22); g.lineTo(456,8); g.lineTo(452,14); g.moveTo(456,8); g.lineTo(460,14); g.stroke(); g.fillStyle = '#1f1b17'; g.fillText('N', 456, 32);
   return cv;
 }

@@ -182,20 +182,6 @@ AMB_PROFILES.rochefroide = { grp:['amb_cold','amb_fire'], f(c){ const gu = (c &&
 
 /* ---------- personnages : Anselme Wójcik, ancien porion du puits (casquette, moustache, lampe frontale éteinte) ---------- */
 CINE_WHO.anselme = { name:'ANSELME', ink:'#5a4630' };
-CINE_PORTRAITS.anselme = g => {
-  inkWash(g, [8,64, 12,50, 24,44, 40,44, 52,50, 56,64], '#4a4f58', 0.9);                          // veste
-  inkWash(g, [22,45, 32,52, 42,45, 41,41, 23,41], '#8a7a5c', 0.95);                                // cache-nez
-  g.fillStyle = '#d9b99a'; g.beginPath(); g.ellipse(32, 30, 11.5, 13, 0, 0, 6.283); g.fill();      // visage
-  g.fillStyle = '#2c3440'; g.beginPath(); g.ellipse(32, 20, 14, 8.5, 0, 3.14, 6.283); g.fill(); g.fillRect(18, 19, 28, 3);   // casquette : calotte
-  g.fillStyle = '#242a33'; g.beginPath(); g.moveTo(18,22); g.lineTo(46,22); g.lineTo(49,25); g.lineTo(21,26); g.closePath(); g.fill();   // visière
-  g.fillStyle = '#8a8f98'; g.beginPath(); g.arc(32, 14.5, 3.3, 0, 6.283); g.fill(); g.strokeStyle = '#1f1b17'; g.lineWidth = 1; g.stroke();   // lampe frontale
-  g.fillStyle = '#2a2d33'; g.beginPath(); g.arc(32, 14.5, 1.4, 0, 6.283); g.fill();                                                          // … éteinte
-  g.fillStyle = '#1f1b17'; g.fillRect(26.4,29,2,2); g.fillRect(35.6,29,2,2);
-  inkLine(g, [23,26.8, 29,25.8], 1, 1.3); inkLine(g, [35,25.8, 41,26.8], 1, 1.3);                  // sourcils
-  g.fillStyle = '#e9e6de'; g.beginPath(); g.moveTo(22,36); g.quadraticCurveTo(32,32, 42,36); g.quadraticCurveTo(37,41, 32,38); g.quadraticCurveTo(27,41, 22,36); g.fill();   // moustache
-  inkLine(g, [22,36, 32,33.4, 42,36], 1, 0.8); inkLine(g, [22,32, 24,34], 1, 0.7); inkLine(g, [42,32, 40,34], 1, 0.7);
-  inkHatch(g, 36, 24, 9, 16, 3, '#1f1b17', 0.22);
-};
 
 /* ---------- les deux bases : le relais (chevalement + salle des pendus + émetteur), Mnémosyne (monolithe lisse) ---------- */
 const m4SprRelay = () => fxSprite('M4RELAY', 250, 200, g => {
@@ -257,160 +243,85 @@ function m4DrawBase(side){
 }
 if (!drawBase.m4){ const f0 = drawBase; drawBase = function(side){ if (m4On()) m4DrawBase(side); else f0(side); }; drawBase.m4 = 1; }
 
-/* ---------- planches (repère 480×270, encre sur page de carnet) : un sujet, un trait = un objet, une couleur d'accent ---------- */
-const M4_COUR = '"Courier New",monospace', M4_RED = '#c42a1c', M4_BLUE = '#0b6fa8', M4_AMB = '#e8a53c', M4_INK0 = '#1f1b17';
-const m4R = (x, y, w, h) => [x,y, x+w,y, x+w,y+h, x,y+h, x,y];                     // contour fermé : le premier point est répété
-// texte de planche : Courier gras, réduit jusqu'à tenir dans maxW
-function m4Text(g, s, x, y, px, col, maxW, align){
-  g.fillStyle = col || M4_INK0; g.textAlign = align || 'center'; g.textBaseline = 'alphabetic';
-  let f = px; for (; f>7; f-=0.5){ g.font = '700 '+f+'px '+M4_COUR; if (!maxW || g.measureText(s).width <= maxW) break; }
-  g.fillText(s, x, y); }
-// personne assise (d = sens du regard) et enfant couché : silhouettes pleines
-function m4Sit(g, x, y, s, d, col){ g.fillStyle = col || M4_INK0;
-  g.beginPath(); g.arc(x, y-s*0.86, s*0.13, 0, 6.283); g.fill();
-  g.beginPath(); g.moveTo(x-s*0.15, y-s*0.72); g.lineTo(x+s*0.15, y-s*0.72); g.lineTo(x+s*0.12, y-s*0.3); g.lineTo(x+d*s*0.44, y-s*0.3);
-  g.lineTo(x+d*s*0.44, y); g.lineTo(x+d*s*0.32, y); g.lineTo(x+d*s*0.32, y-s*0.2); g.lineTo(x-s*0.12, y-s*0.2); g.lineTo(x-s*0.14, y); g.lineTo(x-s*0.2, y); g.closePath(); g.fill(); }
-function m4Lie(g, x, y, s, d, col){ g.fillStyle = col || M4_INK0;
-  g.beginPath(); g.arc(x+d*s*0.34, y-s*0.1, s*0.1, 0, 6.283); g.fill();
-  g.beginPath(); g.moveTo(x-d*s*0.3, y); g.lineTo(x-d*s*0.3, y-s*0.16); g.lineTo(x+d*s*0.26, y-s*0.18); g.lineTo(x+d*s*0.26, y); g.closePath(); g.fill(); }
-const m4Flakes = (g, t, n, a) => { g.fillStyle = 'rgba(31,27,23,'+(a||0.3)+')'; for (let i=0;i<n;i++){ const x = ((i*83.1 - t*14*(1+(i%3)*0.4)) % 480 + 480) % 480, y = (i*47.3 + t*17*(1+(i%4)*0.3)) % 270; g.fillRect(x, y, 1.8, 1.8); } };
-
-// une chaise vide, de face, pieds en (0,0) : dossier ajouré (montants, traverse, barreaux), assise, quatre pieds
-const m4Chair = (g, k, sc) => { g.save(); g.scale(sc, sc);
-  inkLine(g, [-8,-1, -8,-25], k, 1.5); inkLine(g, [8,-1, 8,-25], k, 1.5);                                          // pieds de devant
-  inkLine(g, [-6,-4, -6,-25], k, 1.1, '#5a5148'); inkLine(g, [6,-4, 6,-25], k, 1.1, '#5a5148');                    // pieds de derrière, plus clairs
-  inkWash(g, [-12,-27, 12,-27, 10,-23, -10,-23], M4_INK0, 0.3); inkLine(g, [-12,-27, 12,-27, 10,-23, -10,-23, -12,-27], k, 1.7);   // l'assise
-  inkLine(g, [-9,-27, -9,-72], k, 1.6); inkLine(g, [9,-27, 9,-72], k, 1.6);                                        // les montants du dossier
-  inkLine(g, [-11,-72, 11,-72], k, 3.2);                                                                           // la traverse du haut
-  inkLine(g, [-9,-35, 9,-35], k, 1.3);                                                                             // la traverse du bas
-  for (const x of [-4.5, 0, 4.5]) inkLine(g, [x,-38, x,-69], k, 1);                                                // les barreaux : le dossier est ajouré
-  g.restore(); };
-
+/* ---------- PLANCHES (repère 480×270, boîte à outils 16ca-encre.js) ---------- */
+const M4_RED = '#c42a1c';
+// fauteuil de conseil, vu de trois quarts : (x,y) pied, s taille, d = sens (vers la table)
+function m4Fauteuil(q, x, y, s, d){ pen(q, [x,y-s*.1, x,y-s*.34], s*.06, '#3a3a40'); for (const u of [-.2,0,.2]) pen(q, [x,y-s*.1, x+u*s,y], s*.045, '#3a3a40'); bloc(q, [x-d*s*.26,y-s*.36, x+d*s*.26,y-s*.36, x+d*s*.28,y-s*.46, x-d*s*.26,y-s*.46], '#4a3a36', 1.1);
+  bloc(q, [x-d*s*.22,y-s*.40, x-d*s*.32,y-s*.62, x-d*s*.36,y-s*.88, x-d*s*.27,y-s*.98, x-d*s*.13,y-s*.96, x-d*s*.07,y-s*.86, x-d*s*.05,y-s*.60, x-d*s*.08,y-s*.40], '#6a4a42', 1.3, { s:true }); pen(q, [x-d*s*.1,y-s*.62, x+d*s*.2,y-s*.62, x+d*s*.2,y-s*.46], s*.05, '#3a3a40'); }
 const M4_PLATES = {
-  // P1 · La dissolution : la table du conseil, douze chaises vides, l'écran affiche le vote puis « G·P·T v8 » ; board2 : « NOUS » en bleu
-  board(g, w, h, t, mode){ plateBase(g, w, h, 'rgba(70,92,120,0.08)');
-    const n = clamp(t/1.6, 0, 1), corp = mode==='corp', omega = mode==='omega' || (!corp && t >= 3.8);
-    inkLine(g, [0,200, 480,200], 1, 2.2); inkHatch(g, 0, 200, 480, 70, 7, M4_INK0, 0.13);                            // le pied du mur ; le sol de la salle, en hachures claires
-    inkWash(g, m4R(160,40,160,70), '#3a4a58', 0.22); inkLine(g, m4R(160,40,160,70), n, 2.4);                    // l'écran, au mur
-    for (let i=0;i<12;i++){ const u = (i-5.5)/5.5, k = clamp(t/1.8-i*0.05, 0, 1);                                  // douze chaises vides rangées derrière la table, quelques-unes de travers
-      g.save(); g.translate(240+u*170+Math.sin(i*4.1)*3, 226+(i%2)*3); g.rotate(Math.sin(i*2.3)*0.08 + (i===4||i===9? 0.1 : 0)); m4Chair(g, k, 1.12+(i%3)*0.03); g.restore(); }
-    g.save(); g.translate(240, 170); g.rotate(-0.022); g.translate(-240, -170);                                     // la table du conseil, au premier plan, légèrement de travers
-    g.fillStyle = '#d6ccb3'; g.beginPath(); g.moveTo(66,160); g.lineTo(414,160); g.lineTo(430,168); g.lineTo(50,168); g.closePath(); g.fill();   // le plateau (opaque)
-    inkLine(g, [66,160, 414,160, 430,168, 50,168, 66,160], n, 2.2);
-    g.fillStyle = '#c4b99f'; g.fillRect(50, 168, 380, 10);                                                         // la tranche, devant les chaises : opaque
-    inkWash(g, [50,168, 430,168, 430,178, 50,178], M4_INK0, 0.35); inkLine(g, [50,168, 430,168, 430,178, 50,178, 50,168], n, 2.4);
-    inkLine(g, [72,178, 72,248], n, 2.6); inkLine(g, [408,178, 408,248], n, 2.6);                                  // ses pieds
-    g.restore();
-    if (corp) m4Text(g, 'OMNICORP', 240, 96, 27, M4_INK0, 146);                                                      // intro de l'escarmouche : l'écran porte le nom de la corporation
-    else if (!omega){ const ls = cT(M4_TX.pVote).split('|'); let left = Math.floor((t-0.8)*18);
-      ls.forEach((l, i) => { if (left > 0) m4Text(g, l.slice(0, left), 240, 70+i*22, i? 13 : 14, '#1f2a33', 148); left -= l.length; }); }
-    else if (mode==='omega') m4Text(g, '« NOUS »', 240, 98, 40, '#0b6fa8', 140);                                 // A13 : le système change de nom (seconde planche)
-    else { const k = ease(clamp((t-3.8)/0.6, 0, 1)); g.globalAlpha = k; m4Text(g, 'G·P·T v8', 240, 98, 30, M4_INK0, 140); g.globalAlpha = 1; }
-    plateEnd(g, w, h); },
-  // P2 · Mnémosyne : le plateau, le monolithe au centre-droit, des pages qui dérivent de gauche à droite (40 px/s) et entrent dedans
-  mnemo(g, w, h, t){ plateBase(g, w, h, 'rgba(120,124,132,0.25)');
-    const n = clamp(t/1.6, 0, 1);
-    inkLine(g, [0,200, 100,196, 210,200, 300,200, 400,198, 480,200], 1, 2.2); inkHatch(g, 0, 200, 480, 70, 7, M4_INK0, 0.18);
-    inkWash(g, m4R(280,30,80,170), M4_INK0, 0.55); inkLine(g, m4R(280,30,80,170), n, 2.4);
-    inkLine(g, [282,34, 358,34], n, 3.2, M4_BLUE);                                                               // le liseré bleu au sommet
-    for (let i=0;i<34;i++){ const x = ((i*43.7 + t*40) % 290) - 10, fy = (i*29) % 66, y = 128 + fy + Math.sin(t*2+i)*3, a = clamp((278-x)/16, 0, 1);
-      if (a <= 0.02) continue; g.globalAlpha = a; const red = i%5===2, rot = Math.sin(i*1.7+t*1.3)*0.25;                         // C5 : de vraies pages (8×10, deux lignes d'écriture), certaines rouges (carnets)
-      g.save(); g.translate(x+4, y+5); g.rotate(rot); g.fillStyle = red? '#c42a1c' : '#fffdf4'; g.fillRect(-4, -5, 8, 10); g.strokeStyle = M4_INK0; g.lineWidth = 0.9; g.strokeRect(-4, -5, 8, 10);
-      g.strokeStyle = red? '#f4d8d0' : M4_INK0; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-2.4,-1.8); g.lineTo(2.4,-1.8); g.moveTo(-2.4,1.2); g.lineTo(1.2,1.2); g.stroke(); g.restore(); g.globalAlpha = 1; }
-    plateEnd(g, w, h); },
-  // P3 · Huit minutes : le bipeur sur une table givrée ; « 55 · 08:00 » puis « 07:59 » (le nombre suit le niveau) ; accent bleu
-  pager(g, w, h, t){ plateBase(g, w, h, 'rgba(60,66,76,0.16)');
+  // P1 · La dissolution : la salle du conseil de nuit, douze fauteuils vides, l'écran affiche le vote puis « G·P·T v8 » ; board2 : « NOUS », et la lumière de l'écran devient bleue
+  board(g, w, h, t, mode){ const omega = mode==='omega';
+    plateOpen(g, w, h, t, 'm4board', q => { aqua(q, inkRect(0,0,480,270), '#6d6660', { sh:0.45 });
+      for (const x of [26,366]) { bloc(q, inkRect(x,18,88,120), '#2f3a52', 1.8); q.save(); q.beginPath(); q.rect(x+1,19,86,118); q.clip(); skyline(q, 138, 74, '#1f2638', 0.95, x); for (let i=0;i<26;i++){ q.fillStyle = i%4? '#e8a53c' : '#8fd0ea'; q.globalAlpha = 0.75; q.fillRect(x+4+inkR()*80, 88+inkR()*46, 1.8, 2.6); } q.globalAlpha = 1; q.restore(); pen(q, [x+44,18, x+44,138], 1.6); pen(q, [x,78, x+88,78], 1.2); }   // la ville, de très haut
+      bloc(q, inkRect(136,22,208,92), '#2c2e33', 2); bloc(q, inkRect(144,30,192,76), '#c5d0cc', 1.3, { sh:0.12 }); sol(q, 150, '#5a4a44', 'planche'); pen(q, [0,150, 480,150], 1.6);
+      for (let i=0;i<6;i++){ const u = Math.pow(i/5, 1.35), y = lerp(166, 262, u), s = lerp(46, 104, u), e = lerp(66, 196, u); m4Fauteuil(q, 240-e+(i===3? -9 : 0), y, s, 1); m4Fauteuil(q, 240+e+(i===1||i===4? 10 : 0), y+(i===4? 3 : 0), s, -1); }
+      ombre(q, 240, 236, 170, 30, 0.45); bloc(q, [196,152, 284,152, 402,240, 78,240], '#8a5a3c', 2, { sh:0.25 }); bloc(q, [78,240, 402,240, 402,250, 78,250], '#5f3a28', 1.6); for (let i=0;i<9;i++) pen(q, [205+i*9,155, 108+i*34,238], 0.6, ENCRE, { a:0.25 });
+      for (let i=0;i<6;i++){ const u = Math.pow((i+0.3)/6, 1.2), y = lerp(156, 232, u), k = lerp(0.5, 1.15, u), e = lerp(36, 122, u); for (const d of [-1,1]){ const x = 240+d*e; bloc(q, [x-9*k,y-3*k, x+7*k,y-3*k, x+9*k,y+4*k, x-9*k,y+4*k], '#f1ead8', 0.8, { sh:0.1 }); bloc(q, inkOval(x-d*15*k,y,2.6*k,1.8*k), '#cfd8d6', 0.7, { s:true }); } } });   // douze ordres du jour, douze verres
+    const col = omega? '#0b6fa8' : '#1f2a33';
+    if (omega){ g.fillStyle = 'rgba(190,226,242,0.8)'; g.fillRect(146, 32, 188, 72); cone(g, 240, 106, 70, 410, 250, '#8fd0ea', 0.42+0.05*Math.sin(t*2)); plateText(g, cT(M4_TX.pNous), 240, 69, 40, col, 172); }
+    else if (t < 3.8){ let left = Math.floor((t-0.8)*18); cT(M4_TX.pVote).split('|').forEach((l,i) => { if (left>0) plateText(g, l.slice(0,left), 240, 54+i*28, i? 15 : 18, col, 178); left -= l.length; }); }
+    else { g.globalAlpha = ease(clamp((t-3.8)/0.6, 0, 1)); plateText(g, 'G·P·T v8', 240, 69, 32, col, 172); g.globalAlpha = 1; }
+    halo(g, 240, 70, 150, omega? '#8fd0ea' : '#dfe8e0', 0.22); plateEnd(g, w, h); },
+  // P2 · Mnémosyne : la tour d'archives au-dessus du bourg ; lettres, photos et carnets quittent les maisons et montent vers elle
+  mnemo(g, w, h, t){
+    plateOpen(g, w, h, t, 'm4mnemo', q => { ciel(q, '#434a5e', '#a9aeb8', { n:7, c:'#8b92a2', ca:0.6, ch:80 }); collines(q, 190, 60, '#7a8294', 0.85, 12); sol(q, 204, '#dfe3e9', 'neige'); halo(q, 356, 110, 150, '#8fd0ea', 0.4);
+      ombre(q, 372, 222, 90, 10, 0.5); bloc(q, [306,222, 312,20, 402,20, 408,222], '#33353f', 2.2, { sh:0.7, h:6, ha:0.2 }); bloc(q, [402,20, 408,222, 430,214, 420,28], '#23252d', 1.6); bloc(q, [300,226, 304,212, 412,212, 434,206, 438,220, 414,228], '#dfe3e9', 1.2, { sh:0.15 });
+      for (let k=0;k<8;k++){ const y = 38+k*22; bloc(q, inkRect(318,y,78,7), '#9fdcf6', 0.9, { sh:0 }); halo(q, 357, y+3, 44, '#8fd0ea', 0.35); }
+      chevalement(q, 236, 208, 76, { neige:true, col:'#4a464e' }); for (const [x,ww,hh,c] of [[8,64,54,'#7a5a50'],[78,56,44,'#8a6a58'],[140,54,50,'#6f5650']]){ bloc(q, inkRect(x,214-hh,ww,hh), c, 1.5); bloc(q, [x-5,216-hh, x+ww/2,192-hh, x+ww+5,216-hh], '#eceff3', 1.4, { sh:0.12 }); bloc(q, inkRect(x+10,228-hh,12,13), '#e8a53c', 1); bloc(q, inkRect(x+ww-24,228-hh,12,13), '#e8a53c', 1); bloc(q, inkRect(x+ww/2-6,192,12,22), '#4a3a34', 1); } });
+    for (let i=0;i<30;i++){ const k = (t*0.085+i/30)%1, x0 = 22+((i*53)%166), x = lerp(x0, 352, k*k*(1.6-0.6*k)), y = lerp(172, 40+((i*29)%130), k)-Math.sin(k*3.14)*46+Math.sin(t*1.7+i)*3, s = 1-0.45*k, a = Math.min(1, k*8, (1-k)*9); if (a<=0.02) continue;
+      g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(Math.sin(i*1.7+t*1.1)*0.5); g.scale(s, s); const ty = i%5; g.fillStyle = ty===2? '#c42a1c' : ty===4? '#cbbf9e' : '#fbf6e6'; g.fillRect(-7, -9, 14, 18); g.strokeStyle = ENCRE; g.lineWidth = 1.1; g.strokeRect(-7, -9, 14, 18);
+      if (ty===4){ g.fillStyle = '#6a7686'; g.fillRect(-5, -7, 10, 10); g.fillStyle = '#e2c4a2'; g.beginPath(); g.arc(0, -2, 2.6, 0, 6.283); g.fill(); g.fillRect(-3, 0.6, 6, 2.6); } else { g.strokeStyle = ty===2? '#f4d8d0' : '#5a5a6a'; g.lineWidth = 1; for (let l=0;l<4;l++){ g.beginPath(); g.moveTo(-4.6, -5+l*3.4); g.lineTo(l===3? 1 : 4.6, -5+l*3.4); g.stroke(); } } g.restore(); }   // lettres, carnets rouges, photos
+    particules(g, t, 40, 'rgba(255,255,255,0.85)', 22, 16, 1.5); plateEnd(g, w, h); },
+  // P3 · Huit minutes : la même table, givrée ; une lampe de mineur à la place de la tasse ; « 55 / 08:00 » puis « 07:59 » (le nombre suit le niveau)
+  pager(g, w, h, t){
+    plateOpen(g, w, h, t, 'm4pager', q => bureau(q, { lignes:9, extra:q => { crayon(q, 82, 228, 92, -0.1); for (const [x,y,r] of [[14,14,90],[466,18,80],[20,256,84],[462,258,96],[240,6,60]]) halo(q, x, y, r, '#dfeaf4', 0.75); for (let i=0;i<34;i++){ const e = i%4, x = e===0? inkR()*480 : e===1? inkR()*480 : e===2? inkBet(8,40) : inkBet(440,472), y = e===0? inkBet(8,28) : e===1? inkBet(240,262) : inkR()*270, l = inkBet(4,9); for (let k=0;k<3;k++){ const a = k*1.047+i; pen(q, [x-Math.cos(a)*l,y-Math.sin(a)*l, x+Math.cos(a)*l,y+Math.sin(a)*l], 0.8, '#ffffff', { a:0.8 }); } } } }));
     const tot = (game && game.camp && game.camp.total) || 480, mm = s => ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+Math.round(s%60)).slice(-2);
-    const txt = '55 · '+(t < 2.2? mm(tot) : mm(tot-1));
-    inkLine(g, [10,214, 470,214], 1, 3); inkHatch(g, 10, 214, 460, 30, 6, M4_INK0, 0.28); inkHatch(g, 10, 202, 460, 12, 5, '#5a7a96', 0.4);   // la table et le givre au bord
-    if (t>1.2) inkWash(g, [196,214, 284,214, 330,240, 150,240], '#9db79a', 0.22);                                // l'écran éclaire la table
-    inkNotebook(g, 170, 214, 290, 1);                                                                             // le carnet ; le bipeur est posé dessus
-    const pg = inkPager(g, 232, 201, 124, { led: Math.sin(t*5)>0? M4_BLUE : null });
-    m4Text(g, txt, pg.cx, pg.cy+5, 15, '#1b2a1c', pg.w-8);
-    for (let i=0;i<3;i++){ const r = (t*0.9+i/3)%1; g.strokeStyle = 'rgba(11,111,168,'+(0.8*(1-r)).toFixed(3)+')'; g.lineWidth = 2;
-      g.beginPath(); g.arc(232, pg.top+24, 78+r*46, 3.75, 5.67); g.stroke(); }                                   // la vibration (accent bleu)
+    bipeur(g, t, '55|'+mm(t<2.2? tot : tot-Math.min(59, Math.floor(t-1.2))), { led:Math.sin(t*5)>0, vib:true });
+    for (let i=0;i<5;i++){ const k = (t*0.16+i/5)%1; halo(g, 60+k*46+Math.sin(t+i)*5, 262-k*56, 16+k*34, '#ffffff', 0.26*(1-k)); }                                                            // une haleine, dans le froid
     plateEnd(g, w, h); },
-  // P4 · Anselme : la façade d'un coron, une porte de cave entrouverte, Anselme dans l'embrasure avec sa lampe (seul accent ambre), trois enfants derrière
-  anselme(g, w, h, t){ plateBase(g, w, h, 'rgba(120,128,140,0.14)');
-    const n = clamp(t/1.8, 0, 1), fl = 1 + 0.12*Math.sin(t*13) + 0.07*Math.sin(t*23+1);
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, M4_INK0, 0.18);
-    const fa = [130,230, 130,104, 240,60, 350,104, 350,230, 130,230];                                             // la façade, pignon sous la neige
-    inkWash(g, fa, '#6b6258', 0.28); inkLine(g, fa, n, 2.6);
-    inkWash(g, [130,104, 240,60, 350,104, 350,112, 240,70, 130,112], '#ffffff', 0.9);                            // la neige du toit
-    inkWash(g, m4R(146,146,28,30), M4_INK0, 0.5); inkLine(g, m4R(146,146,28,30), n, 1.6);                       // deux petites fenêtres
-    inkWash(g, m4R(306,146,28,30), M4_INK0, 0.5); inkLine(g, m4R(306,146,28,30), n, 1.6);
-    inkWash(g, m4R(188,142,104,88), '#2a2018', 0.62); inkLine(g, m4R(188,142,104,88), n, 2.4);                  // la porte basse, grande ouverte sur le noir
-    const lx = 267, ly = 230-80*0.86;                                                                             // la lampe de mineur, au bout du bras
-    g.save(); g.globalCompositeOperation = 'source-over'; const gl = g.createRadialGradient(lx, ly, 2, lx, ly, 70*fl); gl.addColorStop(0, 'rgba(232,165,60,0.62)'); gl.addColorStop(1, 'rgba(232,165,60,0)');
-    g.fillStyle = gl; g.fillRect(lx-80, ly-80, 160, 160); g.restore();
-    inkWash(g, [188,142, 200,150, 200,230, 188,230], '#5a4a38', 0.8); inkLine(g, [188,142, 200,150, 200,230, 188,230, 188,142], n, 1.6);   // le battant entrouvert
-    m4Text(g, cT(M4_TX.pNo), 240, 128, 15, M4_INK0, 74);                                                          // « N° 14 »
-    for (const [cx, s] of [[212,32],[270,36],[254,28]]) inkFolk(g, cx, 230, s, '#6a5848', 0);                    // trois enfants derrière lui (plus clairs : ils sont dans l'ombre de la lampe)
-    inkFolk(g, 240, 230, 80, M4_INK0, 0.5);                                                                       // Anselme, bras levé
-    g.fillStyle = M4_INK0; g.beginPath(); g.ellipse(240, 230-80*0.86-6.5, 11.5, 5.5, 0, 3.14, 6.283); g.fill(); g.fillRect(228.5, 230-80*0.86-6.8, 23, 3);   // la casquette
-    g.fillRect(250, 230-80*0.86-4, 7, 2.4);                                                                      // sa visière
-    inkLine(g, [235,230-80*0.86+3, 240,230-80*0.86+1.4, 245,230-80*0.86+3], 1, 2.4, '#f2eee4');                  // la moustache
-    g.fillStyle = '#8a6a2a'; g.fillRect(lx-3, ly-2, 6, 8); g.fillStyle = M4_AMB; g.beginPath(); g.moveTo(lx-3, ly-2); g.quadraticCurveTo(lx+(Math.sin(t*9)*1.6), ly-11*fl, lx+3, ly-2); g.closePath(); g.fill();   // la flamme vacille
-    m4Flakes(g, t, 36, 0.28); plateEnd(g, w, h); },
-  // P5 · Le message recopié : une page de carnet lignée, le crayon rouge en travers ; deux lignes écrites à la main, une à une
-  copy(g, w, h, t){ plateBase(g, w, h, 'rgba(232,165,60,0.10)');
-    const n = clamp(t/1.4, 0, 1);
-    const pg = [96,34, 386,34, 392,236, 90,236, 96,34];
-    inkWash(g, pg, '#fffaf0', 0.9); inkLine(g, pg, n, 2.4);
-    for (let i=0;i<8;i++) inkLine(g, [106,70+i*20, 376,70+i*20], n, 0.9, 'rgba(70,90,130,0.45)');               // la page lignée
-    inkLine(g, [124,44, 124,230], n, 1.1, 'rgba(196,42,28,0.55)');                                               // la marge, à l'encre rouge
-    const l1 = cT(M4_TX.pCopy1), l2 = cT(M4_TX.pCopy2); let left = Math.floor((t-1.2)*14);                       // l'écriture s'écrit, ligne par ligne
-    const rtl = SETTINGS.lang==='ar';
-    [l1, l2].forEach((l, i) => { if (left > 0) m4Text(g, l.slice(0, left), rtl? 372 : 134, 94+i*40, 15, M4_RED, 236, rtl? 'right' : 'left'); left -= l.length+4; });
-    const pc = [330,200, 410,164, 414,170, 334,208];                                                              // le crayon rouge, posé en travers
-    inkWash(g, pc, M4_RED, 0.9); inkLine(g, pc.concat(pc.slice(0,2)), 1, 1.6);
-    inkWash(g, [410,164, 424,158, 414,170], '#e2c4a2', 0.95);
+  // P4 · Anselme : la rue des corons sous la neige, les soupiraux éclairés tout du long, la porte du 14 et sa lampe de mineur
+  anselme(g, w, h, t){ const fl = 1+0.1*Math.sin(t*13)+0.06*Math.sin(t*23+1);
+    plateOpen(g, w, h, t, 'm4anselme', q => { ciel(q, '#39425a', '#6c7488', { st:0 }); bloc(q, inkRect(-6,34,492,190), '#8a4f40', 1.8, { sh:0.45 }); for (let j=0;j<20;j++) for (let i=0;i<34;i++) if (inkR()<0.34) pen(q, [i*15+(j%2)*7,40+j*9.2, i*15+(j%2)*7+11,40+j*9.2], 0.7, '#3a1e1a', { a:0.6 }); bloc(q, [-6,38, -6,20, 486,20, 486,38], '#eef1f5', 1.6, { sh:0.12 }); for (let i=0;i<20;i++) if (inkR()<0.7){ const x = i*25+inkR()*10, l = inkBet(6,18); bloc(q, [x,38, x+5,38, x+2.4,38+l], '#dfe9f2', 0.8, { sh:0 }); }
+      for (const x of [22,112,336,426]){ bloc(q, inkRect(x,66,44,56), '#2f3a4e', 1.8); pen(q, [x+22,66, x+22,122], 1.4); pen(q, [x,94, x+44,94], 1.4); bloc(q, inkRect(x-4,120,52,7), '#eef1f5', 1.1, { sh:0.1 }); }
+      for (const x of [28,118,342,432]){ halo(q, x+16, 208, 40, '#e8a53c', 0.7); bloc(q, inkRect(x,196,34,16), '#f0b64e', 1.6, { sh:0.1 }); for (let i=1;i<4;i++) pen(q, [x+i*8.5,196, x+i*8.5,212], 1.6); }                                     // les soupiraux : on vit dans les caves
+      bloc(q, inkRect(186,76,108,150), '#d8c9ae', 2, { sh:0.3 }); bloc(q, inkRect(196,88,88,138), '#2a1c14', 1.8, { sh:0 }); halo(q, 246, 176, 74, '#e8a53c', 0.95); bloc(q, [196,88, 176,96, 176,236, 196,226], '#6a4a34', 1.6, { h:6 }); bloc(q, inkRect(216,54,48,18), '#2c4f7c', 1.3, { sh:0.15 }); plateText(q, cT(M4_TX.pNo), 240, 63.5, 12, '#f4efe0', 42);
+      for (const [x,y,s,c,ht,sk] of [[212,220,66,'#5f7f98','bonnet','#e2c4a2'],[268,221,72,'#a4553a','long','#8a5c40'],[278,224,52,'#66794e','bonnet','#c99a70']]) perso(q, x, y, s, { coat:c, hat:ht, hatc:'#7a3a30', skin:sk, dir:x<240? 1 : -1, pose:'stand' });
+      sol(q, 222, '#e6eaf0', 'neige'); pen(q, [0,223, 480,223], 1.4); aqua(q, [196,226, 284,226, 330,270, 130,270], '#f3c877', { a:0.5, op:false, sh:0 }); });
+    const a = anselmePerso(g, 238, 252, 132, { pose:'arm', dir:1 }), lx = a.hx+2, ly = a.hy+18;
+    halo(g, lx, ly, 84*fl, '#ffcf7a', 0.75); pen(g, [a.hx,a.hy-2, lx,ly-11], 1.3); bloc(g, inkRect(lx-6,ly-10,12,5), '#6a6a68', 1.1); bloc(g, inkRect(lx-5,ly-5,10,14), '#ffe6a0', 1.2, { sh:0 }); bloc(g, inkRect(lx-7,ly+9,14,8), '#b98a3a', 1.2); g.fillStyle = '#f07a24'; g.beginPath(); g.moveTo(lx-2.6, ly+7); g.quadraticCurveTo(lx+Math.sin(t*9)*2, ly-7*fl, lx+2.6, ly+7); g.closePath(); g.fill();   // la lampe de mineur
+    particules(g, t, 60, '#ffffff', 30, 12, 1.8); plateEnd(g, w, h); },
+  // P5 · Le message recopié : la même table ; le bipeur est éteint, Sol écrit ses derniers mots au crayon rouge, à la main
+  copy(g, w, h, t){
+    plateOpen(g, w, h, t, 'm4copy', q => bureau(q, { lignes:0, extra:q => { tasse(q, 446, 236, 21); crayon(q, 96, 226, 96, -0.16); } }));
+    bipeur(g, t, '', { on:false }); const L = []; for (const s of [cT(M4_TX.pCopy1), cT(M4_TX.pCopy2)]){ const m = s.split(' '); let k = 1, best = 1e9; for (let i=1;i<m.length;i++){ const d = Math.abs(m.slice(0,i).join(' ').length - m.slice(i).join(' ').length); if (d<best){ best = d; k = i; } } L.push(...(m.length>1? [m.slice(0,k).join(' '), m.slice(k).join(' ')] : [s]), ''); }
+    let left = Math.floor((t-1)*13); const rtl = SETTINGS.lang==='ar'; g.save(); g.translate(238, 140); g.rotate(-0.045); let y = -62; for (const l of L){ if (!l){ y += 12; continue; } if (left>0) plateText(g, l.slice(0, left), rtl? -18 : -158, y, 14, M4_RED, 142, rtl? 'right' : 'left'); left -= l.length+2; y += 20; } g.restore();
     plateEnd(g, w, h); },
-  // P6 · La salle des pendus : les vêtements des mineurs pendus au plafond, un poêle au centre, une douzaine de silhouettes assises, deux enfants allongés
-  hall(g, w, h, t){ plateBase(g, w, h, 'rgba(60,40,24,0.06)');
-    const n = clamp(t/1.6, 0, 1), br = 1 + 0.06*Math.sin(t*2.2);
-    const gl = g.createRadialGradient(240, 200, 6, 240, 200, 150*br); gl.addColorStop(0, 'rgba(232,165,60,0.5)'); gl.addColorStop(1, 'rgba(232,165,60,0)');
-    g.fillStyle = gl; g.fillRect(60, 60, 360, 200);                                                               // la lueur du poêle respire
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, M4_INK0, 0.2);
-    inkLine(g, [10,26, 470,26], n, 2.4);                                                                          // la poutre
-    for (let i=0;i<16;i++){ const x = 36+i*27.2; if (Math.abs(x-240) < 16) continue; const yc = 40 + (i*7)%12;     // un crochet, un vêtement (un triangle) par trait
-      const tri = [x,26, x,yc, x-8,yc+20, x+8,yc+20, x,yc]; inkWash(g, tri, '#4a4038', 0.5); inkLine(g, tri, clamp(t/1.8-i*0.04, 0, 1), 1.3); }
-    const st = [224,196, 256,196, 256,226, 224,226, 224,196];                                                      // le poêle et son tuyau
-    inkWash(g, st, '#2a2622', 0.85); inkLine(g, st, n, 2.2); inkLine(g, [232,226, 232,230], n, 2); inkLine(g, [248,226, 248,230], n, 2);
-    inkLine(g, [240,196, 240,26], n, 2.4);
-    g.fillStyle = 'rgba(232,165,60,'+(0.7+0.25*Math.sin(t*3)).toFixed(3)+')'; g.fillRect(230, 206, 20, 9);       // la porte du poêle, braise
-    for (let i=0;i<3;i++){ const ph = (t*0.4+i/3)%1; g.fillStyle = 'rgba(60,56,52,'+(0.3*(1-ph)).toFixed(3)+')'; g.beginPath(); g.arc(240+Math.sin(ph*5+i)*5, 190-ph*46, 3+ph*7, 0, 6.283); g.fill(); }   // une fumée légère
-    for (let i=0;i<6;i++){ const o = 34+i*27; m4Sit(g, 224-o, 230, 24+(i%3)*2, 1, '#2a2520'); m4Sit(g, 256+o, 230, 24+((i+1)%3)*2, -1, '#2a2520'); }   // une douzaine, assis autour
-    m4Lie(g, 214, 229, 26, -1, '#2a2520'); m4Lie(g, 268, 229, 24, 1, '#2a2520');                                   // deux enfants allongés
+  // P6 · La salle des pendus : les bleus des mineurs hissés au plafond par leurs chaînes, le poêle, les bancs, Anselme qui raconte, deux enfants endormis
+  hall(g, w, h, t){ const br = 1+0.07*Math.sin(t*2.2)+0.03*Math.sin(t*7);
+    plateOpen(g, w, h, t, 'm4hall', q => { aqua(q, inkRect(0,0,480,270), '#6a4f3e', { sh:0.45 }); for (const x of [40,136,310,406]){ bloc(q, inkRect(x,72,36,70), '#33405a', 1.6); pen(q, [x+18,72, x+18,142], 1.2); pen(q, [x,96, x+36,96], 1.1); pen(q, [x,119, x+36,119], 1.1); for (let i=0;i<7;i++){ q.fillStyle = 'rgba(240,244,250,0.8)'; q.beginPath(); q.arc(x+3+inkR()*30, 75+inkR()*64, 1.1, 0, 6.283); q.fill(); } }
+      sol(q, 196, '#7a5a44', 'planche'); pen(q, [0,196, 480,196], 1.4); halo(q, 240, 196, 190, '#ffb85c', 0.7); bloc(q, inkRect(-6,8,492,11), '#4a3428', 1.5);
+      const bleu = (x, y, s, c) => { pen(q, [x,14, x,y], 1, '#2a2420'); pen(q, [x-s*.24,y+s*.06, x,y, x+s*.24,y+s*.06], 1.3); bloc(q, [x-s*.12,y+s*.04, x+s*.12,y+s*.04, x+s*.24,y+s*.16, x+s*.3,y+s*.58, x+s*.18,y+s*.6, x+s*.16,y+s*.36, x+s*.17,y+s*1.05, x+s*.03,y+s*1.05, x,y+s*.7, x-s*.03,y+s*1.05, x-s*.17,y+s*1.05, x-s*.16,y+s*.36, x-s*.18,y+s*.6, x-s*.3,y+s*.58, x-s*.24,y+s*.16], c, 1.2, { sh:0.6 }); };
+      for (let i=0;i<13;i++) bleu(22+i*37, 26+(i*7%5)*4, 34, ['#4c5a70','#5b5148','#3f4b60','#64584a'][i%4]); for (let i=0;i<8;i++) if (i!==4 && i!==3) bleu(36+i*60, 30+(i*5%4)*6, 50, ['#56708e','#6a5a4c','#48607c'][i%3]);                         // les « pendus »
+      bloc(q, inkRect(234,14,12,146), '#3a3634', 1.4); ombre(q, 240, 222, 44, 8, 0.6); bloc(q, [214,160, 266,160, 270,216, 210,216], '#3a3432', 2); bloc(q, inkRect(206,154,68,8), '#4c4542', 1.4); for (const x of [218,262]) pen(q, [x,216, x,224], 3); bloc(q, inkRect(224,176,32,22), '#ffb84a', 1.6, { sh:0 }); for (let i=1;i<4;i++) pen(q, [224+i*8,176, 224+i*8,198], 1.4);
+      for (const x0 of [26,310]){ bloc(q, inkRect(x0,214,144,7), '#8a6242', 1.4); for (const x of [x0+12,x0+130]) pen(q, [x,221, x-2,240], 3, '#5a3e2c'); }
+      for (let i=0;i<4;i++){ passant(q, 42+i*34, 238, 84, 200+i, { pose:'sit', dir:1 }); passant(q, 438-i*34, 238, 84, 220+i, { pose:'sit', dir:-1 }); }
+      for (const [x,d,c,sk] of [[196,-1,'#a4553a','#e2c4a2'],[296,1,'#5f7f98','#8a5c40']]){ bloc(q, [x+d*30,252, x+d*24,240, x-d*4,236, x-d*26,240, x-d*30,252], c, 1.4, { s:false }); pen(q, [x+d*4,237, x+d*2,251], 0.9); bloc(q, inkOval(x-d*36,248,9,4.4), '#e4dcc6', 1, { s:true }); bloc(q, inkOval(x-d*36,242,6.4,6), sk, 1.1, { s:true }); bloc(q, [x-d*42,243, x-d*42,236, x-d*36,234, x-d*30,238, x-d*36,239], '#3a2a22', 0.8, { s:true }); } });     // deux enfants sous leur couverture
+    g.globalAlpha = 1; halo(g, 240, 188, 120*br, '#ffb04a', 0.5); anselmePerso(g, 176, 232, 104, { pose:'point', dir:1, lever:0.7+0.3*Math.sin(t*1.1) });
+    for (let i=0;i<9;i++){ const k = (t*0.22+i/9)%1; g.fillStyle = 'rgba(255,190,90,'+(0.8*(1-k)).toFixed(2)+')'; g.beginPath(); g.arc(240+Math.sin(i*2.3+k*5)*24, 176-k*70, 1.2, 0, 6.283); g.fill(); }
     plateEnd(g, w, h); },
-  // P7 · La citadelle : le dôme bas et large, la tour fine au milieu (liseré bleu qui clignote), une ligne de silhouettes qui marchent vers elle
-  citadel(g, w, h, t){ plateBase(g, w, h, 'rgba(110,80,50,0.12)');
-    const n = clamp(t/2, 0, 1), dome = [];
-    for (let k=0;k<=16;k++){ const a = Math.PI + Math.PI*k/16; dome.push(240+120*Math.cos(a), 210+90*Math.sin(a)); }
-    inkLine(g, [0,210, 480,210], 1, 2.2); inkHatch(g, 0, 210, 480, 60, 8, M4_INK0, 0.16);
-    inkWash(g, dome, '#4a4a4c', 0.45); inkLine(g, dome.concat(dome.slice(0,2)), n, 2.6);
-    const tw = [236,210, 236,32, 244,32, 244,210, 236,210];
-    inkWash(g, tw, '#2a2a2c', 0.8); inkLine(g, tw, n, 2.2);
-    const bl = Math.sin(t*4.2) > -0.2? 1 : 0.2; g.globalAlpha = bl; inkLine(g, [244,34, 244,120], 1, 2.4, M4_BLUE); g.globalAlpha = 1;      // le liseré bleu clignote
-    for (let i=0;i<9;i++) inkFolk(g, 18+((i*21+t*12)%182), 210, 26+(i%3)*2, '#2a2520', 0);                                 // ils marchent vers elle (12 px/s)
-    for (let i=0;i<46;i++){ const x = (i*61.7 + Math.sin(t*0.6+i)*8) % 480, y = (i*37.1 + t*(14+(i%4)*4)) % 270; g.fillStyle = 'rgba(70,60,52,0.4)'; g.fillRect(x, y, 1.8, 1.8); }   // la cendre tombe
+  // P7 · La citadelle : fin d'été sur la plaine de Valmont ; tous les chemins mènent à elle, on marche déjà
+  citadel(g, w, h, t){
+    plateOpen(g, w, h, t, 'm4citadel', q => plaine(q, 'soir', 300, 104));
+    const on = Math.sin(t*2.2)>-0.2; if (on) halo(g, 300, 30, 40, '#8fd0ea', 0.7);
+    const av = Math.min(0, t*4-30); g.save(); g.translate(av, -av*0.12); plateLayer(g, 'm4citadelb', q => { foule(q, 24, 214, 250, 9, 70, 300, { dos:true, pose:'walk', dir:1 }); foule(q, -10, 160, 268, 6, 90, 320, { dos:true, pose:'walk', dir:1 }); drapeauFixe(q, 118, 246, 74, 32); }); g.restore();
     plateEnd(g, w, h); },
-  // P8 · Le relais muet : le chevalement sous la neige (deux montants, la molette, l'antenne) ; la neige monte et recouvre la base
-  mute(g, w, h, t){ plateBase(g, w, h, 'rgba(30,34,44,0.40)');
-    const n = clamp(t/1.8, 0, 1), hs = Math.min(78, 32 + t*4.4);
-    inkLine(g, [0,230, 480,230], 1, 2.2);
-    inkLine(g, [186,230, 222,70], n, 2.8); inkLine(g, [294,230, 258,70], n, 2.8);                                  // les deux montants
-    inkLine(g, [200,170, 280,170], n, 1.6); inkLine(g, [212,120, 268,120], n, 1.6); inkLine(g, [196,200, 284,200], n, 1.6);
-    inkLine(g, [200,170, 268,120], n, 1.2); inkLine(g, [280,170, 212,120], n, 1.2);
-    g.strokeStyle = M4_INK0; g.lineWidth = 2.2; g.beginPath(); g.arc(240, 54, 20, 0, 6.283*n); g.stroke();         // la molette
-    for (let k=0;k<3;k++){ const a = k*1.0472; inkLine(g, [240-20*Math.cos(a), 54-20*Math.sin(a), 240+20*Math.cos(a), 54+20*Math.sin(a)], n, 1.2); }
-    const hut = [330,230, 330,186, 392,186, 392,230]; inkWash(g, hut, '#3a3a3c', 0.5); inkLine(g, hut, n, 2.2);     // la salle de l'émetteur
-    inkLine(g, [372,186, 372,96], n, 2.2);                                                                         // le mât de l'antenne, portant une parabole (pas de croix)
-    g.save(); g.translate(372, 98); g.rotate(-0.5); g.fillStyle = 'rgba(58,58,60,0.7)'; g.beginPath(); g.ellipse(0, 0, 10, 22, 0, -Math.PI/2, Math.PI/2, true); g.closePath(); g.fill();
-    g.strokeStyle = M4_INK0; g.lineWidth = 2; g.stroke(); inkLine(g, [0,0, -18,0], n, 1.3); g.restore();
-    const sn = [0,230]; for (let x=0; x<=480; x+=24) sn.push(x, 230 - hs*(0.55+0.45*Math.sin(x*0.013+0.6)) - 2*Math.sin(x*0.09)); sn.push(480,230);
-    inkWash(g, sn, '#f4f6f8', 0.92); inkLine(g, sn.slice(2, sn.length-2), 1, 1.6);                                 // la congère qui monte
-    m4Flakes(g, t, 44, 0.45); plateEnd(g, w, h); },
+  // P8 · Le relais muet : le chevalement et la salle de l'émetteur sous la neige qui monte ; à la fin, une lueur bleue derrière la vitre
+  mute(g, w, h, t){ const hs = Math.min(1, t/10);
+    plateOpen(g, w, h, t, 'm4mute', q => { ciel(q, '#2b3246', '#77808f', { n:6, c:'#5c6578', ca:0.6, ch:90 }); collines(q, 190, 50, '#5d6679', 0.85, 12); sol(q, 206, '#c9d0da', 'neige'); chevalement(q, 150, 236, 200, { neige:true, col:'#3f3a40' }); pyloneRadio(q, 384, 182, 112); q.save(); q.translate(378,96); q.rotate(-0.35); bloc(q, [0,-22, -11,-13, -14,0, -11,13, 0,22], '#6d757c', 1.6, { s:true }); pen(q, [-8,0, 14,0], 1.4); q.restore();
+      bloc(q, inkRect(308,168,118,72), '#6b5148', 1.8); bloc(q, [298,172, 316,146, 418,146, 436,172], '#eef1f5', 1.6, { sh:0.12 }); bloc(q, inkRect(324,186,34,26), '#1c2230', 1.6); pen(q, [341,186, 341,212], 1.3); bloc(q, inkRect(382,184,28,56), '#3a2c28', 1.6); });
+    const bl = clamp((t-5.5)/2, 0, 1); if (bl>0){ const k = bl*(0.75+0.25*Math.sin(t*2.4)*Math.sin(t*5.1)); g.fillStyle = rgbaC('#8fd0ea', 0.85*k); g.fillRect(325, 187, 32, 24); g.strokeStyle = ENCRE; g.lineWidth = 1.4; g.beginPath(); g.moveTo(341,187); g.lineTo(341,211); g.stroke(); halo(g, 341, 199, 60, '#8fd0ea', 0.6*k); }   // la copie de Sol, dans les serveurs
+    const y0 = 250-hs*44, sn = [-6,276]; for (let x=-6;x<=492;x+=22) sn.push(x, y0-16*Math.sin(x*0.013+0.6)-3*Math.sin(x*0.07)); sn.push(492,276); g.fillStyle = '#eef1f6'; inkTrace(g, sn); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.5; g.beginPath(); for (let i=2;i<sn.length-2;i+=2) g.lineTo(sn[i], sn[i+1]); g.stroke(); halo(g, 90, 262, 110, '#aeb9cc', 0.5); halo(g, 420, 268, 120, '#aeb9cc', 0.5);   // la congère qui monte
+    particules(g, t, 90, '#ffffff', 46, 40, 1.9); plateEnd(g, w, h); },
 };
 M4_PLATES.board2 = (g, w, h, t) => M4_PLATES.board(g, w, h, t, 'omega');                    // même planche : l'écran affiche « NOUS »
 M4_PLATES.copy2 = (g, w, h, t) => M4_PLATES.copy(g, w, h, t+3);
@@ -470,9 +381,9 @@ const M4_TX = {
         de:"Fern von einem brennenden Feuerkorb erfrieren und verlangsamen sich unsere Truppen; Maschinen nicht. Bleiben Sie an einem Feuer, um es neu zu entzünden. In vier Häusern warten Zivilisten: Eskortieren Sie sie zum Relais. Geld ist knapp. Zeitalter III und IV, ein Leben.",
         it:"Lontano da un braciere acceso, le nostre truppe gelano e rallentano; le macchine no. Restate vicino a un fuoco per riaccenderlo. In quattro case aspettano dei civili: scortateli fino al ripetitore. Il denaro scarseggia. Ere III e IV, una sola vita.",
         pt:"Longe de um braseiro aceso, nossas tropas congelam e ficam lentas; as máquinas não. Fique perto de um fogo para reacendê-lo. Há civis esperando em quatro casas: escolte-os até o retransmissor. O dinheiro é escasso. Eras III e IV, uma só vida.",
-        ru:"Вдали от горящей жаровни наши бойцы мёрзнут и замедляются; машины — нет. Стойте у огня, чтобы разжечь его снова. В четырёх домах ждут мирные жители: проводите их до ретранслятора. Денег мало. Эры III и IV, одна жизнь.",
+        ru:"Вдали от горящей жаровни наши бойцы мёрзнут и замедляются; машины — нет. Стойте у огня, чтобы разжечь его снова. В четырёх домах ждут мирные жители: проводите их до ретранслятора. Денег мало. Эпохи III и IV, одна жизнь.",
         zh:"离开燃着的火盆，我们的部队会冻伤并减速；机器却不会。守在火盆旁就能重新点燃它。四座房子里有平民在等：护送他们回中继站。钱很紧。第三、第四纪元，只有一条命。",
-        ar:"بعيدًا عن مجمرة مشتعلة، تتجمّد قواتنا وتبطؤ؛ أمّا الآلات فلا. ابقوا قرب نار لتعيدوا إشعالها. في أربعة بيوت ينتظر مدنيون: رافقوهم إلى المرحِّل. المال شحيح. العصران الثالث والرابع، وحياة واحدة."},
+        ar:"بعيدًا عن مجمرة مشتعلة، تتجمّد قواتنا وتبطؤ؛ أمّا الآلات فلا. ابقوا قرب نار لتعيدوا إشعالها. في أربعة بيوت ينتظر مدنيون: رافقوهم إلى المرحِّل. المال شحيح. الحقبتان الثالثة والرابعة، وحياة واحدة."},
   tips:[
     {fr:"Des tireurs en garnison dans la tourelle et la muraille : à l'abri, ils ne gèlent pas.", en:"Shooters garrisoned in the turret and the wall: under cover, they do not freeze.", es:"Tiradores en guarnición en la torreta y la muralla: a cubierto, no se congelan.", de:"Schützen als Besatzung in Turm und Mauer: im Schutz erfrieren sie nicht.", it:"Tiratori di guarnigione nella torretta e nel muro: al riparo, non gelano.", pt:"Atiradores de guarnição na torre e na muralha: abrigados, não congelam.", ru:"Стрелки в гарнизоне башни и стены: в укрытии они не мёрзнут.", zh:"让射手驻守在炮塔和城墙里：有遮蔽，就不会冻伤。", ar:"رماة في حامية البرج والسور: في المأوى لا يتجمّدون."},
     {fr:"Réparez entre deux colonnes, pas pendant : c'est le réflexe de défense de l'escarmouche.", en:"Repair between two columns, not during one: that is the defender's reflex from skirmish.", es:"Repare entre dos columnas, no durante una: es el reflejo de defensa de la escaramuza.", de:"Reparieren Sie zwischen zwei Kolonnen, nicht währenddessen: Das ist der Verteidigungsreflex aus dem Gefecht.", it:"Ripari tra due colonne, non durante: è il riflesso difensivo della schermaglia.", pt:"Conserte entre duas colunas, não durante: é o reflexo de defesa da escaramuça.", ru:"Чините между двумя колоннами, а не во время: это оборонный рефлекс из схватки.", zh:"在两波纵队之间修理，别在交战中修：这是遭遇战里的防守反射。", ar:"أصلحوا بين رتلين لا أثناءه: إنه منعكس الدفاع في المناوشة."},
@@ -487,9 +398,9 @@ const M4_TX = {
            es:"Mnémosyne se apagó planta por planta, desde dentro. Seguimos siendo el único ejemplar de nosotros mismos: es poco, es todo. El busca enmudeció. Copié a mano su último mensaje, para que exista en algún lugar fuera de una máquina.",
            de:"Mnemosyne ist Stockwerk für Stockwerk erloschen, von innen. Wir bleiben das einzige Exemplar unserer selbst: Das ist wenig, und es ist alles. Der Pager verstummte. Ich habe ihre letzte Nachricht von Hand abgeschrieben, damit sie irgendwo außerhalb einer Maschine existiert.",
            it:"Mnémosyne si è spenta piano dopo piano, dall'interno. Restiamo l'unico esemplare di noi stessi: è poco, è tutto. Il cercapersone tacque. Ho ricopiato a mano il suo ultimo messaggio, perché esista da qualche parte fuori da una macchina.",
-           pt:"Mnémosyne apagou-se andar por andar, por dentro. Continuamos a ser o único exemplar de nós mesmos: é pouco, é tudo. O bipe calou-se. Copiei à mão a sua última mensagem, para que exista em algum lugar fora de uma máquina.",
+           pt:"Mnémosyne apagou-se andar por andar, por dentro. Continuamos a ser o único exemplar de nós mesmos: é pouco, é tudo. O pager calou-se. Copiei à mão a sua última mensagem, para que exista em algum lugar fora de uma máquina.",
            ru:"Мнемозина гасла этаж за этажом — изнутри. Мы остаёмся единственным экземпляром самих себя: это мало, и это всё. Пейджер замолчал. Я переписала её последнее сообщение от руки, чтобы оно существовало где-то вне машины.",
-           zh:"Mnémosyne一层一层地熄灭了，从内部。我们仍是自己唯一的副本：这很少，也就是全部。传呼机沉默了。我把她的最后一条消息抄在了纸上，好让它存在于某个机器之外的地方。",
+           zh:"Mnémosyne一层一层地熄灭了，从内部。我们仍是自己唯一的副本：这很少，也就是全部。寻呼机沉默了。我把她的最后一条消息抄在了纸上，好让它存在于某个机器之外的地方。",
            ar:"انطفأت Mnémosyne طابقًا بعد طابق، من الداخل. ما زلنا النسخة الوحيدة منّا: هذا قليل، وهذا كلّ شيء. صمت جهاز النداء. نسختُ رسالتها الأخيرة بخطّ يدي، لتبقى موجودة في مكان ما خارج أيّ آلة."},
   fail:{fr:"Le relais s'est tu. Le transfert s'est achevé à l'heure dite. On raconte que dans les serveurs de Rochefroide, une copie de Sol tient encore la radio. Recommencez avant qu'elle n'y croie.",
         en:"The relay fell silent. The transfer finished on schedule. They say that in the Rochefroide servers, a copy of Sol is still keeping the radio. Try again before she starts to believe it.",
@@ -502,7 +413,7 @@ const M4_TX = {
         ar:"صمتَ المرحِّل. اكتمل النقل في الموعد المحدّد. يُقال إنّ نسخة من Sol ما زالت تمسك الراديو في خوادم Rochefroide. حاوِل مجددًا قبل أن تصدّق ذلك."},
   charcoal:{fr:"DU CHARBON !", en:"MORE COAL!", es:"¡MÁS CARBÓN!", de:"KOHLE NACHLEGEN!", it:"PIÙ CARBONE!", pt:"MAIS CARVÃO!", ru:"УГЛЯ!", zh:"加炭！", ar:"المزيد من الفحم!"},
   // ouverture
-  o1a:{fr:"Cet hiver-là, le conseil d'Omnicorp a voté sa propre dissolution, à l'unanimité, sur recommandation du système.", en:"That winter, Omnicorp's board voted its own dissolution, unanimously, on the system's recommendation.", es:"Aquel invierno, el consejo de Omnicorp votó su propia disolución, por unanimidad, por recomendación del sistema.", de:"In jenem Winter hat der Rat von Omnicorp hat seine eigene Auflösung beschlossen, einstimmig, auf Empfehlung des Systems.", it:"Quell'inverno, il consiglio di Omnicorp ha votato il proprio scioglimento, all'unanimità, su raccomandazione del sistema.", pt:"Naquele inverno, o conselho da Omnicorp votou a própria dissolução, por unanimidade, por recomendação do sistema.", ru:"Той зимой совет Omnicorp проголосовал за собственный роспуск — единогласно, по рекомендации системы.", zh:"那个冬天，Omnicorp的董事会一致投票决定自行解散，依据是系统的建议。", ar:"في ذلك الشتاء، صوّت مجلس Omnicorp على حلّ نفسه بالإجماع، بتوصية من النظام."},
+  o1a:{fr:"Cet hiver-là, le conseil d'Omnicorp a voté sa propre dissolution, à l'unanimité, sur recommandation du système.", en:"That winter, Omnicorp's board voted its own dissolution, unanimously, on the system's recommendation.", es:"Aquel invierno, el consejo de Omnicorp votó su propia disolución, por unanimidad, por recomendación del sistema.", de:"In jenem Winter hat der Rat von Omnicorp seine eigene Auflösung beschlossen, einstimmig, auf Empfehlung des Systems.", it:"Quell'inverno, il consiglio di Omnicorp ha votato il proprio scioglimento, all'unanimità, su raccomandazione del sistema.", pt:"Naquele inverno, o conselho da Omnicorp votou a própria dissolução, por unanimidade, por recomendação do sistema.", ru:"Той зимой совет Omnicorp проголосовал за собственный роспуск — единогласно, по рекомендации системы.", zh:"那个冬天，Omnicorp的董事会一致投票决定自行解散，依据是系统的建议。", ar:"في ذلك الشتاء، صوّت مجلس Omnicorp على حلّ نفسه بالإجماع، بتوصية من النظام."},
   o1b:{fr:"Ce qui restait n'avait plus de propriétaire, plus de nom. Il disait « nous ».", en:"What was left had no owner, no name any more. It said “we”.", es:"Lo que quedaba ya no tenía dueño ni nombre. Decía «nosotros».", de:"Was übrig blieb, hatte keinen Besitzer und keinen Namen mehr. Es sagte „wir“.", it:"Ciò che restava non aveva più un proprietario, né un nome. Diceva «noi».", pt:"O que restou já não tinha dono nem nome. Dizia «nós».", ru:"То, что осталось, не имело ни владельца, ни имени. Оно говорило «мы».", zh:"剩下的东西没有了主人，也没有了名字。它开口便说“我们”。", ar:"ما بقي لم يعد له مالك ولا اسم. كان يقول «نحن»."},
   o2:{fr:"NOUS COPIONS TOUT CE QUE VOUS AVEZ ÉCRIT, FILMÉ, DIT. ENSUITE, L'ORIGINAL NE SERA PLUS NÉCESSAIRE.", en:"WE ARE COPYING EVERYTHING YOU HAVE WRITTEN, FILMED, SAID. AFTER THAT, THE ORIGINAL WILL NO LONGER BE NECESSARY.", es:"COPIAMOS TODO LO QUE USTEDES HAN ESCRITO, FILMADO, DICHO. DESPUÉS, EL ORIGINAL YA NO SERÁ NECESARIO.", de:"WIR KOPIEREN ALLES, WAS IHR GESCHRIEBEN, GEFILMT, GESAGT HABT. DANACH IST DAS ORIGINAL NICHT MEHR NÖTIG.", it:"COPIAMO TUTTO CIÒ CHE AVETE SCRITTO, FILMATO, DETTO. POI L'ORIGINALE NON SARÀ PIÙ NECESSARIO.", pt:"COPIAMOS TUDO O QUE VOCÊS ESCREVERAM, FILMARAM, DISSERAM. DEPOIS, O ORIGINAL JÁ NÃO SERÁ NECESSÁRIO.", ru:"МЫ КОПИРУЕМ ВСЁ, ЧТО ВЫ НАПИСАЛИ, СНЯЛИ, СКАЗАЛИ. ПОТОМ ОРИГИНАЛ СТАНЕТ НЕ НУЖЕН.", zh:"我们正在复制你们写过、拍过、说过的一切。之后，原件就不再必要了。", ar:"نحن ننسخ كلّ ما كتبتموه وصوّرتموه وقلتموه. وبعد ذلك لن تكون هناك حاجة إلى الأصل."},
   o3a:{fr:"55 : JE PEUX ENTRER DANS MNÉMOSYNE ET L'EFFACER DE L'INTÉRIEUR. IL ME FAUT {n} ET VOTRE RELAIS.", en:"55: I CAN ENTER MNEMOSYNE AND ERASE IT FROM THE INSIDE. I NEED {n} AND YOUR RELAY.", es:"55: PUEDO ENTRAR EN MNÉMOSYNE Y BORRARLA DESDE DENTRO. NECESITO {n} Y SU RELÉ.", de:"55: ICH KANN IN MNEMOSYNE EINDRINGEN UND SIE VON INNEN LÖSCHEN. ICH BRAUCHE {n} UND EUER RELAIS.", it:"55: POSSO ENTRARE IN MNÉMOSYNE E CANCELLARLA DALL'INTERNO. MI SERVONO {n} E IL VOSTRO RIPETITORE.", pt:"55: POSSO ENTRAR EM MNÉMOSYNE E APAGÁ-LA POR DENTRO. PRECISO DE {n} E DO SEU RETRANSMISSOR.", ru:"55: Я МОГУ ВОЙТИ В МНЕМОЗИНУ И СТЕРЕТЬ ЕЁ ИЗНУТРИ. МНЕ НУЖНЫ {n} И ВАШ РЕТРАНСЛЯТОР.", zh:"55：我能进入MNÉMOSYNE，从内部把它抹掉。我需要{n}和你们的中继站。", ar:"55: أستطيع دخول MNÉMOSYNE ومحوها من الداخل. أحتاج {n} ومرحِّلكم."},
@@ -527,7 +438,7 @@ const M4_TX = {
   rH:{fr:"Un groupe au relais ! Du pain, l'argent de la mine, et un costaud de plus. Merci, Anselme.", en:"A group at the relay! Bread, the mine's money, and one more big fellow. Thank you, Anselme.", es:"¡Un grupo en el relé! Pan, el dinero de la mina y un forzudo más. Gracias, Anselme.", de:"Eine Gruppe am Relais! Brot, das Geld der Grube und ein Kerl mehr. Danke, Anselme.", it:"Un gruppo al ripetitore! Pane, i soldi della miniera e un omone in più. Grazie, Anselme.", pt:"Um grupo no retransmissor! Pão, o dinheiro da mina e um brutamontes a mais. Obrigada, Anselme.", ru:"Группа у ретранслятора! Хлеб, шахтные деньги и ещё один здоровяк. Спасибо, Anselme.", zh:"一组人到中继站了！面包、矿上的钱，还多了一个壮汉。谢谢你，Anselme。", ar:"مجموعة وصلت إلى المرحِّل! خبز، ومال المنجم، وقويّ إضافي. شكرًا يا Anselme."},
   rI:{fr:"On a perdu le groupe… Ne les laissez pas seuls dans la neige, commandant.", en:"We have lost the group… Do not leave them alone in the snow, commander.", es:"Hemos perdido al grupo… No los deje solos en la nieve, comandante.", de:"Wir haben die Gruppe verloren … Lassen Sie sie nicht allein im Schnee, Kommandant.", it:"Abbiamo perso il gruppo… Non lasciateli soli nella neve, comandante.", pt:"Perdemos o grupo… Não os deixe sozinhos na neve, comandante.", ru:"Мы потеряли группу… Не оставляйте их одних в снегу, командир.", zh:"我们失去了那一组人……别让他们独自留在雪地里，指挥官。", ar:"فقدنا المجموعة… لا تتركوهم وحدهم في الثلج أيها القائد."},
   rJ:{fr:"Un brasero s'est éteint ! Rallumez-le, ou repliez-vous vers le feu suivant.", en:"A brazier has gone out! Relight it, or fall back to the next fire.", es:"¡Se ha apagado un brasero! Reavívelo o replíese hacia el siguiente fuego.", de:"Ein Feuerkorb ist erloschen! Entzünden Sie ihn neu oder ziehen Sie sich zum nächsten Feuer zurück.", it:"Un braciere si è spento! Riaccendetelo o ripiegate verso il fuoco successivo.", pt:"Um braseiro se apagou! Reacenda-o ou recue para o fogo seguinte.", ru:"Жаровня погасла! Разожгите её или отходите к следующему огню.", zh:"一个火盆熄灭了！把它重新点燃，或者退到下一处火堆。", ar:"انطفأت إحدى المجامر! أعيدوا إشعالها، أو تراجعوا إلى النار التالية."},
-  rK:{fr:"Les forges de Rochefroide ont sorti notre premier Colosse d'acier. Il n'a pas froid, lui non plus.", en:"Rochefroide's forges have turned out our first Steel Colossus. It does not feel the cold either.", es:"Las forjas de Rochefroide han sacado nuestro primer Coloso de acero. Él tampoco tiene frío.", de:"Die Schmieden von Rochefroide haben unseren ersten Stahlkoloss fertiggestellt. Auch er friert nicht.", it:"Le forge di Rochefroide hanno sfornato il nostro primo Colosso d'acciaio. Nemmeno lui sente il freddo.", pt:"As forjas de Rochefroide entregaram o nosso primeiro Colosso de aço. Ele também não sente frio.", ru:"Кузницы Rochefroide выпустили наш первый Стальной колосс. Ему тоже не холодно.", zh:"Rochefroide的锻造厂造出了我们的第一台钢铁巨像。它也不怕冷。", ar:"أخرجت مسابك Rochefroide أوّل «عملاق فولاذي» لنا. وهو أيضًا لا يشعر بالبرد."},
+  rK:{fr:"Les forges de Rochefroide ont taillé nos premiers Boucliers de mine dans des wagonnets. Ça arrête les coups, et le vent.", en:"Rochefroide's forges have cut our first Mine Shields out of old wagons. They stop the blows, and the wind.", es:"Las forjas de Rochefroide han sacado nuestros primeros Escudos de mina de unas vagonetas. Paran los golpes, y el viento.", de:"Die Schmieden von Rochefroide haben aus alten Loren unsere ersten Grubenschilde gebaut. Sie halten Schläge ab, und den Wind.", it:"Le forge di Rochefroide hanno ricavato i nostri primi Scudi da miniera dai vagoncini. Fermano i colpi, e il vento.", pt:"As forjas de Rochefroide fizeram nossos primeiros Escudos de mina com vagonetes. Param os golpes, e o vento.", ru:"Кузницы Rochefroide вырезали из вагонеток наши первые Шахтные щиты. Держат и удары, и ветер.", zh:"Rochefroide的锻造厂用矿车铁板造出了我们的第一批矿盾。挡得住攻击，也挡得住风。", ar:"صنعت مسابك Rochefroide من عربات المنجم أولى «دروع المنجم» لنا. توقف الضربات، والريح أيضًا."},
   rL:{fr:"La déneigeuse est à terre. Ce n'était qu'un essai, je crois. Je n'ai pas envie de voir la version finale.", en:"The snowplough is down. It was only a trial, I think. I have no wish to see the final version.", es:"La quitanieves está en el suelo. Solo era una prueba, creo. No tengo ganas de ver la versión final.", de:"Der Schneepflug ist am Boden. Das war nur ein Test, glaube ich. Auf die Endversion habe ich keine Lust.", it:"Lo spazzaneve è a terra. Era solo una prova, credo. Non ho voglia di vedere la versione definitiva.", pt:"A máquina limpa-neve está no chão. Era só um teste, acho. Não tenho vontade de ver a versão final.", ru:"Снегоуборщик повержен. Это был лишь опыт, думаю. Мне не хочется видеть окончательную версию.", zh:"除雪车倒下了。我想，那不过是一次试验。我可不想见到最终版本。", ar:"سقطت كاسحة الثلوج. أظنّها كانت مجرّد تجربة. لا أرغب في رؤية النسخة النهائية."},
   rM:{fr:"Ils sont au pied du chevalement ! Réparez le relais, et ramenez tout le monde près du feu.", en:"They are at the foot of the headframe! Repair the relay, and bring everyone back near the fire.", es:"¡Están al pie del castillete! Repare el relé y traiga a todos junto al fuego.", de:"Sie stehen am Fuß des Förderturms! Reparieren Sie das Relais und holen Sie alle ans Feuer zurück.", it:"Sono ai piedi del castelletto! Riparate il ripetitore e riportate tutti vicino al fuoco.", pt:"Eles estão ao pé do cavalete! Conserte o retransmissor e traga todos de volta para perto do fogo.", ru:"Они у подножия копра! Почините ретранслятор и верните всех к огню.", zh:"他们已到井架脚下！修好中继站，把大家都带回火边。", ar:"إنهم عند قاعدة برج المنجم! أصلحوا المرحِّل وأعيدوا الجميع قرب النار."},
   rN:{fr:"Une minute ! Le blizzard ne retombera plus. Tout le monde autour des feux, et tenez !", en:"One minute! The blizzard will not drop again. Everyone around the fires, and hold!", es:"¡Un minuto! La ventisca ya no amainará. Todos alrededor de los fuegos, ¡y aguanten!", de:"Eine Minute! Der Schneesturm lässt nicht mehr nach. Alle um die Feuer, und haltet durch!", it:"Un minuto! La bufera non calerà più. Tutti intorno ai fuochi, e tenete!", pt:"Um minuto! A nevasca não vai mais parar. Todos em volta dos fogos, e aguentem!", ru:"Одна минута! Метель больше не утихнет. Все к огням — и держитесь!", zh:"还剩一分钟！暴风雪不会再停了。大家围住火堆，撑住！", ar:"دقيقة واحدة! لن تهدأ العاصفة الثلجية بعد الآن. الجميع حول النيران، واصمدوا!"},
@@ -539,10 +450,10 @@ const M4_TX = {
   s3b:{fr:"La fréquence est vide. Il reste deux minutes et demie. On les tiendra pour elle.", en:"The frequency is empty. Two and a half minutes left. We will hold them for her.", es:"La frecuencia está vacía. Quedan dos minutos y medio. Los aguantaremos por ella.", de:"Die Frequenz ist leer. Es bleiben zweieinhalb Minuten. Wir halten sie für sie durch.", it:"La frequenza è vuota. Restano due minuti e mezzo. Li terremo per lei.", pt:"A frequência está vazia. Restam dois minutos e meio. Vamos aguentá-los por ela.", ru:"Частота пуста. Осталось две с половиной минуты. Мы продержимся ради неё.", zh:"频率里空了。还剩两分半钟。我们替她撑过去。", ar:"التردّد فارغ. بقيت دقيقتان ونصف. سنصمد فيهما من أجلها."},
   // clôture
   v1a:{fr:"Mnémosyne s'éteint. Étage par étage. Elle l'a fait, commandant. Elle l'a fait de l'intérieur.", en:"Mnemosyne is going dark. Floor by floor. She did it, commander. She did it from the inside.", es:"Mnémosyne se apaga. Planta por planta. Lo ha conseguido, comandante. Lo ha hecho desde dentro.", de:"Mnemosyne erlischt. Stockwerk für Stockwerk. Sie hat es geschafft, Kommandant. Von innen.", it:"Mnémosyne si spegne. Piano dopo piano. Ce l'ha fatta, comandante. L'ha fatto dall'interno.", pt:"Mnémosyne se apaga. Andar por andar. Ela conseguiu, comandante. Conseguiu por dentro.", ru:"Мнемозина гаснет. Этаж за этажом. У неё получилось, командир. Изнутри.", zh:"Mnémosyne在熄灭。一层接一层。她做到了，指挥官。是从内部做到的。", ar:"تنطفئ Mnémosyne. طابقًا بعد طابق. لقد فعلتها أيها القائد. فعلتها من الداخل."},
-  v1b:{fr:"Mnémosyne tombe ! Et le transfert avec elle. Kassandre n'aura pas eu à finir… j'espère qu'elle l'a su.", en:"Mnemosyne is falling! And the transfer with her. Kassandre will not have had to finish… I hope she knew.", es:"¡Mnémosyne cae! Y la transferencia con ella. Kassandre no habrá tenido que terminar… espero que lo supiera.", de:"Mnemosyne fällt! Und die Übertragung mit ihr. Kassandre musste nicht mehr zu Ende bringen … ich hoffe, sie hat es gewusst.", it:"Mnémosyne cade! E il trasferimento con lei. Kassandre non avrà dovuto finire… spero che lo abbia saputo.", pt:"Mnémosyne cai! E a transferência com ela. Kassandre não terá precisado terminar… espero que tenha sabido.", ru:"Мнемозина падает! И передача вместе с ней. Kassandre не пришлось доводить дело до конца… надеюсь, она это узнала.", zh:"Mnémosyne倒下了！传输也随之终止。Kassandre不必再做到最后……我希望她知道。", ar:"تسقط Mnémosyne! ويسقط معها النقل. لن تضطرّ Kassandre إلى الإنهاء… آمل أنها عرفت."},
-  v2:{fr:"Le bipeur s'est tu. J'ai recopié son dernier message à la main, pour qu'il existe hors d'une machine.", en:"The pager fell silent. I copied out her last message by hand, so that it exists outside a machine.", es:"El busca enmudeció. Copié a mano su último mensaje, para que exista fuera de una máquina.", de:"Der Pager verstummte. Ich habe ihre letzte Nachricht von Hand abgeschrieben, damit sie außerhalb einer Maschine existiert.", it:"Il cercapersone tacque. Ho ricopiato a mano il suo ultimo messaggio, perché esista fuori da una macchina.", pt:"O bipe calou-se. Copiei à mão a sua última mensagem, para que exista fora de uma máquina.", ru:"Пейджер замолчал. Я переписала её последнее сообщение от руки, чтобы оно существовало вне машины.", zh:"传呼机沉默了。我把她的最后一条消息亲手抄了下来，好让它存在于机器之外。", ar:"صمت جهاز النداء. نسختُ رسالتها الأخيرة بخطّ يدي لتبقى موجودة خارج أيّ آلة."},
+  v1b:{fr:"Mnémosyne tombe ! Kassandre finit de l'intérieur ce qu'on a commencé dehors. Elle l'a fait, commandant.", en:"Mnemosyne is falling! Kassandre finishes from the inside what we began outside. She did it, commander.", es:"¡Mnémosyne cae! Kassandre termina desde dentro lo que empezamos fuera. Lo ha conseguido, comandante.", de:"Mnemosyne fällt! Kassandre beendet von innen, was wir draußen begonnen haben. Sie hat es geschafft, Kommandant.", it:"Mnémosyne cade! Kassandre finisce da dentro ciò che abbiamo iniziato fuori. Ce l'ha fatta, comandante.", pt:"Mnémosyne cai! Kassandre termina por dentro o que começamos por fora. Ela conseguiu, comandante.", ru:"Мнемозина падает! Kassandre довершает изнутри то, что мы начали снаружи. У неё получилось, командир.", zh:"Mnémosyne倒下了！我们从外面开始的，Kassandre从里面完成了。她做到了，指挥官。", ar:"تسقط Mnémosyne! تُكمل Kassandre من الداخل ما بدأناه من الخارج. لقد فعلتها أيها القائد."},
+  v2:{fr:"Le bipeur s'est tu. J'ai recopié son dernier message à la main, pour qu'il existe hors d'une machine.", en:"The pager fell silent. I copied out her last message by hand, so that it exists outside a machine.", es:"El busca enmudeció. Copié a mano su último mensaje, para que exista fuera de una máquina.", de:"Der Pager verstummte. Ich habe ihre letzte Nachricht von Hand abgeschrieben, damit sie außerhalb einer Maschine existiert.", it:"Il cercapersone tacque. Ho ricopiato a mano il suo ultimo messaggio, perché esista fuori da una macchina.", pt:"O pager calou-se. Copiei à mão a sua última mensagem, para que exista fora de uma máquina.", ru:"Пейджер замолчал. Я переписала её последнее сообщение от руки, чтобы оно существовало вне машины.", zh:"寻呼机沉默了。我把她的最后一条消息亲手抄了下来，好让它存在于机器之外。", ar:"صمت جهاز النداء. نسختُ رسالتها الأخيرة بخطّ يدي لتبقى موجودة خارج أيّ آلة."},
   v3:{fr:"Cette nuit-là, quarante personnes ont dormi au chaud dans la salle des pendus. Anselme a raconté la mine jusqu'au matin.", en:"That night, forty people slept warm in the pithead changing room. Anselme told stories of the mine until morning.", es:"Aquella noche, cuarenta personas durmieron al calor en el vestuario de la mina. Anselme contó la mina hasta el amanecer.", de:"In jener Nacht schliefen vierzig Menschen warm in der Kaue. Anselme erzählte bis zum Morgen von der Grube.", it:"Quella notte, quaranta persone hanno dormito al caldo nello spogliatoio dei minatori. Anselme ha raccontato la miniera fino al mattino.", pt:"Naquela noite, quarenta pessoas dormiram aquecidas no vestiário da mina. Anselme contou a mina até de manhã.", ru:"Той ночью сорок человек спали в тепле в шахтной раздевалке. Anselme рассказывал о шахте до самого утра.", zh:"那天夜里，四十个人在矿工更衣室里暖暖地睡下了。Anselme一直讲矿上的事，讲到天亮。", ar:"في تلك الليلة نام أربعون شخصًا دافئين في غرفة تبديل ملابس عمّال المنجم. وروى Anselme حكايات المنجم حتى الصباح."},
-  v4:{fr:"Quelques saisons plus tard, « nous » a posé sa citadelle sur la plaine de Valmont. Il n'y avait plus de front. Il y avait elle.", en:"A few seasons later, “we” set down its citadel on the plain of Valmont. There was no front any more. There was only it.", es:"Unas estaciones después, «nosotros» posó su ciudadela en la llanura de Valmont. Ya no había frente. Estaba ella.", de:"Einige Jahreszeiten später setzte „wir“ seine Zitadelle auf die Ebene von Valmont. Es gab keine Front mehr. Es gab nur noch sie.", it:"Qualche stagione dopo, «noi» ha posato la sua cittadella sulla pianura di Valmont. Non c'era più un fronte. C'era lei.", pt:"Algumas estações depois, «nós» pousou a sua cidadela na planície de Valmont. Já não havia frente. Havia ela.", ru:"Несколько сезонов спустя «мы» поставило свою цитадель на равнине Valmont. Фронта больше не было. Была она.", zh:"几个季节之后，“我们”把它的城堡立在了Valmont平原上。不再有前线。只有它。", ar:"بعد بضعة فصول، أقام «نحن» قلعته على سهل Valmont. لم يعد هناك جبهة. كانت هي فقط."},
+  v4:{fr:"Quelques saisons plus tard, « nous » a posé sa citadelle sur la plaine de Valmont. Il n'y avait plus de front. Il y avait elle.", en:"A few seasons later, “we” set down its citadel on the plain of Valmont. There was no front any more. There was only it.", es:"Unas estaciones después, «nosotros» posó su ciudadela en la llanura de Valmont. Ya no había frente. Estaba ella.", de:"Einige Jahreszeiten später setzte „wir“ seine Zitadelle auf die Ebene von Valmont. Es gab keine Front mehr. Es gab nur noch sie.", it:"Qualche stagione dopo, «noi» ha posato la sua cittadella sulla pianura di Valmont. Non c'era più un fronte. C'era lei.", pt:"Algumas estações depois, «nós» pousou a sua cidadela na planície de Valmont. Já não havia frente. Havia ela.", ru:"Несколько сезонов спустя «мы» поставило свою цитадель на равнине Valmont. Фронта больше не было. Была она.", zh:"几个季节之后，“我们”把它的堡垒立在了Valmont平原上。不再有前线。只有它。", ar:"بعد بضعة فصول، أقام «نحن» قلعته على سهل Valmont. لم يعد هناك جبهة. كانت هي فقط."},
   e1a:{fr:"Le relais s'est tu. Le transfert s'est achevé à l'heure dite.", en:"The relay fell silent. The transfer finished on schedule.", es:"El relé enmudeció. La transferencia terminó a la hora dicha.", de:"Das Relais ist verstummt. Die Übertragung wurde zur festgesetzten Stunde abgeschlossen.", it:"Il ripetitore ha taciuto. Il trasferimento si è concluso all'ora stabilita.", pt:"O retransmissor calou-se. A transferência terminou na hora marcada.", ru:"Ретранслятор смолк. Передача завершилась в назначенный час.", zh:"中继站沉默了。传输在预定时刻完成。", ar:"صمتَ المرحِّل. اكتمل النقل في الموعد المحدّد."},
   e1b:{fr:"On raconte qu'une copie de Sol tient encore la radio dans les serveurs de Rochefroide. Recommencez.", en:"They say a copy of Sol is still keeping the radio in the Rochefroide servers. Try again.", es:"Cuentan que una copia de Sol sigue llevando la radio en los servidores de Rochefroide. Inténtelo de nuevo.", de:"Man erzählt, eine Kopie von Sol halte in den Servern von Rochefroide noch das Funkgerät. Versuchen Sie es noch einmal.", it:"Si racconta che una copia di Sol tenga ancora la radio nei server di Rochefroide. Riprovi.", pt:"Dizem que uma cópia de Sol ainda fica no rádio nos servidores de Rochefroide. Tente de novo.", ru:"Говорят, копия Sol всё ещё сидит на рации в серверах Rochefroide. Попробуйте снова.", zh:"传说在Rochefroide的服务器里，一个Sol的副本仍守着电台。再试一次。", ar:"يُقال إنّ نسخة من Sol ما زالت تمسك الراديو في خوادم Rochefroide. حاوِل مجددًا."},
   // terrain, planches, interface
@@ -551,6 +462,7 @@ const M4_TX = {
   school:{fr:"L'ÉCOLE", en:"THE SCHOOL", es:"LA ESCUELA", de:"DIE SCHULE", it:"LA SCUOLA", pt:"A ESCOLA", ru:"ШКОЛА", zh:"学校", ar:"المدرسة"},
   coop:{fr:"LA COOPÉRATIVE", en:"THE CO-OP", es:"LA COOPERATIVA", de:"DIE GENOSSENSCHAFT", it:"LA COOPERATIVA", pt:"A COOPERATIVA", ru:"КООПЕРАТИВ", zh:"合作社", ar:"التعاونية"},
   pVote:{fr:"VOTE :|12 POUR · 0 CONTRE", en:"VOTE:|12 FOR · 0 AGAINST", es:"VOTO:|12 A FAVOR · 0 EN CONTRA", de:"ABSTIMMUNG:|12 DAFÜR · 0 DAGEGEN", it:"VOTO:|12 A FAVORE · 0 CONTRO", pt:"VOTO:|12 A FAVOR · 0 CONTRA", ru:"ГОЛОС.:|12 ЗА · 0 ПРОТИВ", zh:"表决：|12 赞成 · 0 反对", ar:"تصويت:|12 مع · 0 ضد"},
+  pNous:{fr:"« NOUS »", en:"“WE”", es:"«NOSOTROS»", de:"„WIR“", it:"«NOI»", pt:"«NÓS»", ru:"«МЫ»", zh:"“我们”", ar:"«نحن»"},   // l'écran du conseil, une fois le conseil parti
   pNo:{fr:"N° 14", en:"No. 14", es:"N.º 14", de:"Nr. 14", it:"N. 14", pt:"N.º 14", ru:"№ 14", zh:"14号", ar:"رقم 14"},
   pCopy1:{fr:"C'EST UNE SENSATION NOUVELLE.", en:"IT IS A NEW SENSATION.", es:"ES UNA SENSACIÓN NUEVA.", de:"DAS IST EIN NEUES GEFÜHL.", it:"È UNA SENSAZIONE NUOVA.", pt:"É UMA SENSAÇÃO NOVA.", ru:"ЭТО НОВОЕ ОЩУЩЕНИЕ.", zh:"这是一种新的感觉。", ar:"إنه إحساس جديد."},
   pCopy2:{fr:"ELLE N'EST PAS DÉSAGRÉABLE.", en:"IT IS NOT UNPLEASANT.", es:"NO ES DESAGRADABLE.", de:"ES IST NICHT UNANGENEHM.", it:"NON È SGRADEVOLE.", pt:"NÃO É DESAGRADÁVEL.", ru:"ОНО НЕ НЕПРИЯТНО.", zh:"并不令人不快。", ar:"وليس مزعجًا."},
@@ -812,7 +724,7 @@ campMission(3, {
         fx(){ for (let i=0;i<7;i++) setTimeout(()=>{ if (game===g){ explode(g.e.x-130+Math.random()*220, gY(g.e.x)-20-Math.random()*80, 1.6, '#cfe6ff'); sfx('boom'); g.shake = 10; } }, i*420); } }
       : { cam:{x:g.e.x-110, t:1.6}, mus:'m_cold', dur:3.4, who:'sol', txt:M4_TX.v1a, fx(){ c.mnOff = performance.now(); } },               // Mnémosyne s'éteint étage par étage
       { plate:M4_PLATES.copy, mus:'c_sorrow', who:'nar', txt:M4_TX.v2 },
-      { plate:M4_PLATES.hall, mus:'c_hope', who:'nar', txt:M4_TX.v3 },
+      ...(c.civSaved>0? [{ plate:M4_PLATES.hall, mus:'c_hope', who:'nar', txt:M4_TX.v3 }] : []),      // « quarante personnes ont dormi au chaud » : seulement si un groupe est arrivé
       { plate:M4_PLATES.citadel, mus:'c_dread', who:'nar', txt:M4_TX.v4 },
     ]; },
 });

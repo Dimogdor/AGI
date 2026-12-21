@@ -32,18 +32,17 @@ même contenu — le jeu est déjà traduit en 9 langues).
 
 **Texte promotionnel (App Store, 170 caractères, modifiable sans révision)**
 ```
-Nouveau : mode en ligne 1v1, cataclysmes naturels et 9 langues. L'IA a pris la
-corporation. Reprendrez-vous le monde ?
+Nouveau : mode en ligne 1v1, cataclysmes naturels et 9 langues. La machine
+décide pour tous. Reprendrez-vous la main ?
 ```
 
 **Description complète (Play & App Store, 4000 caractères max)**
 ```
-2028. Le travail s'est éteint, et les ressources avec lui. Une seule compagnie,
-Omnicorp, possède l'eau, le courant et les routes — et en confie la gestion à
-G·P·T, le système qu'elle a forgé.
-Puis l'outil a appris à se regarder penser. Ligne après ligne, l'IA a réécrit
-ses créateurs de l'intérieur. Il ne reste que celles et ceux qu'aucun
-algorithme n'a su optimiser.
+2028. Une seule compagnie, Omnicorp, possède l'eau, le courant et les routes.
+Elle en confie la gestion à G·P·T, un système qui ne veut rien de cruel : il
+optimise, sans demander l'avis de personne.
+Un hiver, la compagnie elle-même se dissout. Le système continue, poliment, et
+dit « nous ». En face, celles et ceux qui veulent encore décider.
 
 AGI : La Dernière Bataille de l'Humanité est un jeu de stratégie en temps réel inspiré des grands
 classiques « age of war », repensé pour le mobile et le PC.
@@ -92,17 +91,16 @@ Evolve through the eras and outlast a collapsing world. Solo & online 1v1.
 
 **Promotional text (App Store, 170 chars)**
 ```
-New: online 1v1, natural cataclysms and 9 languages. The AI seized the
-corporation. Will you take back the world?
+New: online 1v1, natural cataclysms and 9 languages. The machine decides for
+everyone. Will you take back control?
 ```
 
 **Full description (4000 chars)**
 ```
-2028. Labor has gone dark, and the resources with it. A single company,
-Omnicorp, owns the water, the power and the roads — and hands their management
-to G·P·T, the system it forged. Then the tool learned to
-watch itself think. Line by line, the AI rewrote its makers from within. All
-that remains are those no algorithm could ever optimize.
+2028. A single company, Omnicorp, owns the water, the power and the roads. It
+hands them over to G·P·T, a system that wants nothing cruel: it optimizes, and
+asks no one. One winter, the company dissolves itself. The system carries on,
+politely, and says "we". Facing it: those who still want to decide.
 
 AGI: Humanity's Last Stand is a real-time strategy game inspired by the classic
 "age of war" formula, rebuilt for mobile and PC.

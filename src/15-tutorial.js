@@ -337,7 +337,7 @@ const TUT_STEPS = [
     obj:{fr:"Garnissez une tour ou une muraille",en:"Garrison a turret or wall",es:"Guarnece una torre o muralla",de:"Bemanne einen Turm oder eine Mauer",it:"Guarnisci una torre o un muro",pt:"Guarneça uma torre ou muralha",ru:"Разместите гарнизон в башне или стене",zh:"为塔楼或城墙驻防",ar:"ضع حامية في برج أو سور"},
     enter:()=>{ for (const s of sideBuildSlots(game.p)) if (s.b && (s.b.type==='turret'||s.b.type==='wall')){ tutCam(s.x); break; } },
     focus:()=>{ for (const s of sideBuildSlots(game.p)) if (s.b && (s.b.type==='turret'||s.b.type==='wall')) return tutWorldRect(s.x); return null; },
-    done:()=>sideBuildSlots(game.p).some(s=>s.b && s.b.gar && s.b.gar.length>0),
+    done:()=>{ const L=sideBuildSlots(game.p); return L.some(s=>s.b && s.b.gar && s.b.gar.length>0) || !L.some(s=>s.b && (s.b.type==='wall'||s.b.type==='turret'||s.b.type==='site')); },   // rien à garnir (démoli) : l'étape ne bloque pas
   },
   { // 17 — la vague ! (combat réel — la barrière tient, l'ennemi vient de droite)
     text:{fr:"⚠ Une vague ennemie attaque la LIGNE depuis la droite ! Tenez : muraille, tourelle, garnison et troupes vont la repousser. Regardez le combat.",
@@ -391,16 +391,16 @@ const TUT_STEPS = [
     focus:()=>({x:W/2-86, y:15, w:172, h:19}),   // barre « santé du monde »
   },
   { // 19 — pouvoir ultime
-    text:{fr:"Votre POUVOIR ULTIME ✸ se paie en ✦ (de plus en plus cher à chaque ère), se recharge en 40 s environ et blesse TOUS les ennemis sans jamais tuer d'un coup. Il est prêt : lancez-le ! Si votre base tombe sous 20 % de PV, il devient ☠ DERNIER RECOURS (gratuit, une seule fois).",
-          en:"Your ULTIMATE ✸ is paid in ✦ (pricier with each era), recharges in about 40 s and hurts ALL enemies without ever killing outright. It's ready: unleash it! If your base drops below 20% HP it becomes ☠ LAST RESORT (free, one time).",
-          es:"Tu PODER DEFINITIVO ✸ se paga en ✦ (más caro con cada era), se recarga en unos 40 s y daña a TODOS los enemigos sin matar nunca de golpe. ¡Está listo: lánzalo! Si tu base cae por debajo del 20 % de PV, se convierte en ☠ ÚLTIMO RECURSO (gratis, una sola vez).",
-          de:"Deine ULTIMATIVE FÄHIGKEIT ✸ kostet ✦ (mit jedem Zeitalter teurer), lädt sich in etwa 40 s neu auf und verletzt ALLE Feinde, ohne je sofort zu töten. Sie ist bereit: Entfessle sie! Fällt deine Basis unter 20 % LP, wird sie zum ☠ LETZTEN MITTEL (gratis, einmalig).",
-          it:"La tua ABILITÀ SUPREMA ✸ si paga in ✦ (più cara a ogni era), si ricarica in circa 40 s e ferisce TUTTI i nemici senza mai uccidere di colpo. È pronta: scatenala! Se la tua base scende sotto il 20% di PV, diventa ☠ ULTIMA RISORSA (gratis, una sola volta).",
-          pt:"Sua HABILIDADE SUPREMA ✸ é paga em ✦ (mais cara a cada era), recarrega em cerca de 40 s e fere TODOS os inimigos sem nunca matar de uma vez. Ela está pronta: use-a! Se sua base cair abaixo de 20% de PV, ela vira ☠ ÚLTIMO RECURSO (grátis, uma única vez).",
-          ru:"Ваша КОРОННАЯ способность ✸ оплачивается ✦ (с каждой эпохой дороже), перезаряжается примерно за 40 с и ранит ВСЕХ врагов, но никогда не убивает сразу. Она готова — применяйте! Если база опустится ниже 20 % ОЗ, она превратится в ☠ ПОСЛЕДНИЙ ШАНС (бесплатно, один раз).",
-          zh:"你的终极技能 ✸ 以 ✦ 支付（每个纪元都更贵），约 40 秒冷却，会伤害所有敌人，但绝不会一击秒杀。它已就绪：放出去吧！若你的基地生命值跌破 20%，它会变成 ☠ 最后手段（免费，仅一次）。",
-          ar:"مهارتك القصوى ✸ تُدفع من ✦ (تزداد كلفتها مع كل حقبة)، وتُعاد شحنها في نحو 40 ثانية، وتصيب كل الأعداء دون أن تقتل أحداً دفعة واحدة. إنها جاهزة: أطلقها! وإذا هبطت صحة قاعدتك دون 20% تصبح ☠ الملاذ الأخير (مجاني، مرة واحدة)."},
-    obj:{fr:"Lancez votre pouvoir ultime",en:"Unleash your ultimate",es:"Usa tu poder definitivo",de:"Setze deine ultimative Fähigkeit ein",it:"Usa la tua abilità suprema",pt:"Use sua habilidade suprema",ru:"Примените коронную способность",zh:"使用你的大招",ar:"استخدم مهارتك القصوى"},
+    text:{fr:"Votre POUVOIR SPÉCIAL ✸ se paie en ✦ (de plus en plus cher à chaque ère), se recharge en 40 s environ et blesse TOUS les ennemis sans jamais tuer d'un coup. Il est prêt : lancez-le ! Si votre base tombe sous 20 % de PV, il devient ☠ DERNIER RECOURS (gratuit, une seule fois).",
+          en:"Your SPECIAL POWER ✸ is paid in ✦ (pricier with each era), recharges in about 40 s and hurts ALL enemies without ever killing outright. It's ready: unleash it! If your base drops below 20% HP it becomes ☠ LAST RESORT (free, one time).",
+          es:"Tu PODER ESPECIAL ✸ se paga en ✦ (más caro con cada era), se recarga en unos 40 s y daña a TODOS los enemigos sin matar nunca de golpe. ¡Está listo: lánzalo! Si tu base cae por debajo del 20 % de PV, se convierte en ☠ ÚLTIMO RECURSO (gratis, una sola vez).",
+          de:"Deine SPEZIALFÄHIGKEIT ✸ kostet ✦ (mit jedem Zeitalter teurer), lädt sich in etwa 40 s neu auf und verletzt ALLE Feinde, ohne je sofort zu töten. Sie ist bereit: Entfessle sie! Fällt deine Basis unter 20 % LP, wird sie zum ☠ LETZTEN MITTEL (gratis, einmalig).",
+          it:"Il tuo POTERE SPECIALE ✸ si paga in ✦ (più caro a ogni era), si ricarica in circa 40 s e ferisce TUTTI i nemici senza mai uccidere di colpo. È pronto: scatenalo! Se la tua base scende sotto il 20% di PV, diventa ☠ ULTIMA RISORSA (gratis, una sola volta).",
+          pt:"Seu PODER ESPECIAL ✸ é pago em ✦ (mais caro a cada era), recarrega em cerca de 40 s e fere TODOS os inimigos sem nunca matar de uma vez. Ele está pronto: use-o! Se sua base cair abaixo de 20% de PV, ele vira ☠ ÚLTIMO RECURSO (grátis, uma única vez).",
+          ru:"Ваша ОСОБАЯ СПОСОБНОСТЬ ✸ оплачивается ✦ (с каждой эпохой дороже), перезаряжается примерно за 40 с и ранит ВСЕХ врагов, но никогда не убивает сразу. Она готова — применяйте! Если база опустится ниже 20 % ОЗ, она превратится в ☠ ПОСЛЕДНИЙ ШАНС (бесплатно, один раз).",
+          zh:"你的特殊能力 ✸ 以 ✦ 支付（每个纪元都更贵），约 40 秒冷却，会伤害所有敌人，但绝不会一击秒杀。它已就绪：放出去吧！若你的基地生命值跌破 20%，它会变成 ☠ 最后手段（免费，仅一次）。",
+          ar:"قوتك الخاصة ✸ تُدفع من ✦ (تزداد كلفتها مع كل حقبة)، وتُعاد شحنها في نحو 40 ثانية، وتصيب كل الأعداء دون أن تقتل أحداً دفعة واحدة. إنها جاهزة: أطلقها! وإذا هبطت صحة قاعدتك دون 20% تصبح ☠ الملاذ الأخير (مجاني، مرة واحدة)."},
+    obj:{fr:"Lancez votre pouvoir spécial",en:"Use your special power",es:"Usa tu poder especial",de:"Setze deine Spezialfähigkeit ein",it:"Usa il tuo potere speciale",pt:"Use seu poder especial",ru:"Примените особую способность",zh:"使用特殊能力",ar:"استخدم قوتك الخاصة"},
     enter:()=>{ const p=game.p; p.specialCd=0; p.xp=Math.max(p.xp, specialXpCost(p)+30); TUT.specBase=game.specialsUsed; camFollow=true; },
     focus:()=>tutHudRect(b=>b.type==='special'),
     allow:a=>a.t==='special',
@@ -423,32 +423,32 @@ const TUT_STEPS = [
     done:()=>game.p.era>(TUT.eraBase||0),
   },
   { // 21 — fortifier la base
-    text:{fr:"Votre BASE aussi s'améliore : touchez-la, puis « Fortifier » — plus de PV ET plus d'✦ passif. Son menu offre aussi la GARDE du château (3 tireurs) et la nano-réparation.",
-          en:"Your BASE upgrades too: tap it, then \"Fortify\" — more HP AND more passive ✦. Its menu also offers the stronghold GUARD (3 shooters) and nano-repair.",
-          es:"Tu BASE también mejora: tócala y luego «Fortificar»: más PV Y más ✦ pasiva. Su menú también ofrece la GUARDIA de la fortaleza (3 tiradores) y la nano-reparación.",
-          de:"Auch deine BASIS wird besser: Tippe darauf, dann auf „Befestigen“ – mehr LP UND mehr passives ✦. Ihr Menü bietet außerdem die WACHE der Festung (3 Schützen) und die Nano-Reparatur.",
-          it:"Anche la tua BASE migliora: toccala, poi «Fortificare» — più PV E più ✦ passivo. Il suo menu offre anche la GUARDIA della fortezza (3 tiratori) e la nano-riparazione.",
-          pt:"Sua BASE também melhora: toque nela e depois em «Fortificar» — mais PV E mais ✦ passivo. O menu dela também oferece a GUARDA da fortaleza (3 atiradores) e a nano-reparação.",
-          ru:"Ваша БАЗА тоже улучшается: нажмите на неё, затем «Укрепить» — больше ОЗ И больше пассивного ✦. В её меню также есть ОХРАНА крепости (3 стрелка) и нано-ремонт.",
-          zh:"你的基地同样可以升级：点击它，再选“强化”——更多生命值，以及更多被动 ✦。它的菜单里还提供要塞守卫（3 名射手）和纳米修复。",
-          ar:"قاعدتك أيضاً تتطوّر: المسها ثم «تحصين» — صحة أكثر و✦ سلبية أكثر. وتتيح قائمتها كذلك حرس القلعة (3 رماة) والإصلاح النانوي."},
+    text:{fr:"Votre BASE aussi s'améliore : touchez-la, puis « Fortifier » — plus de PV ET plus d'✦ passif. Son menu offre aussi la GARDE de la base (3 tireurs) et la nano-réparation.",
+          en:"Your BASE upgrades too: tap it, then \"Fortify\" — more HP AND more passive ✦. Its menu also offers the base GUARD (3 shooters) and nano-repair.",
+          es:"Tu BASE también mejora: tócala y luego «Fortificar»: más PV Y más ✦ pasiva. Su menú también ofrece la GUARDIA de la base (3 tiradores) y la nano-reparación.",
+          de:"Auch deine BASIS wird besser: Tippe darauf, dann auf „Befestigen“ – mehr LP UND mehr passives ✦. Ihr Menü bietet außerdem die WACHE der Basis (3 Schützen) und die Nano-Reparatur.",
+          it:"Anche la tua BASE migliora: toccala, poi «Fortificare» — più PV E più ✦ passivo. Il suo menu offre anche la GUARDIA della base (3 tiratori) e la nano-riparazione.",
+          pt:"Sua BASE também melhora: toque nela e depois em «Fortificar» — mais PV E mais ✦ passivo. O menu dela também oferece a GUARDA da base (3 atiradores) e a nano-reparação.",
+          ru:"Ваша БАЗА тоже улучшается: нажмите на неё, затем «Укрепить» — больше ОЗ И больше пассивного ✦. В её меню также есть ОХРАНА базы (3 стрелка) и нано-ремонт.",
+          zh:"你的基地同样可以升级：点击它，再选“强化”——更多生命值，以及更多被动 ✦。它的菜单里还提供基地守卫（3 名射手）和纳米修复。",
+          ar:"قاعدتك أيضاً تتطوّر: المسها ثم «تحصين» — صحة أكثر و✦ سلبية أكثر. وتتيح قائمتها كذلك حرس القاعدة (3 رماة) والإصلاح النانوي."},
     obj:{fr:"Fortifiez votre base",en:"Fortify your base",es:"Fortifica tu base",de:"Befestige deine Basis",it:"Fortifica la tua base",pt:"Fortifique sua base",ru:"Укрепите базу",zh:"加固你的基地",ar:"حصّن قاعدتك"},
     enter:()=>{ const p=game.p; TUT.fortBase=(p.fortLvl||1); tutGrant(700,700,200); camFollow=false; tutCam(p.x); },
     focus:()=>tutWorldRect(game.p.x),
     done:()=>(game.p.fortLvl||1)>(TUT.fortBase||1) || (TUT.fortBase||1)>=3,   // déjà au maximum : étape acquise
   },
   { // 21b — RÉPARER (dégâts mis en scène)
-    text:{fr:"🔧 RÉPARER : votre château et vos bâtiments ont pris des coups. Touchez 🔧 TOUT pour tout remettre à neuf (le prix dépend des dégâts). La nano-réparation (menu du château) s'en charge toute seule.",
-          en:"🔧 REPAIR: your stronghold and buildings took hits. Tap 🔧 ALL to restore everything (the price depends on the damage). Nano-repair (stronghold menu) takes care of it by itself.",
-          es:"🔧 REPARAR: tu fortaleza y tus edificios han recibido golpes. Toca 🔧 TODO para restaurarlo todo (el precio depende de los daños). La nano-reparación (menú de la fortaleza) se encarga sola.",
-          de:"🔧 REPARIEREN: Deine Festung und deine Gebäude haben Treffer abbekommen. Tippe auf 🔧 ALLES, um alles instand zu setzen (der Preis hängt vom Schaden ab). Die Nano-Reparatur (Festungsmenü) erledigt das von selbst.",
-          it:"🔧 RIPARARE: la tua fortezza e i tuoi edifici hanno subito colpi. Tocca 🔧 TUTTO per ripristinare tutto (il prezzo dipende dai danni). La nano-riparazione (menu della fortezza) se ne occupa da sola.",
-          pt:"🔧 REPARAR: sua fortaleza e seus edifícios sofreram golpes. Toque em 🔧 TUDO para restaurar tudo (o preço depende do dano). A nano-reparação (menu da fortaleza) cuida disso sozinha.",
-          ru:"🔧 РЕМОНТ: ваша крепость и здания пострадали. Нажмите 🔧 ВСЁ, чтобы всё восстановить (цена зависит от повреждений). Нано-ремонт (меню крепости) делает это сам.",
-          zh:"🔧 修复：你的要塞和建筑受到了打击。点击 🔧 全部 即可全部修复（价格取决于损伤程度）。纳米修复（要塞菜单）会自动处理。",
-          ar:"🔧 الإصلاح: تلقّت قلعتك ومبانيك ضربات. المس 🔧 الكل لإصلاح كل شيء (يعتمد السعر على حجم الضرر). والإصلاح النانوي (قائمة القلعة) يتكفّل بذلك تلقائياً."},
+    text:{fr:"🔧 RÉPARER : votre base et vos bâtiments ont pris des coups. Touchez 🔧 TOUT pour tout remettre à neuf (le prix dépend des dégâts). La nano-réparation (menu de la base) s'en charge toute seule.",
+          en:"🔧 REPAIR: your base and buildings took hits. Tap 🔧 ALL to restore everything (the price depends on the damage). Nano-repair (base menu) takes care of it by itself.",
+          es:"🔧 REPARAR: tu base y tus edificios han recibido golpes. Toca 🔧 TODO para restaurarlo todo (el precio depende de los daños). La nano-reparación (menú de la base) se encarga sola.",
+          de:"🔧 REPARIEREN: Deine Basis und deine Gebäude haben Treffer abbekommen. Tippe auf 🔧 ALLES, um alles instand zu setzen (der Preis hängt vom Schaden ab). Die Nano-Reparatur (Basismenü) erledigt das von selbst.",
+          it:"🔧 RIPARARE: la tua base e i tuoi edifici hanno subito colpi. Tocca 🔧 TUTTO per ripristinare tutto (il prezzo dipende dai danni). La nano-riparazione (menu della base) se ne occupa da sola.",
+          pt:"🔧 REPARAR: sua base e seus edifícios sofreram golpes. Toque em 🔧 TUDO para restaurar tudo (o preço depende do dano). A nano-reparação (menu da base) cuida disso sozinha.",
+          ru:"🔧 РЕМОНТ: ваша база и здания пострадали. Нажмите 🔧 ВСЁ, чтобы всё восстановить (цена зависит от повреждений). Нано-ремонт (меню базы) делает это сам.",
+          zh:"🔧 修复：你的基地和建筑受到了打击。点击 🔧 全部 即可全部修复（价格取决于损伤程度）。纳米修复（基地菜单）会自动处理。",
+          ar:"🔧 الإصلاح: تلقّت قاعدتك ومبانيك ضربات. المس 🔧 الكل لإصلاح كل شيء (يعتمد السعر على حجم الضرر). والإصلاح النانوي (قائمة القاعدة) يتكفّل بذلك تلقائياً."},
     obj:{fr:"Réparez tout",en:"Repair everything",es:"Repara todo",de:"Repariere alles",it:"Ripara tutto",pt:"Repare tudo",ru:"Почините всё",zh:"全部修复",ar:"أصلح كل شيء"},
-    enter:()=>{ const p=game.p; tutGrant(500,500,150); p.hp=Math.min(p.hp, Math.max(1,p.maxhp-400));
+    enter:()=>{ const p=game.p; tutGrant(500,500,150); p.repBaseT=0; p.hp=Math.min(p.hp, Math.max(1,p.maxhp-400));
       for (const s of sideBuildSlots(p)) if (s.b && s.b.type!=='site') s.b.hp=Math.min(s.b.hp, Math.round(s.b.maxhp*0.5)); camFollow=false; camX=0; },
     focus:()=>tutHudRect(b=>b.type==='repairall'),
     allow:a=>a.t==='repairall', noReenter:true,
@@ -496,15 +496,15 @@ const TUT_STEPS = [
   },
   { // 23b — LA BASE À DEUX VIES (info) : bombe H, hiver nucléaire
     tap:true,
-    text:{fr:"☢ En VRAIE partie, la première base qui tombe RENAÎT, plus solide, et une BOMBE H rase la carte : armées, files d'attente, bâtiments. Seules les bases et la garde du château survivent ; l'hiver nucléaire divise ensuite 🌾 et 🪙 par deux pendant quelques minutes. Il faut donc abattre la base DEUX fois : gardez des réserves et rebâtissez vite.",
-          en:"☢ In a REAL match, the first base to fall is REBORN, tougher, and an H-BOMB razes the map: armies, queues, buildings. Only the bases and the stronghold guard survive; nuclear winter then halves 🌾 and 🪙 for a few minutes. So a base must be taken down TWICE: keep reserves and rebuild fast.",
-          es:"☢ En una partida REAL, la primera base que cae RENACE, más sólida, y una BOMBA H arrasa el mapa: ejércitos, colas, edificios. Solo sobreviven las bases y la guardia de la fortaleza; después el invierno nuclear reduce a la mitad 🌾 y 🪙 durante unos minutos. Así que hay que derribar la base DOS veces: guarda reservas y reconstruye rápido.",
-          de:"☢ In einer ECHTEN Partie ERSTEHT die erste gefallene Basis NEU, robuster, und eine WASSERSTOFFBOMBE legt die Karte in Schutt: Armeen, Warteschlangen, Gebäude. Nur die Basen und die Festungswache überleben; der nukleare Winter halbiert dann einige Minuten lang 🌾 und 🪙. Eine Basis muss also ZWEIMAL zerstört werden: Halte Reserven bereit und baue schnell wieder auf.",
-          it:"☢ In una partita VERA, la prima base che cade RINASCE, più solida, e una BOMBA H rade al suolo la mappa: eserciti, code, edifici. Sopravvivono solo le basi e la guardia della fortezza; poi l'inverno nucleare dimezza 🌾 e 🪙 per qualche minuto. Quindi una base va abbattuta DUE volte: tieni delle riserve e ricostruisci in fretta.",
-          pt:"☢ Em uma partida REAL, a primeira base que cai RENASCE, mais resistente, e uma BOMBA H arrasa o mapa: exércitos, filas, edifícios. Só as bases e a guarda da fortaleza sobrevivem; o inverno nuclear então reduz 🌾 e 🪙 pela metade por alguns minutos. Portanto é preciso derrubar a base DUAS vezes: mantenha reservas e reconstrua rápido.",
-          ru:"☢ В НАСТОЯЩЕЙ партии первая павшая база ВОЗРОЖДАЕТСЯ, крепче прежней, а ВОДОРОДНАЯ БОМБА сметает с карты армии, очереди и здания. Выживают только базы и охрана крепости; затем ядерная зима на несколько минут вдвое сокращает 🌾 и 🪙. Так что базу нужно уничтожить ДВАЖДЫ: держите запасы и быстро отстраивайтесь.",
-          zh:"☢ 在真正的对局中，第一座陷落的基地会重生，而且更加坚固，同时一枚氢弹会夷平整张地图：军队、队列、建筑。只有基地和要塞守卫能幸存；随后核冬天会让 🌾 和 🪙 减半，持续数分钟。所以必须摧毁基地两次：保留储备，快速重建。",
-          ar:"☢ في المباراة الحقيقية، تُبعث القاعدة الأولى التي تسقط من جديد أمتن مما كانت، وتمحو قنبلة هيدروجينية الخريطة: الجيوش والطوابير والمباني. لا ينجو إلا القواعد وحرس القلعة؛ ثم يخفض الشتاء النووي 🌾 و🪙 إلى النصف لبضع دقائق. لذا يجب إسقاط القاعدة مرتين: احتفظ بمخزون وأعد البناء بسرعة."},
+    text:{fr:"☢ En VRAIE partie, la première base qui tombe RENAÎT, plus solide, et une BOMBE H rase la carte : armées, files d'attente, bâtiments. Seules les bases et leur garde survivent ; l'hiver nucléaire divise ensuite 🌾 et 🪙 par deux pendant quelques minutes. Il faut donc abattre la base DEUX fois : gardez des réserves et rebâtissez vite.",
+          en:"☢ In a REAL match, the first base to fall is REBORN, tougher, and an H-BOMB razes the map: armies, queues, buildings. Only the bases and their guards survive; nuclear winter then halves 🌾 and 🪙 for a few minutes. So a base must be taken down TWICE: keep reserves and rebuild fast.",
+          es:"☢ En una partida REAL, la primera base que cae RENACE, más sólida, y una BOMBA H arrasa el mapa: ejércitos, colas, edificios. Solo sobreviven las bases y su guardia; después el invierno nuclear reduce a la mitad 🌾 y 🪙 durante unos minutos. Así que hay que derribar la base DOS veces: guarda reservas y reconstruye rápido.",
+          de:"☢ In einer ECHTEN Partie ERSTEHT die erste gefallene Basis NEU, robuster, und eine WASSERSTOFFBOMBE legt die Karte in Schutt: Armeen, Warteschlangen, Gebäude. Nur die Basen und ihre Wache überleben; der nukleare Winter halbiert dann einige Minuten lang 🌾 und 🪙. Eine Basis muss also ZWEIMAL zerstört werden: Halte Reserven bereit und baue schnell wieder auf.",
+          it:"☢ In una partita VERA, la prima base che cade RINASCE, più solida, e una BOMBA H rade al suolo la mappa: eserciti, code, edifici. Sopravvivono solo le basi e la loro guardia; poi l'inverno nucleare dimezza 🌾 e 🪙 per qualche minuto. Quindi una base va abbattuta DUE volte: tieni delle riserve e ricostruisci in fretta.",
+          pt:"☢ Em uma partida REAL, a primeira base que cai RENASCE, mais resistente, e uma BOMBA H arrasa o mapa: exércitos, filas, edifícios. Só as bases e a sua guarda sobrevivem; o inverno nuclear então reduz 🌾 e 🪙 pela metade por alguns minutos. Portanto é preciso derrubar a base DUAS vezes: mantenha reservas e reconstrua rápido.",
+          ru:"☢ В НАСТОЯЩЕЙ партии первая павшая база ВОЗРОЖДАЕТСЯ, крепче прежней, а ВОДОРОДНАЯ БОМБА сметает с карты армии, очереди и здания. Выживают только базы и их охрана; затем ядерная зима на несколько минут вдвое сокращает 🌾 и 🪙. Так что базу нужно уничтожить ДВАЖДЫ: держите запасы и быстро отстраивайтесь.",
+          zh:"☢ 在真正的对局中，第一座陷落的基地会重生，而且更加坚固，同时一枚氢弹会夷平整张地图：军队、队列、建筑。只有基地和基地守卫能幸存；随后核冬天会让 🌾 和 🪙 减半，持续数分钟。所以必须摧毁基地两次：保留储备，快速重建。",
+          ar:"☢ في المباراة الحقيقية، تُبعث القاعدة الأولى التي تسقط من جديد أمتن مما كانت، وتمحو قنبلة هيدروجينية الخريطة: الجيوش والطوابير والمباني. لا ينجو إلا القواعد وحرسها؛ ثم يخفض الشتاء النووي 🌾 و🪙 إلى النصف لبضع دقائق. لذا يجب إسقاط القاعدة مرتين: احتفظ بمخزون وأعد البناء بسرعة."},
     enter:()=>{ camFollow=false; camX=0; },
     focus:()=>null,
   },
@@ -674,12 +674,7 @@ function tutBuildCurrent(key){       // option à mettre en surbrillance dans le
   return !!(step && step.allow && step.allow({t:'build', type:key}));
 }
 /* ---- rendu (halo + carte) ---- */
-function tutWrap(text, maxW, font){
-  ctx.font = font; const words = text.split(' '), lines=[]; let cur='';
-  for (const w of words){ const test = cur? cur+' '+w : w;
-    if (ctx.measureText(test).width > maxW && cur){ lines.push(cur); cur=w; } else cur=test; }
-  if (cur) lines.push(cur); return lines;
-}
+function tutWrap(text, maxW, font){ ctx.font = font; return newsWrap(text, maxW); }   // coupe aussi le chinois/japonais (sans espaces)
 function drawTut(){
   if (!TUT) return;
   const step = TUT.steps[TUT.i];

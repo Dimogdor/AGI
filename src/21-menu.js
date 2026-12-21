@@ -131,6 +131,7 @@ $('startBtn').addEventListener('click', ()=>{
 });
 $('tutoStartBtn').addEventListener('click', startTutorial);
 $('storyBtn').addEventListener('click', ()=>{
+  if (net && !game) netDisconnect();
   audioInit(); musicStart();
   $('menu').style.display = 'none';
   pendingStart = null; intro = 0; introT = 0; introOut = 0;

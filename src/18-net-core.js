@@ -23,7 +23,7 @@ function ruinCode(slot, side){
 function serSide(s){
   return { hp:Math.round(s.hp), mh:Math.round(s.maxhp), f:Math.round(s.f), m:Math.round(s.m),
     w:Math.round(s.w), xp:Math.round(s.xp), era:s.era, tr:s.trans?1:0, cap:s.cap, st:s.stance,
-    fl:s.fortLvl||1, ar:s.autoRepair?1:0, scd:Math.round(s.specialCd*10)/10, lr:s.lastReady?1:0,
+    fl:s.fortLvl||1, ar:s.autoRepair?1:0, scd:Math.round(s.specialCd*10)/10, sg:Math.max(0, Math.round((s.siegeT||0)*10)/10), lr:s.lastReady?1:0,
     lu:s.lastUsed?1:0, fm:s.formation?1:0, pm:Math.round((s.prodMul||1)*100)/100,
     hcd:Math.round(s.heroCd||0), hs:Math.max(0, HERO_STANCES.indexOf(s.heroStance)), q:s.queue?s.queue.length:0,
     upg:s.upg, gn:(s.gar||[]).length, slots:s.slots.map(sl=>serBld(sl.b)),
@@ -45,7 +45,7 @@ function serialize(){
     ca:game.cata?CATA_KEYS.indexOf(game.cata):-1, cat:Math.round(game.cataT*10)/10, cax:Math.round(game.cataX||0),
     wc:Math.round(game.wClock||0),
     wi:game.winter?1:0, wt:Math.round(game.winterT||0),
-    pw:game.win?1:0, kills:game.kills, ekills:game.eKills,
+    pw:game.win?1:0, kills:game.kills, ekills:game.eKills, su:game.specialsUsed|0,
     p:serSide(game.p), e:serSide(game.e),
     pu:game.p.units.map(u2), eu:game.e.units.map(u2),
     neut:game.neut.map(n=>[n.owner===game.p?1:n.owner===game.e?-1:0, serBld(n.b), ruinCode(n, game.p)||-ruinCode(n, game.e)]),
@@ -93,7 +93,7 @@ function garrisonByIds(side, slot, ids){
   const set = new Set(ids||[]);
   const elig = side.units.filter(u=>set.has(u.id) && u.range>60 && !u.fly && u.role!=='support'
     && Math.abs(u.x-slot.x)<260).slice(0, free);
-  for (const u of elig){ slot.b.gar.push(u); side.units.splice(side.units.indexOf(u),1); }
+  for (const u of elig){ u.task=null; slot.b.gar.push(u); side.units.splice(side.units.indexOf(u),1); }
 }
 // ordre de position de l'invité (coordonnée déjà convertie côté invité en repère hôte)
 // ids vide = TOUTE l'armée (aucune sélection côté invité) — même bloc compact qu'en solo (assignPoint)
@@ -164,7 +164,7 @@ function applySnapshot(snap){
   g.t = SN(snap.t, 0, 1e7); g.dev = SN(snap.dev, 0, 1);
   if (snap.sv !== undefined) g.speed = clampSpeed(snap.sv);   // la vitesse de l'hôte fait foi (un vote accepté trop tard ne désynchronise plus)
   g.weather = SNAP_WEATHER.includes(snap.we)? snap.we : null; g.boon = SNAP_BOON.includes(snap.bo)? snap.bo : null;
-  g.kills = SN(snap.ekills, 0, 1e7)|0; g.eKills = SN(snap.kills, 0, 1e7)|0;
+  g.kills = SN(snap.ekills, 0, 1e7)|0; g.eKills = SN(snap.kills, 0, 1e7)|0; g.specialsUsed = SN(snap.su, 0, 1e7)|0;
   // cataclysme en cours (vue miroir : x → WORLD-x)
   const ck = isIdx(snap.ca, CATA_KEYS.length)? CATA_KEYS[snap.ca] : null;
   g.cata = ck; g.cataT = SN(snap.cat, 0, 600); g.cataDur = ck? CATAS[ck].dur : 0;
@@ -176,9 +176,9 @@ function applySnapshot(snap){
     if (!ser || typeof ser!=='object') return;
     loc.maxhp=SN(ser.mh, 1, 1e7, 1000); loc.hp=SN(ser.hp, 0, loc.maxhp);
     loc.f=SN(ser.f, 0, 1e9); loc.m=SN(ser.m, 0, 1e9); loc.w=SN(ser.w, 0, 1e9); loc.xp=SN(ser.xp, 0, 1e9);
-    loc.era=SN(ser.era, 0, 4)|0; loc.trans=!!ser.tr; loc.cap=SN(ser.cap, 0, 200, 30)|0;
+    loc.era=SN(ser.era, 0, 4)|0; loc.trans=!!ser.tr; loc.cap=SN(ser.cap, 0, 200, 30)|0; loc.capUp=loc.cap>=40;
     loc.stance=CMD_STANCES.includes(ser.st)? ser.st : 'charge'; loc.fortLvl=SN(ser.fl, 1, 3, 1)|0;
-    loc.autoRepair=!!ser.ar; loc.specialCd=SN(ser.scd, 0, 600); loc.lastReady=!!ser.lr; loc.lastUsed=!!ser.lu;
+    loc.autoRepair=!!ser.ar; loc.specialCd=SN(ser.scd, 0, 600); loc.siegeT=SN(ser.sg, 0, 600); loc.lastReady=!!ser.lr; loc.lastUsed=!!ser.lu;
     loc.formation=!!ser.fm; loc.prodMul=SN(ser.pm, 0, 10, 1);
     const upg = {}; if (ser.upg && typeof ser.upg==='object') for (const r of ROLES) upg[r.key] = SN(ser.upg[r.key], 0, 3)|0;
     loc.upg = upg;
@@ -272,13 +272,15 @@ function applyEvents(ev){
 }
 function onSnapshot(data){
   if (!game || game.net!=='guest' || !data || typeof data!=='object') return;
-  applySnapshot(data.s);
+  applySnapshot(data.s); game.snapAge = 0; game.silenceMsg = false;
   applyEvents(data.ev);
   evWatch();            // 1re grève / mise à jour / pluie / cataclysme : l'explication, dans la langue de l'invité
 }
 // l'invité fait juste avancer l'affichage (interpolation, animations, effets locaux)
 function netGuestTick(dt){
   if (!game || paused || game.over) return;
+  game.snapAge = (game.snapAge||0) + dt;
+  if (game.snapAge>4 && !game.silenceMsg){ game.silenceMsg = true; announce(tr('net_silence'), '#e8b86a'); }   // hôte muet (arrière-plan, réseau) : on le dit
   const ease = Math.min(1, dt*9);
   for (const side of [game.p, game.e]) for (const u of side.units){
     u.x += (u.tx - u.x)*ease; GX[u.id] = u.x;
@@ -360,5 +362,5 @@ function onPeerLeft(){
   }
   paused = false; netPause = null;
   announce(tr('a_net_dc'), '#ff5a4a');
-  if (!game.over){ game.over=true; game.win = game.net==='host'; setTimeout(showEnd, 600); }
+  if (!game.over){ game.over=true; game.win = true; setTimeout(showEnd, 600); }
 }

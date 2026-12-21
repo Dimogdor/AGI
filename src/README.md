@@ -45,7 +45,8 @@ de concaténation = l'ordre d'origine, donc le comportement est identique.
 | `16-news.js` | fil d'actualités du monde |
 | `16a-biomes.js` | lieux de campagne : ciel, fonds cuits en parallaxe, sol, nuit éclairée, météo |
 | `16b-campaign.js` | moteur de campagne « Les carnets de Germinal » (briefing, difficulté, doctrines, cartes, actes, radio) |
-| `16c-cine.js` | cinématiques : planches à l'encre, plans sur le terrain, portraits, choix |
+| `16c-cine.js` | cinématiques : lecteur, mise en page, plans sur le terrain, choix |
+| `16ca-encre.js` | boîte à outils des planches (aquarelle à la plume), objets partagés du récit, portraits |
 | `16d…16h-camp-m1…m5.js` | une mission de campagne par fichier : lieu, musique, règle, cinématiques |
 | `17-endgame.js` | fin de partie |
 | `18-net-core.js` | multijoueur : hôte autoritaire / invité miroir |
