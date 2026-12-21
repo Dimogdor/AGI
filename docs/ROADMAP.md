@@ -49,6 +49,14 @@
 - Audit des actions du joueur dans tous les états (bâtiments, base, barre d'actions, événements, invité en ligne, campagne,
   PC et téléphone) : aucun autre bug. Nouveaux tests durables : `tools/test-actions-states.mjs`, `tools/test-lint.mjs` (variables non déclarées).
 
+## Fait — v1.20 (graphismes et cohérence)
+- Cinématiques : toutes les planches (cinq missions, intro, carte, portraits) repeintes à l'aquarelle avec une boîte à outils commune
+  (`16ca-encre.js`) : un objet ou un personnage garde le même dessin partout ; planches plus grandes à l'écran.
+- En jeu : montagnes, arbres, ville, premier plan, décors et bâtiments de campagne au trait d'encre, assortis aux planches.
+- Cohérence : unités, ères et textes harmonisés dans les 9 langues (`docs/audit/COHERENCE-v120.md`) ; ordre et texte de l'intro.
+- Audit du code : 16 défauts corrigés (jeu sans audio, tutoriel en chinois et étapes bloquantes, victoire par abandon en ligne…),
+  test durable `tools/test-bugs-v120.mjs`.
+
 ## À venir
 - Refonte audio finale (voix procédurales à l'accent correct, répliques réécrites) — à la demande de l'auteur. Pistes proposées :
   ElevenLabs (voix natives 9 langues, émotions), OpenAI gpt-4o-mini-tts, Google/Azure, Chatterbox (libre) ; test d'écoute à l'aveugle d'abord.

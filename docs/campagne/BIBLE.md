@@ -264,27 +264,28 @@ Mado (bonnet de docker, écharpe rouge) ; Inès (casque de chantier blanc, lunet
 
 ## 10. Les planches (cinématiques à l'encre)
 
-Les planches sont des pages du carnet de Sol peintes à l'encre (`plateBase`, `inkLine`, `inkWash`,
-`inkHatch`, `inkFolk`, `plateEnd` dans `16c-cine.js`). Retour de l'auteur : des traits parasites et
-des dessins qui ne montrent pas clairement quelque chose. Règles pour toutes les planches :
+Les planches sont des **aquarelles à la plume** peintes sur la page du carnet de Sol (v1.20). Une planche =
+`plateOpen(g, w, h, t, clé, peintre)` (décor fixe, cuit une fois par taille et par langue) + quelques éléments animés +
+`plateEnd`. Tous les outils sont dans `16ca-encre.js`. Règles pour toutes les planches :
 
-1. **Un sujet par planche**, reconnaissable en une seconde, placé au tiers ou au centre. Au plus
-   **six éléments** : sujet, sol, un ou deux décors, un accent rouge, un texte.
-2. **Un trait = un objet** : chaque `inkLine` dessine un seul contour ; jamais de segment qui
-   relie deux objets (cause des traits parasites). Les contours fermés répètent leur premier point.
-3. **Silhouettes avant détails** : chaque objet est d'abord une tache (`inkWash`, opacité 0,15 à
-   0,6), puis un contour, puis au plus deux détails.
-4. **Une seule couleur d'accent** par planche : le rouge de Sol `#c42a1c` (le crayon, un drapeau,
-   un voyant), ou le bleu de 55 `#0b6fa8`, ou l'ambre d'une lampe `#e8a53c`. Le reste à l'encre
-   `#1f1b17` sur papier.
-5. **Mouvement discret** (un seul par planche) : un voyant qui clignote, une fumée qui monte, une
-   foule qui avance de 60 px en 5 s, un trait qui se dessine en 1,5 à 2 s. Jamais de tremblement.
-6. **Le texte dans l'image** (enseigne, écran, graffiti) est en Courier gras, 12 à 22 px, centré,
-   traduit dans les 9 langues. Il est court (≤ 30 caractères par ligne).
-7. **Le sol est à y = 230**, la ligne d'horizon à y = 150 à 190. Les personnes (`inkFolk`) font
-   22 à 30 px de haut ; un bâtiment fait 80 à 180 px.
-8. **Lisible en petit** : une planche doit rester claire sur un téléphone en paysage (480 × 270
-   affichée à environ 60 %). Pas de trait de moins de 1 px, pas de hachure plus serrée que 5 px.
+1. **Un sujet par planche**, reconnaissable en une seconde, et qui montre **ce que dit le texte** affiché dessous. Un dessin
+   qu'on ne sait pas nommer est retiré.
+2. **Un objet du récit = un seul dessin**, dans la boîte à outils, réutilisé partout : robinet et compteur, bipeur, poste de
+   radio, lampe, barrage, chevalement, pylône de Radio-Quai, citadelle, centre de calcul, drone. Jamais redessiné dans une planche.
+3. **Un personnage garde ses couleurs** d'une planche à l'autre et sur son portrait (`perso`, `buste`) : Sol, Mado, Inès,
+   Anselme, Malik.
+4. **Un trait = un objet** : pas de segment qui relie deux objets ; les silhouettes sont pleines (`bloc` : lavis + trait),
+   puis au plus deux ou trois détails.
+5. **La couleur dit le lieu et l'heure** (nuit de Valmont, aube du port, été sec, hiver de la mine, cendre de la citadelle) ;
+   le rouge `#c42a1c` reste l'accent de Germinal, le bleu froid celui de la machine.
+6. **Mouvement discret** (un ou deux par planche) : voyant, fumée, goutte, trait qui se dessine. Jamais de tremblement.
+7. **Le texte dans l'image** (enseigne, écran) est court, dans un cadre (`panneau`), traduit dans les 9 langues.
+8. **Lisible en petit** : claire sur un téléphone en paysage (480 × 270 affichée à environ 60 %).
+9. **Géographie constante** : Valmont sur l'estuaire de l'Aube, le barrage en amont, la mine sur le plateau au nord, la
+   citadelle dans la plaine. La carte du carnet (`campMap`) fait référence.
+
+Les décors en jeu passent par la même main (`encrerCalque` : trait et grain sur chaque calque cuit). Pour relire toutes les
+planches d'un coup : `node tools/audit-visuel-planches.mjs`.
 
 Format de description dans les fichiers de mission :
 
