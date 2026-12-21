@@ -262,7 +262,7 @@ function loop(now){
   ctx.fillStyle='#0d0a0a'; ctx.fillRect(0,0,W,H);
   if (PERF.on) PERF.t0 = performance.now();
   try { render(dt); }
-  catch(err){ ctx.setTransform(SCALE,0,0,SCALE,0,0); console.error(err); }
+  catch(err){ for (let i=0;i<40;i++) ctx.restore(); ctx.setTransform(SCALE,0,0,SCALE,0,0); console.error(err); }   // pile vidée : sinon un clip resté ouvert rogne toutes les images suivantes
   if (PERF.on){ PERF.rend += (performance.now()-PERF.t0 - PERF.rend)*0.15; drawPerfHud(); }
   if (CHEAT.unlocked && CHEAT.open && game && !game.over && !game.net) drawCheatPanel();
   if (WARMQ.length) warmTick(2);           // préchauffe étalée des sprites (voir prewarmSprites)

@@ -67,7 +67,8 @@ function inkPaperGrain(){ if (INK_GRAIN) return INK_GRAIN; const n = 256, c = do
   k.putImageData(im, 0, 0); return (INK_GRAIN = c); }
 const PLATE_CACHE = new Map();                            // clé|langue|échelle → canvas (5 au plus : ~1 cinématique)
 function plateBake(g, key, paint, page){
-  const z = Math.min(SETTINGS.quality==='low'? 2 : 4, Math.ceil(g.getTransform().a*2)/2) || 1, k = key+'|'+SETTINGS.lang+'|'+z; let c = PLATE_CACHE.get(k);
+  const z = Math.min(SETTINGS.quality==='low'? 2 : 4, Math.ceil(g.getTransform().a*2)/2) || 1, k = key+'|'+SETTINGS.lang+'|'+z; let c = PLATE_CACHE.get(k) || PLATE_CACHE.get(key+'|'+SETTINGS.lang+'|'+(z-0.5));   // un léger zoom (travelling) ne recuit pas la planche
+ 
   if (!c){ c = document.createElement('canvas'); c.width = Math.round(480*z); c.height = Math.round(270*z); const q = c.getContext('2d'); q.scale(z, z); q.lineJoin = q.lineCap = 'round';
     let s = 7; for (const ch of key) s = (s*31+ch.charCodeAt(0))%2147483647; inkSeed(s);
     if (page){ q.save(); const e = [], J = () => inkBet(-1.6, 1.6);                                               // la peinture s'arrête avant le bord de la page, à main levée
@@ -83,7 +84,7 @@ function plateLayer(g, key, paint){ plateBake(g, key, paint, false); }
 function plateOpen(g, w, h, t, key, paint){
   const sc = Math.min(w/480, h/270); g.drawImage(cinePaper(), 0, 0, w, h);
   g.save(); g.translate((w-480*sc)/2, (h-270*sc)/2); g.scale(sc, sc);
-  if (t<1.5){ g.beginPath(); for (let i=0;i<6;i++){ const p = clamp((t+0.12-i*0.13)/0.75, 0, 1), e = 1-(1-p)*(1-p); if (e>0) g.roundRect(-30, i*45-6, 30+e*500, 57, 24); } g.clip(); }   // la page se peint, en six coups de brosse
+  if (t<1.5){ g.beginPath(); for (let i=0;i<6;i++){ const p = clamp((t+0.12-i*0.13)/0.75, 0, 1), e = 1-(1-p)*(1-p); if (e>0) (g.roundRect||g.rect).call(g, -30, i*45-6, 30+e*500, 57, 24); } g.clip(); }   // la page se peint, en six coups de brosse
   plateBake(g, key, paint, true); g.beginPath(); g.rect(9.8, 8.8, 460.4, 252.4); g.clip(); }
 
 /* ---------- ciel, sol, lointains ---------- */

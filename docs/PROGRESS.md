@@ -24,3 +24,4 @@ Audits : `docs/audit/` (BUGS, VISUEL, LORE-CHRONO, FACTIONS). Arbitrages de l'au
 | v1.20 | Planches, portraits, carte et décors en jeu repeints (boîte à outils commune) | orchestrateur | **intégré** (60223a2, a607441) | — |
 | v1.20 | Cohérence du récit et des noms, 9 langues (`docs/audit/COHERENCE-v120.md`) | writer | **intégré** (60223a2) | — |
 | v1.20 | Audit du code (solo, en ligne, tutoriel, 5 ères, 4 difficultés) : 16 défauts corrigés | reviewer + dev-gameplay | **intégré** (60223a2) | — |
+| v1.20 | Relecture avant livraison : 5 points (intro sur vieux WebView, choix final, nom du héros en ligne…) | reviewer | **corrigés** | — |

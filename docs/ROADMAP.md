@@ -54,7 +54,7 @@
   (`16ca-encre.js`) : un objet ou un personnage garde le même dessin partout ; planches plus grandes à l'écran.
 - En jeu : montagnes, arbres, ville, premier plan, décors et bâtiments de campagne au trait d'encre, assortis aux planches.
 - Cohérence : unités, ères et textes harmonisés dans les 9 langues (`docs/audit/COHERENCE-v120.md`) ; ordre et texte de l'intro.
-- Audit du code : 16 défauts corrigés (jeu sans audio, tutoriel en chinois et étapes bloquantes, victoire par abandon en ligne…),
+- Audit du code : 21 défauts corrigés (jeu sans audio, tutoriel en chinois et étapes bloquantes, victoire par abandon en ligne…),
   test durable `tools/test-bugs-v120.mjs`.
 
 ## À venir

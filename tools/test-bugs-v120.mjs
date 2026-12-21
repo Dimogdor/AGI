@@ -57,13 +57,15 @@ const n = await page.evaluate(() => {
   newGame('HUM', 1, false); game.aiThink = 1e9;
   // réparation en recharge : message à l'écran
   game.p.hp = game.p.maxhp - 300; game.p.repBaseT = game.t + 12; game.p.f = game.p.m = 999;
-  let msg = null; const an = window.announce; window.announce = (m) => { msg = m; };
-  const r = tryRepairBase(game.p); window.announce = an; o.repRet = r; o.repMsg = msg;
+  let msg = null; const an = window.announceLocal; window.announceLocal = (m) => { msg = m; };
+  const r = tryRepairBase(game.p); window.announceLocal = an; o.repRet = r; o.repMsg = msg;
   // sérialisation → instantané invité : cap 40 (+10), pouvoirs utilisés, mode siège
   game.e.cap = 40; game.specialsUsed = 7; game.e.siegeT = 10; const snap = JSON.parse(JSON.stringify(serialize()));
   game.net = 'guest'; applySnapshot(snap);
   o.capUp = game.p.capUp; o.used = game.specialsUsed; o.siege = game.p.siegeT;
   game.e.cap = 30; const s2 = JSON.parse(JSON.stringify(serialize())); applySnapshot(s2); o.capDown = game.p.capUp;
+  // héros adverse annoncé : nom traduit dans la langue de l'invité
+  SETTINGS.lang = 'ru'; o.hero = netTxtOut({ q:'a_hero_ia', pr:'◆ nom de l\'hôte — ', he:1 }) === '◆ '+heroNameOf('IA',1)+' — '+tr('a_hero_ia'); SETTINGS.lang = 'fr';
   // départ de l'hôte : l'invité qui reste gagne
   game.over = false; game.net = 'guest'; net = net || {}; onPeerLeft(); o.guestWin = game.win === true; o.over = game.over;
   game.over = false; game.win = false; game.net = 'host'; paused = false; onPeerLeft(); o.hostWin = game.win === true;
@@ -72,7 +74,18 @@ check(n.repRet === false && /^🔧 1[0-2] s$/.test(n.repMsg||''), 'réparation d
 check(n.capUp === true && n.capDown === false, 'invité : « +10 » passe à acquis (cap 40) puis reste libre à 30');
 check(n.used === 7, 'invité : pouvoirs utilisés transmis ('+n.used+')');
 check(n.siege > 8, 'invité : minuterie du Mode Siège transmise ('+n.siege+')');
+check(n.hero, 'invité : le nom du héros adverse est traduit dans sa langue');
 check(n.guestWin && n.over && n.hostWin, 'le pair parti, celui qui reste gagne (invité et hôte)');
+
+console.log('\nVIEUX NAVIGATEUR (sans roundRect)');
+const v = await page.evaluate(() => { const o = {}; delete CanvasRenderingContext2D.prototype.roundRect; paused = false; settingsOpen = false; ctx.setTransform(SCALE,0,0,SCALE,0,0);
+  try { intro = 0; introT = 0.4; drawIntro(0); o.plate = true; } catch(e){ o.plate = e.message; } intro = -1;
+  // une exception sous un clip ne rogne pas les images suivantes : une image de la vraie boucle, avec un rendu qui échoue
+  newGame('HUM', 1, false); const r0 = window.render, ce = console.error; console.error = () => {}; window.render = () => { ctx.save(); ctx.beginPath(); ctx.rect(0,0,10,10); ctx.clip(); throw new Error('essai'); };
+  loop(performance.now()+16); window.render = r0; console.error = ce; ctx.fillStyle = '#ff0000'; ctx.fillRect(0,0,W,H); const d = ctx.getImageData(cv.width>>1, cv.height>>1, 1, 1).data; o.clip = d[0]>200 && d[1]<60;
+  game = null; return o; });
+check(v.plate === true, 'planche d\'intro dessinée sans roundRect'+(v.plate===true? '' : ' : '+v.plate));
+check(v.clip, 'une erreur de rendu ne laisse pas l\'écran rogné');
 check(errs.length === 0, 'aucune erreur de page'+(errs.length? ' : '+errs[0] : ''));
 await browser.close();
 if (fails){ console.log('\n✗ '+fails+' échec(s)'); process.exit(1); }
