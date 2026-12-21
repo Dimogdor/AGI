@@ -8,6 +8,7 @@
      terrain                      profil du relief (mêmes champs que TERRAIN_DEFAULT)
      layers:[{par,w,h,off,paint(g,w,h,rnd),a()}]  calques du plus lointain au plus proche ; par =
                                   parallaxe (0 = fixe, 1 = colle au sol) ; a() = opacité dynamique
+                                  nu:true = calque de lumière : ni trait de plume, ni grain
      sky2(vw,t)                   astres et nuages propres au lieu (avant les calques)
      back(vw,t)                   éléments animés derrière le champ de bataille (repère monde−camX)
      front(t)                     météo au premier plan (repère écran)
@@ -21,9 +22,20 @@ const biomeSS = () => Math.max(1, Math.min(2, Math.ceil(SCALE||1)));
 function biomeLayer(B, i){
   const SS = biomeSS(), key = B.id+'#'+i+'@'+SS; let c = BIOME_BAKED.get(key);
   if (!c){ const L = B.layers[i]; c = document.createElement('canvas'); c.width = L.w*SS; c.height = L.h*SS;
-    const g = c.getContext('2d'); g.scale(SS, SS); g.imageSmoothingEnabled = true; L.paint(g, L.w, L.h, biomeRnd(101+i*37+B.id.length*13)); BIOME_BAKED.set(key, c); }
+    const g = c.getContext('2d'); g.scale(SS, SS); g.imageSmoothingEnabled = true; L.paint(g, L.w, L.h, biomeRnd(101+i*37+B.id.length*13)); if (!L.nu) encrerCalque(c, SS, clamp(L.par/0.36, 0, 1)); BIOME_BAKED.set(key, c); }
   return c;
 }
+// v1.20 : la même main que les planches — un trait de plume cerne chaque calque (plus pâle au loin) et le grain du papier le teinte
+function encrerCalque(c, SS, pres){
+  const w = c.width, h = c.height, mk = () => { const k = document.createElement('canvas'); k.width = w; k.height = h; return k; }, sil = mk(), tex = mk(), g = c.getContext('2d');
+  let q = tex.getContext('2d'); q.drawImage(c, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = q.createPattern(inkPaperGrain(), 'repeat'); q.fillRect(0, 0, w, h);
+  for (let i=0;i<26;i++){ const x = lhash(i, 3+pres)*w, y = lhash(i, 5+pres)*h, r = (50+lhash(i, 7)*120)*SS, b = q.createRadialGradient(x,y,0,x,y,r), v = i%2? '40,34,46' : '255,246,224', a = i%2? 0.07 : 0.16; q.globalCompositeOperation = i%2? 'multiply' : 'soft-light';
+    b.addColorStop(0, 'rgba('+v+','+a+')'); b.addColorStop(0.8, 'rgba('+v+','+a*0.6+')'); b.addColorStop(1, 'rgba('+v+',0)'); q.fillStyle = b; q.fillRect(x-r, y-r, r*2, r*2); }                                             // pigment irrégulier
+  q.globalCompositeOperation = 'destination-in'; q.drawImage(c, 0, 0);
+  q = sil.getContext('2d'); q.drawImage(c, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#1f1b17'; q.fillRect(0, 0, w, h);
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0, 0, w, h); g.globalAlpha = 0.16+0.26*pres; const e = SS*(0.7+0.5*pres);
+  for (let k=0;k<8;k++) g.drawImage(sil, Math.cos(k*0.785)*e, Math.sin(k*0.785)*e);
+  g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-over'; g.drawImage(tex, 0, 0); }
 function biomeBack(B, vw, t){
   if (B.sky2) B.sky2(vw, t);
   for (let i=0;i<B.layers.length;i++){ const L = B.layers[i], a = L.a? L.a() : 1; if (a<=0.01) continue;
@@ -130,9 +142,9 @@ BIOMES.night = {
           if (rnd()<0.6){ g.fillStyle = 'rgb(24,28,52)'; g.fillRect(x+bw/2-1, h-bh-22, 2, 22); g.fillStyle = 'rgba(255,70,60,0.9)'; g.fillRect(x+bw/2-1.5, h-bh-24, 3, 3); }
           x += bw + 30 + rnd()*90; } } },
     { par:0.16, w:1024, h:200, off:4, paint: nightBlocks(false) },
-    { par:0.16, w:1024, h:200, off:4, paint: nightBlocks(true), a:()=> (game.camp && game.camp.litK) || 0 },
+    { par:0.16, w:1024, h:200, off:4, paint: nightBlocks(true), nu:true, a:()=> (game.camp && game.camp.litK) || 0 },
     { par:0.36, w:1024, h:128, off:5, paint: nightStreet(false) },
-    { par:0.36, w:1024, h:128, off:5, paint: nightStreet(true), a:()=> (game.camp && game.camp.litK) || 0 },
+    { par:0.36, w:1024, h:128, off:5, paint: nightStreet(true), nu:true, a:()=> (game.camp && game.camp.litK) || 0 },
   ],
   sky2(vw, t){                                                                           // lune voilée + quelques étoiles
     ctx.fillStyle = 'rgba(220,226,255,0.55)';

@@ -224,8 +224,8 @@ function cineLayout(s){
   let mode, box, plate = null, textW, pages;
   if (side){                                                         // planche à gauche, colonne de texte à droite
     const colW = Math.round(clamp(fs*17.5, 330, W*0.42));
-    const pw = W - colW - 24, ph = Math.min(H - 2*bh, pw*270/480);
-    plate = { x:rtl? colW+24 : 0, y:Math.round((H-ph)/2), w:pw, h:Math.round(ph) };
+    const pw0 = W - colW - 24, ph = Math.min(H - 2*bh, pw0*270/480), pw = Math.round(Math.min(pw0, ph*480/270*1.04)), dx = Math.round((pw0-pw)/2);
+    plate = { x:(rtl? colW+24 : 0) + dx, y:Math.round((H-ph)/2), w:pw, h:Math.round(ph) };
     textW = colW - 2*pad;
     const maxL = Math.max(3, Math.floor((H - 2*bh - 2*pad - nameH - cueH - (ps? ps+pad*0.6 : 0)) / lh));
     pages = cinePaginate(full, textW, Math.min(9, maxL));
@@ -234,8 +234,8 @@ function cineLayout(s){
     box = { x: rtl? 12 : W-colW-12, y: Math.round(Math.max(bh+6, (H-hh)/2)), w: colW, h: hh };
     mode = 'side';
   } else {
-    const maxL = (H*fr.k < 470)? 3 : 4;                             // hauteur réelle < 470 px CSS (téléphone) : 3 lignes
-    textW = Math.round(Math.min(fs*(L==='zh'? 27 : 29), W - 48 - (ps? ps+pad : 0) - 2*pad));
+    const maxL = 3;                                                 // lignes larges, boîte basse : la planche garde la hauteur
+    textW = Math.round(Math.min(fs*(L==='zh'? 33 : 37), W - 48 - (ps? ps+pad : 0) - 2*pad));
     pages = cinePaginate(full, textW, maxL);
     const nl = Math.max(...pages.map(p => p.length));
     const w = textW + 2*pad + (ps? ps+pad : 0);
@@ -245,7 +245,7 @@ function cineLayout(s){
       box = { x:Math.round((W-w)/2), y:H-hh-mg, w, h:hh };
       // hauteur de planche fixe sur toute la cinématique : calculée avec la boîte la plus haute (maxL lignes + portrait)
       const psM = Math.round(clamp(fs*3.5, 54, 86)), hMax = Math.max(psM + 2*pad, pad + Math.round(nf*1.9) + maxL*lh + cueH + Math.round(pad*0.5));
-      const top = Math.max(bh*0.7, fr.skip.y+fr.skip.h+6), ph = Math.max(H*0.42, H - hMax - mg - mg - top), pw = Math.min(W, ph*480/270*1.35);
+      const top = Math.max(bh*0.7, fr.skip.y+fr.skip.h+6), ph = Math.max(H*0.42, H - hMax - mg - mg - top), pw = Math.min(W, ph*480/270*1.04);
       plate = { x:Math.round((W-pw)/2), y:Math.round(top), w:Math.round(pw), h:Math.round(ph) };
     } else { mode = 'top'; box = { x:Math.round((W-w)/2), y:bh+mg, w, h:hh }; }
   }

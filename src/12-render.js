@@ -683,6 +683,8 @@ function drawBG(){
   ctx.fillStyle=gg; ctx.fill();
   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=rgbaC(shade(grass,1.4),0.5); ctx.lineWidth=2;
   ctx.beginPath(); for(let sx=0;sx<=vw;sx+=8){ const y=gY(sx+camX); sx?ctx.lineTo(sx,y):ctx.moveTo(sx,y);} ctx.stroke(); ctx.restore();
+  ctx.strokeStyle='rgba(31,27,23,0.62)'; ctx.lineJoin='round'; ctx.lineWidth=1.7; ctx.beginPath(); for(let sx=0;sx<=vw;sx+=8){ const y=gY(sx+camX)-1; sx?ctx.lineTo(sx,y):ctx.moveTo(sx,y);} ctx.stroke();   // le trait de plume du terrain
+  ctx.strokeStyle='rgba(31,27,23,0.30)'; ctx.lineWidth=1.1; ctx.beginPath(); for(let sx=0;sx<=vw;sx+=8){ const wx=sx+camX, y=gY(wx)+13+Math.sin(wx*0.09)*1.2; sx?ctx.lineTo(sx,y):ctx.moveTo(sx,y);} ctx.stroke();
   // STRATES : veines plus sombres parallèles à la surface — la terre a de la profondeur
   ctx.strokeStyle=rgbaC(shade(dirt,0.62),0.32); ctx.lineWidth=2.2;
   for (const d of [24, 46, 78]){ ctx.beginPath();
@@ -743,6 +745,7 @@ function drawBG(){
   drawCracks(dev, vw);           // le sol se craquèle à mesure que le monde meurt
   for (const z of game.zones) drawZone(z, dev, t, vw);
   drawDecor(dev, t, vw);                 // calque d'habillage cosmétique (épaves, végétation, débris…)
+  treeBudget = 1;
   if (!(B && B.trees===false)) for (const tr of TREES) drawTree(tr, dev, t, vw);
   // 4e ZONE BONUS temporaire : pilier doré qui grésille/oscille quand elle est disputée.
   if (game.bonusZone){
@@ -883,72 +886,41 @@ function cloudSprites(dev){
   return list;
 }
 let FARC = null;
+// crête : pics irréguliers reliés par des cols (hachage déterministe) ; renvoie [pics], chacun { x, h, v:[xCol, hCol] }
+function rangePeaks(wpx, step, hMin, hMax, sd){
+  const P = []; for (let i=-1; i*step<wpx+step; i++){ const h = lerp(hMin, hMax, Math.pow(lhash(i, sd), 1.3)); P.push({ x:i*step+(lhash(i, sd+1)-0.5)*step*0.55, h, i }); }
+  P.forEach((p,k) => { const q = P[k+1]; if (q) p.v = [lerp(p.x, q.x, 0.38+lhash(p.i, sd+2)*0.24), Math.min(p.h, q.h)*(0.42+lhash(p.i, sd+3)*0.24)]; }); return P; }
+// un massif à l'aquarelle : silhouette, versant à l'ombre, arêtes, névés, trait de plume que la distance éclaircit
+function paintRange(c, P, base, foot, col, ink, snowA, sd){
+  const jag = (a, b, n, k, s) => { const o = []; for (let i=1;i<n;i++){ const u = i/n; o.push(lerp(a[0],b[0],u)+(lhash(i, s)-0.5)*k, lerp(a[1],b[1],u)+(lhash(i, s+7)-0.5)*k); } return o; };
+  const line = [], tops = []; for (let k=0;k<P.length-1;k++){ const p = P[k], q = P[k+1], T = [p.x, base-p.h], V = [p.v[0], base-p.v[1]], N = [q.x, base-q.h], L = jag(T, V, 5, 9, sd+k*3), R = jag(V, N, 5, 9, sd+k*3+1);
+    line.push(...T, ...L, ...V, ...R); tops.push([T, L, V, k? tops[k-1][4] : [], R]); }
+  const poly = line.concat([line[line.length-2], foot, line[0], foot]), g = c.createLinearGradient(0, base-P.reduce((m,p) => Math.max(m,p.h), 0), 0, foot); g.addColorStop(0, shade(col, 0.94)); g.addColorStop(1, shade(col, 1.14));
+  c.fillStyle = g; inkTrace(c, poly); c.fill(); c.save(); c.clip();
+  for (let k=0;k<30;k++){ const x = lhash(k, sd+40)*line[line.length-2], y = base-lhash(k, sd+41)*90, r = 40+lhash(k, sd+42)*90, q = c.createRadialGradient(x,y,0,x,y,r), z = k%2? shade(col, 0.8) : shade(col, 1.25); q.addColorStop(0, rgbaC(z, 0.16)); q.addColorStop(0.8, rgbaC(z, 0.08)); q.addColorStop(1, rgbaC(z, 0)); c.fillStyle = q; c.fillRect(x-r, y-r, r*2, r*2); }      // pigment
+  tops.forEach(([T, L, V, , R], k) => { const p = P[k], sp = [T[0]+p.h*0.10, T[1]+p.h*0.30, T[0]-p.h*0.05, T[1]+p.h*0.52, T[0]+p.h*0.16, T[1]+p.h*0.78, T[0]+p.h*0.05, foot];                       // l'épine dorsale
+    c.fillStyle = shade(col, 0.66); c.globalAlpha = 0.42; inkTrace(c, [...T, ...L, ...V, V[0]+p.h*0.10, foot, sp[6], sp[7], sp[4], sp[5], sp[2], sp[3], sp[0], sp[1]]); c.fill();
+    c.fillStyle = '#fff4dc'; c.globalAlpha = 0.10; const W0 = k? tops[k-1][2] : [T[0]-60, foot]; inkTrace(c, [...T, sp[0],sp[1], sp[2],sp[3], T[0]-p.h*0.25,foot, W0[0],W0[1]]); c.fill(); c.globalAlpha = 1;
+    if (snowA>0.02 && p.h>84){ const m = (p.h-60)*0.62, w = m*0.95, l = lhash(k, sd+9)*4; c.globalAlpha = snowA; c.fillStyle = '#f6f4ee'; inkTrace(c, [T[0],T[1]-1, T[0]+w*1.05,T[1]+m*0.92, T[0]+w*0.62,T[1]+m*0.72, T[0]+w*0.44,T[1]+m*1.12+l, T[0]+w*0.14,T[1]+m*0.76, T[0]-w*0.12,T[1]+m*1.2, T[0]-w*0.40,T[1]+m*0.78, T[0]-w*0.66,T[1]+m*1.04, T[0]-w*1.02,T[1]+m*0.86]); c.fill();   // névé
+      c.fillStyle = shade(col, 0.95); c.globalAlpha = snowA*0.55; inkTrace(c, [T[0],T[1], T[0]+w*1.05,T[1]+m*0.92, T[0]+w*0.62,T[1]+m*0.72, T[0]+w*0.44,T[1]+m*1.12+l, sp[0],sp[1]]); c.fill(); c.globalAlpha = 1; }
+    pen(c, [...T, ...sp.slice(0,6)], 1.3, ink, { a:0.55 }); for (let h=1;h<6;h++){ const u = h/6, x0 = lerp(T[0], V[0], u)-2, y0 = lerp(T[1], V[1], u)+8; pen(c, [x0,y0, x0-p.h*0.10,y0+p.h*0.20], 0.7, ink, { a:0.30 }); } });                                                                     // hachures du versant sombre
+  c.restore(); pen(c, line, 1.6, ink, { a:0.8 }); }
 function drawFarRange(vw, bot, dev, t){
   const devQ = Math.round(dev*20)/20;
-  // cuite pour la largeur visible MAXIMALE (zoom mini) : l'ancienne clé dépendait de la largeur
-  // courante, donc chaque cran de zoom recuisait toute la chaîne (flou compris) — saccade.
-  const maxVW = Math.ceil(W/ZMIN);
-  const key = devQ+'|'+maxVW;
-  // chaîne abaissée (amplitude 150 → 110) : ses sommets montaient jusqu'en haut de l'écran et
-  // recouvraient presque tout le ciel — c'est elle qu'on prenait pour un « ciel délavé »
-  const base = GROUND-140, amp = 110, topY = base-amp*1.62;
+  // cuite pour la largeur visible MAXIMALE (zoom mini), au rythme de la santé du monde (paliers de 0,05)
+  const maxVW = Math.ceil(W/ZMIN), key = devQ+'|'+maxVW, base = GROUND-104, topY = base-196;
   if (!FARC || FARC.key!==key){
-    const wpx = maxVW + Math.ceil(WORLD*0.04) + 40;
-    // PERF + PROFONDEUR DE CHAMP : cuite en BASSE résolution (0,6) puis agrandie — le lissage de
-    // l'agrandissement fait le flou de lointain. L'ancien filtre blur pleine résolution coûtait
-    // ~80 ms à chaque palier de santé du monde (saccade toutes les ~48 s) ; ici quelques ms.
-    const SS = 0.6;
-    const cv = document.createElement('canvas');
+    const wpx = maxVW + Math.ceil(WORLD*0.04) + 40, SS = 1, cv = document.createElement('canvas');
     cv.width = Math.ceil(wpx*SS); cv.height = Math.ceil((GROUND-topY+6)*SS);
     const c = cv.getContext('2d'); c.scale(SS,SS); c.translate(0,-topY);
-    // PERSPECTIVE AÉRIENNE : les montagnes lointaines prennent la teinte du HAUT du ciel
-    // (bleu-gris le jour), pas celle de l'herbe ni du crème de l'horizon.
-    const far = lerpColArr(devLerpAt(SKY_M, devQ), devLerpAt(SKY_T, devQ), 0.4);
-    const col = lerpColArr(devLerpAt(GRASS, devQ), far, 0.8);
-    const pts = [];
-    for (let x=0; x<=wpx+12; x+=12){
-      const h = Math.abs(Math.sin(x*0.0016))*amp + Math.abs(Math.sin(x*0.0041+1.7))*amp*0.5 + Math.abs(Math.sin(x*0.013+0.4))*amp*0.09;
-      pts.push([x, base-h, h]);
-    }
-    const ridge = () => { c.beginPath(); pts.forEach((p,i)=> i? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); };
-    ridge(); c.lineTo(wpx+12,GROUND+6); c.lineTo(0,GROUND+6); c.closePath();
-    const g=c.createLinearGradient(0,base-amp,0,base+30);
-    g.addColorStop(0,shade(col,1.18)); g.addColorStop(1,colS(col));
-    c.fillStyle=g; c.fill();
-    c.save(); c.clip();
-    // NEIGES ÉTERNELLES sur les plus hauts sommets (fondent puis disparaissent avec le monde)
-    const snowA = 0.82*Math.max(0, 1-devQ*1.7), snowH = amp*1.18;
-    if (snowA>0.02){
-      c.fillStyle = 'rgba(240,246,255,'+snowA.toFixed(3)+')'; c.beginPath();
-      let open = false;
-      const back = i => { for (let j=i-1; j>=0 && pts[j][2]>snowH; j--) c.lineTo(pts[j][0], pts[j][1]+pts[j].th*(0.55+0.45*Math.abs(Math.sin(j*2.3)*Math.cos(j*0.9)))); c.closePath(); open = false; };
-      for (let i=0;i<pts.length;i++){ const p = pts[i];
-        if (p[2]>snowH){ p.th = 2+(p[2]-snowH)*0.95;
-          if (!open){ c.moveTo(p[0],p[1]); open = true; }
-          c.lineTo(p[0],p[1]); }
-        else if (open) back(i);
-      }
-      if (open) back(pts.length);
-      c.fill();
-    }
-    // MODELÉ DU RELIEF (lumière haut-gauche) : chaque bande verticale est assombrie selon la
-    // pente qui descend vers la droite, éclaircie si elle monte. Pente LISSÉE sur une large
-    // fenêtre (±40 u) : sinon un trait vertical tombait sous chaque sommet, là où l'ombre et
-    // la lumière se rencontrent. Bandes jointives (un recouvrement doublait l'alpha → stries).
-    const hf = x => Math.abs(Math.sin(x*0.0016))*amp + Math.abs(Math.sin(x*0.0041+1.7))*amp*0.5 + Math.abs(Math.sin(x*0.013+0.4))*amp*0.09;
-    const sc = lerpColArr(col,[20,24,40],0.55);
-    const sg = c.createLinearGradient(0, base-amp*1.6, 0, base+10);
-    sg.addColorStop(0, rgbaC(sc,1)); sg.addColorStop(0.55, rgbaC(sc,0.55)); sg.addColorStop(1, rgbaC(sc,0));
-    const lg = c.createLinearGradient(0, base-amp*1.6, 0, base);
-    lg.addColorStop(0, 'rgba(255,248,236,1)'); lg.addColorStop(1, 'rgba(255,248,236,0)');
-    for (let x=0; x<=wpx; x+=5){ let dy=0; for (const o of [10,20,30,40]) dy += -(hf(x+o)-hf(x-o))*12/(2*o); dy/=4;
-      const y0 = base-hf(x)-2;
-      if (dy>0){ c.globalAlpha = Math.min(0.36, dy/12*0.5); c.fillStyle = sg; }
-      else { c.globalAlpha = Math.min(0.16, -dy/12*0.22); c.fillStyle = lg; }
-      c.fillRect(x, y0, 5, base+10-y0); }
-    c.globalAlpha = 1;
-    c.restore();
-    FARC = {key, cv, wpx, SS, topY};
+    // PERSPECTIVE AÉRIENNE : plus c'est loin, plus la pierre prend la teinte du ciel (et plus le trait pâlit)
+    const air = lerpColArr(devLerpAt(SKY_M, devQ), devLerpAt(SKY_T, devQ), 0.30), roc = devLerpAt([[122,126,140],[134,104,98],[66,58,62]], devQ), snow = 0.95*Math.max(0, 1-devQ*1.7), keep = INK_SD; inkSeed(77);
+    const A = lerpColArr(roc, air, 0.74), B = lerpColArr(roc, air, 0.46), hex = v => colS(v);
+    paintRange(c, rangePeaks(wpx, 176, 84, 186, 3.1), base, GROUND+6, hex(A), shade(hex(A), 0.62), snow*0.85, 11);
+    { const q = c.createLinearGradient(0, base-90, 0, base+20); q.addColorStop(0, rgbaC(colS(devLerpAt(SKY_M, devQ)), 0)); q.addColorStop(1, rgbaC(colS(devLerpAt(SKY_M, devQ)), 0.55)); c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = q; c.fillRect(0, topY, wpx, GROUND-topY+6); c.restore(); }   // la brume entre les deux massifs
+    paintRange(c, rangePeaks(wpx, 128, 34, 112, 8.7), base, GROUND+6, hex(B), shade(hex(B), 0.52), snow*0.9, 23);
+    { const q = c.createLinearGradient(0, base-70, 0, base+30); q.addColorStop(0, rgbaC(colS(devLerpAt(SKY_M, devQ)), 0)); q.addColorStop(1, rgbaC(colS(devLerpAt(SKY_M, devQ)), 0.62)); c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = q; c.fillRect(0, topY, wpx, GROUND-topY+6); c.restore(); }
+    inkSeed(keep); FARC = {key, cv, wpx, SS, topY};
   }
   const off = camX*0.04;
   ctx.drawImage(FARC.cv, -off, FARC.topY, FARC.wpx, GROUND-FARC.topY+6);
@@ -1174,124 +1146,72 @@ function paintLand(c, L, li, xa, xb, dq){
       c.fillStyle = fog([160,156,150], tk); c.beginPath(); c.ellipse(x-r*0.3, y-r*0.65, r*0.45, r*0.3, 0, 0, 6.283); c.fill(); }
   }
 }
+// SKYLINE À LA PLUME (v1.20) : à gauche la ville des gens (toits, citernes, antennes, fenêtres allumées), à droite les tours
+// de serveurs de la G·P·T (bandes de lumière). Cuite par palier de santé du monde ; les toits éventrés, la fumée et le feu restent vivants.
+let CITYC = null; const CITY_H = i => 60+((i*37)%70), CITY_G = i => 50+((i*53)%60);
+function citySprites(dev){
+  const dq = Math.round(dev*10)/10, SS = Math.min(2, spriteSS()), key = dq+'|'+SS; if (CITYC && CITYC.key===key) return CITYC;
+  const hz = devLerpAt(SKY_M, dq), haze = 0.40*(1-dq*0.45), keep = INK_SD, mk = (w, f) => { const cv = document.createElement('canvas'); cv.width = Math.ceil(w*SS); cv.height = Math.ceil(170*SS); const g = cv.getContext('2d'); g.scale(SS,SS); g.translate(0,160); inkSeed(61); f(g);
+    g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = rgbaC(colS(hz), haze); g.fillRect(0,0,cv.width,cv.height); return cv; };                                                   // perspective atmosphérique
+  const rb = clamp((dq-0.3)*1.8, 0, 1), eventre = (g, x, w, top, h1, f) => { if (!(rb > h1*0.9+0.08)) return f();                               // immeuble éventré : sa crête est arrachée, le ciel passe
+    const p = [], n = 7; for (let k=0;k<=n;k++) p.push(x-3+(w+6)*k/n, top+3+(k%2? 5 : 16)+lhash(k, h1*50)*10); g.save(); g.beginPath(); g.moveTo(x-6,10); g.lineTo(x-6,p[1]); for (let k=0;k<p.length;k+=2) g.lineTo(p[k],p[k+1]); g.lineTo(x+w+6,10); g.closePath(); g.clip(); f(); g.restore(); pen(g, p, 1.5); };
+  const C = [[122,106,104],[138,116,98],[108,112,128],[134,118,106],[116,110,122]], D = [54,50,56], T = ['cit','pente','ant',''];
+  const hum = mk(430, g => { for (let i=0;i<7;i++) eventre(g, 40+i*54, 34, -CITY_H(i), ((i*2654435)>>>0)%100/100, () => immeuble(g, 40+i*54, 8, 34, CITY_H(i)+8, colS(lerpColArr(C[i%5], D, dq*0.85)), { toit:dq>0.5? '' : T[i%4], tc:'#8a5040', lit:Math.max(0, 0.42-dq*0.5), bas:20 })); });
+  const ia = mk(430, g => { for (let i=0;i<6;i++){ const x = 10+i*60, h = CITY_G(i), c = colS(lerpColArr([86,98,120], [44,48,60], dq*0.85)); eventre(g, x, 40, -h, ((i*7654321)>>>0)%100/100, () => { bloc(g, [x,8, x+2,-h, x+38,-h, x+40,8], c, 1.5, { sh:0.6 }); bloc(g, inkRect(x-1,-h-4,42,5), shade(c,0.75), 1);
+      if (i%3===0){ pen(g, [x+20,-h-4, x+20,-h-20], 1.2); pen(g, [x+15,-h-14, x+25,-h-14], 0.8); } else if (i%3===1) bloc(g, inkRect(x+9,-h-12,22,8), shade(c,0.85), 1); }); } });
+  inkSeed(keep); return (CITYC = { key, hum, ia }); }
 function drawCity(dev){
   const par=0.7, vw=VW(), t=game?game.t:0;
   // DÉGRADATION VISIBLE : à mesure que la santé du monde chute, les immeubles s'éventrent
   // (toits déchiquetés), fument, puis BRÛLENT — la skyline raconte la fin du monde.
   const ruinBase = clamp((dev-0.3)*1.8, 0, 1);
-  const ruinTop = (bx, topY, bw2, h1)=>{                       // toit déchiqueté + fumée + feu
-    ctx.fillStyle='rgba(12,10,12,0.95)';
-    ctx.beginPath(); ctx.moveTo(bx, topY);
-    ctx.lineTo(bx+bw2*0.22, topY+7+h1*8); ctx.lineTo(bx+bw2*0.44, topY+2);
-    ctx.lineTo(bx+bw2*0.66, topY+9+h1*5); ctx.lineTo(bx+bw2*0.86, topY+3); ctx.lineTo(bx+bw2, topY+8);
-    ctx.lineTo(bx+bw2, topY-1); ctx.lineTo(bx, topY-1); ctx.closePath(); ctx.fill();
-    if (qFx()){
-      ctx.fillStyle='rgba(44,40,42,'+(0.30*ruinBase).toFixed(3)+')';                     // fumée du toit
-      for (let p2=0;p2<3;p2++){ const ph=((t*0.3+p2*0.33+h1)%1);
-        ctx.beginPath(); ctx.arc(bx+bw2*0.4+Math.sin(t*0.6+p2+h1*9)*6*ph, topY-4-ph*38, 3+ph*8, 0, 6.283); ctx.fill(); }
-      if (dev>0.55){ ctx.save(); ctx.globalCompositeOperation='lighter';                 // fenêtres en feu
-        const fl=Math.abs(Math.sin(t*5+h1*20));
-        ctx.fillStyle='rgba(255,'+(110+70*fl|0)+',40,'+(0.35*ruinBase).toFixed(3)+')';
-        ctx.fillRect(bx+bw2*0.28, topY+10, 6, 7); ctx.restore(); }
-    }
+  const ruinTop = (bx, topY, bw2, h1)=>{                       // le toit éventré est dans le sprite ; ici : fumée + feu
+    if (!qFx()) return;
+    ctx.fillStyle='rgba(44,40,42,'+(0.30*ruinBase).toFixed(3)+')';                       // fumée du toit
+    for (let p2=0;p2<3;p2++){ const ph=((t*0.3+p2*0.33+h1)%1);
+      ctx.beginPath(); ctx.arc(bx+bw2*0.45+Math.sin(t*0.6+p2+h1*9)*6*ph, topY+8-ph*42, 3+ph*8, 0, 6.283); ctx.fill(); }
+    if (dev>0.55){ const fl=Math.abs(Math.sin(t*5+h1*20)); ctx.save(); ctx.globalCompositeOperation='lighter';   // lueur du feu dans la brèche
+      ctx.globalAlpha=(0.55+0.35*fl)*ruinBase; ctx.drawImage(lightSprite('#ff7a2c'), bx+bw2*0.45-16, topY+2, 32, 32); ctx.restore(); }
   };
-  // PERSPECTIVE ATMOSPHÉRIQUE (v1.7) : la skyline lointaine se fond dans la brume de l'horizon
-  // au lieu de blocs ardoise opaques qui se confondaient avec les bases au premier plan ; toits
-  // variés (gradins, antennes, châteaux d'eau) et fenêtres plus discrètes.
-  const hz = devLerp(SKY_M), haze = 0.46*(1-dev*0.45);
-  const roofT = (bx, top, bw2, k, body)=>{                     // silhouette de toit variée
-    ctx.fillStyle=body;
-    if (k===1){ ctx.fillRect(bx+bw2*0.2, top-9, bw2*0.6, 9); }
-    else if (k===2){ ctx.fillRect(bx+bw2*0.5-0.8, top-16, 1.6, 16); ctx.fillRect(bx+bw2*0.5-3, top-5, 6, 5); }
-    else if (k===3){ ctx.fillRect(bx+bw2*0.25, top-6, 1.4, 6); ctx.fillRect(bx+bw2*0.55, top-6, 1.4, 6); ctx.fillRect(bx+bw2*0.2, top-13, bw2*0.42, 7); }
-    else { ctx.fillRect(bx-1.5, top, bw2+3, 2.4); }
-  };
-  ctx.save(); ctx.translate(-camX*par,0);
-  for (let i=0;i<7;i++){
-    const bx=40+i*54, bw=34, bh=60+((i*37)%70); if (bx-camX*par>vw+60||bx-camX*par<-90) continue;
-    const body=mix(mix([62,58,76],[26,24,34],dev), hz, haze), top=GROUND-bh;
-    roofT(bx, top, bw, i%4, body);
-    const g=ctx.createLinearGradient(bx,top,bx,GROUND); g.addColorStop(0,shade(body,1.1)); g.addColorStop(1,shade(body,0.82));
-    ctx.fillStyle=g; ctx.fillRect(bx,top,bw,bh);
-    ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.fillRect(bx,top,2,bh);                         // arête éclairée
-    if (dev<0.7){ ctx.fillStyle='rgba(255,214,150,'+(0.42-dev*0.5).toFixed(3)+')';
-      for(let wy=0;wy<bh-14;wy+=12) for(let wxn=0;wxn<3;wxn++) if(((i*7+wy+wxn*5)%4)===0) ctx.fillRect(bx+5+wxn*9,top+7+wy,4,5); }
-    const h1=((i*2654435)>>>0)%100/100;
-    if (ruinBase > h1*0.9+0.08) ruinTop(bx, top, bw, h1);
-  }
-  for (let i=0;i<6;i++){
-    const bx=WORLD*par-380+i*60, bh=50+((i*53)%60), top=GROUND-bh;
-    const body=mix(mix([46,58,78],[20,26,38],dev), hz, haze);
-    roofT(bx, top, 40, (i+2)%4, body);
-    const g=ctx.createLinearGradient(bx,top,bx,GROUND); g.addColorStop(0,shade(body,1.1)); g.addColorStop(1,shade(body,0.82));
-    ctx.fillStyle=g; ctx.fillRect(bx,top,40,bh);
-    ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.fillRect(bx,top,2,bh);
-    ctx.fillStyle='rgba(120,214,255,'+((0.24+0.12*Math.sin(t*2+i))*(1-ruinBase*0.7)).toFixed(3)+')';
-    for(let wy=6;wy<bh-6;wy+=12) ctx.fillRect(bx+5,top+wy,30,1.6);
-    const h1=((i*7654321)>>>0)%100/100;
-    if (ruinBase > h1*0.9+0.08) ruinTop(bx, top, 40, h1);
-  }
+  const C = citySprites(dev), off = camX*par, X2 = WORLD*par-390;
+  ctx.save(); ctx.translate(-off,0);
+  if (off < 470){ ctx.drawImage(C.hum, 0, GROUND-160, 430, 170);
+    for (let i=0;i<7;i++){ const h1=((i*2654435)>>>0)%100/100; if (ruinBase > h1*0.9+0.08) ruinTop(40+i*54, GROUND-CITY_H(i), 34, h1); } }
+  if (off+vw > X2-20){ ctx.drawImage(C.ia, X2, GROUND-160, 430, 170);
+    for (let i=0;i<6;i++){ const bx = X2+10+i*60, bh = CITY_G(i);
+      ctx.fillStyle='rgba(120,214,255,'+((0.42+0.16*Math.sin(t*2+i))*(1-ruinBase*0.7)).toFixed(3)+')'; const h1=((i*7654321)>>>0)%100/100, ru = ruinBase > h1*0.9+0.08; for (let wy=ru? 32 : 8;wy<bh-6;wy+=12) ctx.fillRect(bx+6, GROUND-bh+wy, 28, 1.8);       // les baies respirent
+      if (ru) ruinTop(bx, GROUND-bh, 40, h1); } }
   ctx.restore();
 }
-function drawTree(tr, dev, t, vw){
-  const x=tr.x-camX; if (x<-50||x>vw+50) return;
-  const y=gY(tr.x), s=tr.s, sway=Math.sin(t*0.8+tr.ph)*2*s*(1-dev), bark=mix([96,70,46],[50,42,38],dev);
-  if (dev<0.78) projShadow(x, y, 16*s);          // ombre portée de l'arbre
-  // ESSENCES VARIÉES (v1.8) : pins et peupliers parmi les feuillus, choisis par la position
-  const sp = lhash(Math.round(tr.x), 3.3);
-  if (sp<0.3 || sp>0.86){ treeAlt(sp<0.3? 'pine' : 'poplar', x, y, s, sway, dev, bark, tr); return; }
-  // TRONC détaillé : évasement de racines, fût à deux tons, branche maîtresse
-  ctx.fillStyle=shade(bark,0.8);
-  ctx.beginPath(); ctx.moveTo(x-6*s,y+3); ctx.quadraticCurveTo(x-2*s,y-4*s,x-2.6*s,y-12*s);
-  ctx.lineTo(x+2.6*s,y-12*s); ctx.quadraticCurveTo(x+2*s,y-4*s,x+6*s,y+3); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle=bark; ctx.lineWidth=6*s; ctx.lineCap='round';
-  ctx.beginPath(); ctx.moveTo(x,y+2); ctx.quadraticCurveTo(x+sway*0.5,y-34*s,x+sway,y-62*s); ctx.stroke();
-  ctx.strokeStyle=shade(bark,1.28); ctx.lineWidth=2*s;                          // arête éclairée du fût
-  ctx.beginPath(); ctx.moveTo(x-1.6*s,y); ctx.quadraticCurveTo(x+sway*0.5-1.6*s,y-30*s,x+sway-1.6*s,y-56*s); ctx.stroke();
-  ctx.strokeStyle=bark; ctx.lineWidth=3*s;                                      // branche maîtresse
-  ctx.beginPath(); ctx.moveTo(x+sway*0.6,y-40*s); ctx.quadraticCurveTo(x+sway+9*s,y-50*s,x+sway+15*s,y-58*s); ctx.stroke();
-  if (dev<0.78){
-    // CANOPÉE 3 couches : masse d'ombre, feuillage principal, amas de lumière — volume réel
-    const leaf=lerpColArr(devLerp(GRASS),[120,90,50],dev*0.7), cx=x+sway, cy=y-70*s, r=25*s*(1-dev*0.55);
-    ctx.fillStyle=shade(leaf,0.55);                                              // couche d'ombre (dessous)
-    ctx.beginPath(); ctx.arc(cx-r*0.5,cy+r*0.45,r*0.7,0,6.283); ctx.arc(cx+r*0.55,cy+r*0.4,r*0.75,0,6.283);
-    ctx.arc(cx,cy+r*0.5,r*0.8,0,6.283); ctx.fill();
-    const g=ctx.createRadialGradient(cx-r*0.3,cy-r*0.3,2,cx,cy,r*1.5);
-    g.addColorStop(0,shade(leaf,1.3)); g.addColorStop(1,shade(leaf,0.65));
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,6.283); ctx.arc(cx-r*0.62,cy+r*0.3,r*0.72,0,6.283); ctx.arc(cx+r*0.62,cy+r*0.22,r*0.78,0,6.283); ctx.arc(cx,cy-r*0.5,r*0.62,0,6.283); ctx.fill();
-    ctx.fillStyle=shade(leaf,1.5);                                               // amas de lumière (soleil haut-gauche)
-    ctx.beginPath(); ctx.arc(cx-r*0.42,cy-r*0.5,r*0.34,0,6.283);
-    ctx.arc(cx+r*0.1,cy-r*0.72,r*0.26,0,6.283); ctx.arc(cx-r*0.75,cy-r*0.05,r*0.24,0,6.283); ctx.fill();
-    if (qHi()){ ctx.fillStyle=rgbaC(shade(leaf,1.7),0.8);                        // feuilles piquées de lumière
-      for (let i2=0;i2<5;i2++){ const a2=tr.ph+i2*1.35, lx=cx+Math.cos(a2)*r*0.72, ly=cy+Math.sin(a2)*r*0.5-r*0.2;
-        ctx.fillRect(lx, ly, 2.2*s, 2.2*s); } }
-  } else { ctx.lineWidth=3*s; ctx.beginPath(); ctx.moveTo(x+sway,y-62*s); ctx.lineTo(x+sway-13*s,y-76*s);
-    ctx.moveTo(x+sway,y-54*s); ctx.lineTo(x+sway+14*s,y-70*s); ctx.stroke(); }
+// ARBRES À LA PLUME (v1.20) : trois essences × trois silhouettes, cuites une fois par palier de santé du monde (0,1) puis
+// blittées avec un cisaillement (le vent). Une seule cuisson par image : aucune saccade au changement de palier.
+const TREE_SPR = new Map(); let treeBudget = 0;
+function treeSprite(kind, v, dq){
+  const key = kind+v, e = TREE_SPR.get(key), SS = Math.min(2, spriteSS())*1.3; if (e && e.dq===dq && e.SS===SS) return e.cv; if (e && treeBudget<=0) return e.cv; treeBudget--;
+  const cv = document.createElement('canvas'); cv.width = Math.ceil(110*SS); cv.height = Math.ceil(122*SS); const g = cv.getContext('2d'), keep = INK_SD; g.scale(SS,SS); g.translate(55,114); paintTree(g, kind, v, dq); inkSeed(keep); TREE_SPR.set(key, { cv, dq, SS }); return cv; }
+function paintTree(g, kind, v, dq){
+  inkSeed(kind.length*97+v*31+5); const bark = colS(lerpColArr([164,122,84],[92,78,70],dq)), dead = dq>=0.78;
+  const bosses = (x, y, rx, ry, n, k) => { const o = []; for (let i=0;i<n;i++){ const a = i/n*6.283, b = (i+0.5)/n*6.283, r = 1+(lhash(i, v*5+n)-0.5)*0.22; o.push(x+Math.cos(a)*rx*(1-k), y+Math.sin(a)*ry*(1-k), x+Math.cos(b)*rx*r, y+Math.sin(b)*ry*r); } return o; };          // contour de feuillage festonné
+  if (dead){ pen(g, [-7,2, -2,-6, 0,-20], 5, bark, { s:true }); pen(g, [7,2, 2,-6, 0,-20], 5, bark, { s:true }); pen(g, [0,2, 2,-34, -2,-66], 7, bark, { s:true });
+    for (const [a,x1,y1,x2,y2] of [[36,12,-52,26,-68],[46,-12,-62,-24,-82],[56,8,-74,18,-96],[62,-6,-80,-9,-100]]) pen(g, [0,-a, x1,y1, x2*(1+v*0.1),y2], 3, bark, { s:true }); return; }
+  if (kind==='pine'){ const c = lerpColArr([64,104,76],[104,92,54],dq*0.9); bloc(g, [-3.4,2, -2.4,-30, 2.4,-30, 3.4,2], bark, 1.1, { sh:0.35 });
+    for (let i=0;i<4;i++){ const y = -12-i*17, w = 24-i*4.8-v, h = 31-i*2.4, p = [0,y-h]; for (let k=1;k<=4;k++) p.push(w*k/4+1.5,y-h+h*k/4-1, w*k/4-2.4,y-h+h*k/4+0.6); p.push(w*0.4,y+2.6, 0,y-0.6, -w*0.4,y+2.6); for (let k=4;k>=1;k--) p.push(-w*k/4+2.4,y-h+h*k/4+0.6, -w*k/4-1.5,y-h+h*k/4-1);
+      bloc(g, p, colS(csc(c, 0.86+i*0.09)), 1.3, { sh:0.9 }); for (let k=0;k<4;k++) pen(g, [w*(k*0.22-0.25),y-h*0.42+k*2, w*(k*0.26-0.34),y-3], 0.7, ENCRE, { a:0.45 }); } return; }
+  const leaf = lerpColArr(kind==='poplar'? [140,170,76] : [112,158,72], [178,118,52], clamp(dq*1.35, 0, 1)), thin = clamp((dq-0.35)/0.43, 0, 1), L = f => colS(csc(leaf, f));
+  if (kind==='poplar'){ bloc(g, [-3,2, -2,-36, 2,-36, 3,2], bark, 1.1, { sh:0.35 }); const w = 12-thin*4; bloc(g, bosses(0,-62, w,34-v*2, 11, 0.10), L(0.98), 1.4, { s:true, sh:0.95 });
+    for (let k=0;k<9;k++){ const y = -88+k*6.4, x = (lhash(k, v)-0.4)*w; pen(g, [x,y, x+2.4,y+3.4, x+5,y+1], 0.9, ENCRE, { s:true, a:0.5 }); } return; }
+  bloc(g, [-9,3, -4,-5, -3.4,-34, -14,-52, -10,-54, -1.4,-42, 1,-58, 4,-57, 3.4,-40, 13,-54, 16,-51, 4.6,-32, 4,-5, 9,3], bark, 1.3, { sh:0.35 }); for (const x of [-1.6,1]) pen(g, [x,-2, x+0.4,-16, x-0.4,-28], 0.7, ENCRE, { s:true, a:0.5 });                                                  // fût, racines, maîtresses branches
+  const M = [[-15,-60,17,14],[16,-62,18,14.5],[0,-54,20,12],[-9,-78,18,15],[10,-81,18,15.5],[1,-92,15,11]].map(([x,y,a,b],i) => [x*(1+v*0.07), y+((v+i)%3)*2, a*(1-thin*0.42), b*(1-thin*0.42)]);
+  const all = M.map(([x,y,a,b],i) => bosses(x, y, a, b, 7, 0.13)); for (const p of all){ g.fillStyle = ENCRE; inkTrace(g, p.map((q,i) => q), true); g.lineWidth = 3; g.strokeStyle = ENCRE; g.lineJoin = 'round'; g.stroke(); }                                                                                          // contour commun : une seule masse
+  M.forEach(([x,y,a,b],i) => aqua(g, all[i], L([0.74,0.70,0.66,1.02,0.90,1.16][i]), { s:true, sh:0.6 }));
+  M.forEach(([x,y,a,b],i) => { for (let k=0;k<3;k++){ const u = -0.55+k*0.5+(lhash(i*3+k, v)-0.5)*0.3, w = lhash(k, i+v)*0.5-0.05; pen(g, [x+a*u,y+b*w, x+a*(u+0.16),y+b*(w+0.26), x+a*(u+0.36),y+b*(w+0.04)], 0.95, ENCRE, { s:true, a:0.5 }); } });                                                            // touffes, à la plume
 }
-function treeAlt(kind, x, y, s, sway, dev, bark, tr){
-  const dead = dev>=0.78;
-  ctx.strokeStyle=bark; ctx.lineCap='round';
-  if (kind==='pine'){
-    ctx.lineWidth=4.4*s; ctx.beginPath(); ctx.moveTo(x,y+2); ctx.lineTo(x+sway*0.6,y-70*s); ctx.stroke();
-    if (dead){ ctx.lineWidth=1.8*s; ctx.beginPath();
-      for (let i=0;i<4;i++){ const yy=y-22*s-i*12*s, d=(i%2?1:-1); ctx.moveTo(x+sway*0.3*(i/4),yy); ctx.lineTo(x+d*(9-i*1.6)*s,yy-5*s); } ctx.stroke(); return; }
-    const pine = lerpColArr([52,96,70],[96,90,52],dev*0.9);
-    for (let i=0;i<3;i++){                                   // trois étages d'aiguilles, ombre à droite
-      const by=y-(16+i*17)*s, w=(19-i*4.6)*s, h=(30-i*4)*s, tx=x+sway*(0.4+i*0.25);
-      ctx.fillStyle=shade(pine,0.72); ctx.beginPath(); ctx.moveTo(x-w,by); ctx.lineTo(tx,by-h); ctx.lineTo(x+w,by); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=shade(pine,1.12); ctx.beginPath(); ctx.moveTo(x-w,by); ctx.lineTo(tx,by-h); ctx.lineTo(x-w*0.05,by-1.5*s); ctx.closePath(); ctx.fill();
-    }
-  } else {
-    ctx.lineWidth=4*s; ctx.beginPath(); ctx.moveTo(x,y+2); ctx.lineTo(x+sway*0.5,y-40*s); ctx.stroke();
-    if (dead){ ctx.lineWidth=1.8*s; ctx.beginPath(); ctx.moveTo(x+sway*0.5,y-40*s); ctx.lineTo(x+sway,y-72*s);
-      ctx.moveTo(x,y-34*s); ctx.lineTo(x-7*s,y-52*s); ctx.moveTo(x,y-44*s); ctx.lineTo(x+8*s,y-60*s); ctx.stroke(); return; }
-    const leaf = lerpColArr(lerpColArr(devLerp(GRASS),[150,170,80],0.25),[170,120,50],dev*0.8), cx=x+sway, cy=y-62*s;
-    ctx.fillStyle=shade(leaf,0.62); ctx.beginPath(); ctx.ellipse(cx+2*s,cy+3*s,11*s,30*s,0,0,6.283); ctx.fill();
-    const g=ctx.createLinearGradient(cx-11*s,cy-30*s,cx+11*s,cy+20*s); g.addColorStop(0,shade(leaf,1.35)); g.addColorStop(1,shade(leaf,0.7));
-    ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(cx,cy,10*s,28*s,0,0,6.283); ctx.fill();
-    if (qHi()){ ctx.fillStyle=rgbaC(shade(leaf,1.6),0.75);
-      for (let i=0;i<5;i++){ const a=tr.ph+i*1.3; ctx.fillRect(cx-4*s+Math.cos(a)*4*s, cy-18*s+i*7*s, 2*s, 2*s); } }
-  }
+function drawTree(tr, dev, t, vw){
+  const x=tr.x-camX; if (x<-90||x>vw+90) return;
+  const y=gY(tr.x), s=tr.s, sway=Math.sin(t*0.8+tr.ph)*2*(1-dev), sp=lhash(Math.round(tr.x), 3.3), v=(lhash(Math.round(tr.x), 5.1)*3)|0;
+  if (dev<0.78) projShadow(x, y, 16*s);
+  ctx.save(); ctx.translate(x, y+2); ctx.transform(s, 0, -sway*s/70, s, 0, 0);
+  ctx.drawImage(treeSprite(sp<0.3? 'pine' : sp>0.86? 'poplar' : 'leafy', v, Math.round(dev*10)/10), -55, -114, 110, 122); ctx.restore();
 }
 function drawNode(n){
   if (game.camp && game.camp.m.drawNode){ game.camp.m.drawNode(n, game.t, VW()); return; }   // campagne : le point d'eau a le visage du lieu (prise d'eau…)
@@ -2106,24 +2026,26 @@ function drawWrecks(vw){
 // plus vite que le monde — donne de la profondeur sans jamais masquer les unités (≤ 14 px au-dessus du sol)
 function drawForeground(vw){
   if (!qHi()) return;
-  const par = 1.38, off = camX*par, dev = game.dev||0, y0 = GROUND+24;
+  const par = 1.38, off = camX*par, dev = game.dev||0, y0 = GROUND+24, B = game.biome, sain = !(B && B.tufts===false) && dev<0.35;   // campagne intacte : herbes et clôture de pré ; ailleurs, les barbelés et les gravats
   for (let k=Math.floor((off-120)/230); k*230 < off+vw+120; k++){
-    const h = lhash(k, 91); if (h>0.62) continue;
+    const h = lhash(k, 91); if (h>(B && B.tufts===false? 0.36 : 0.62)) continue;                   // en mission, le premier plan reste discret
     const wx = k*230 + lhash(k,92)*120, x = wx - off, ty = (h*100|0)%3;
     const wm = wx/par, nearBase = wm < 300 || wm > WORLD-300;           // B4 : jamais de gravats à moins de 300 px d'une base
-    const type = (ty===0 && dev>0.6 && !nearBase)? 2 : ty;
-    const sp = fxSprite('FG'+type, 96, 44, g => { if (CANF) g.filter='blur(1.1px)';
+    let type = (ty===0 && dev>0.6 && !nearBase)? 2 : ty; if (sain) type = type===1? 3 : 0; else if (type===0 && B && B.tufts===false) continue;
+    const sp = fxSprite('FG'+type, 120, 44, g => { if (CANF) g.filter='blur(0.8px)';
       g.fillStyle='rgba(13,10,12,0.72)'; g.strokeStyle='rgba(13,10,12,0.8)'; g.lineCap='round';
-      if (type===0){ for (let i=0;i<22;i++){ const bx=10+i*3.5, bh=10+lhash(i,5)*26, bd=(lhash(i,6)-0.5)*14; g.lineWidth=1.6+lhash(i,7)*1.4;
+      if (type===0){ for (let i=0;i<24;i++){ const bx=20+i*3.4, bh=8+lhash(i,5)*28*Math.sin((i+2)/27*3.14), bd=(lhash(i,6)-0.5)*14; g.lineWidth=1.6+lhash(i,7)*1.4;
           g.beginPath(); g.moveTo(bx,44); g.quadraticCurveTo(bx+bd*0.3,44-bh*0.6,bx+bd,44-bh); g.stroke(); } }
-      else if (type===1){ g.lineWidth=3; g.beginPath(); g.moveTo(18,44); g.lineTo(21,8); g.moveTo(76,44); g.lineTo(73,12); g.stroke();
-        g.lineWidth=1.1; for (let r=0;r<2;r++){ g.beginPath(); g.moveTo(0,16+r*11); g.quadraticCurveTo(48,24+r*11,96,15+r*11); g.stroke();
-          for (let i=0;i<7;i++){ const bx=8+i*13, by=17+r*11+Math.sin(i/6*3.14)*4; g.beginPath(); g.moveTo(bx-2,by-2); g.lineTo(bx+2,by+2); g.moveTo(bx+2,by-2); g.lineTo(bx-2,by+2); g.stroke(); } } }
+      else if (type===1){ const post=(x,y)=>{ g.lineWidth=3.2; g.beginPath(); g.moveTo(x-2,44); g.lineTo(x+1,y); g.stroke(); }; post(14,10); post(60,7); post(106,12);   // barbelés tendus de poteau à poteau (aucun fil qui s'arrête dans le vide)
+        g.lineWidth=1.2; for (let r=0;r<2;r++) for (const [a,b] of [[14,60],[60,106]]){ const y=17+r*11, d=x=>y+Math.sin((x-a)/(b-a)*3.14)*4; g.beginPath(); g.moveTo(a,y); for (let x=a;x<=b;x+=4) g.lineTo(x,d(x)); g.stroke();
+          for (let x=a+8;x<b-3;x+=10){ g.beginPath(); g.moveTo(x-2,d(x)-2.4); g.lineTo(x+2,d(x)+2.4); g.moveTo(x+2,d(x)-2.4); g.lineTo(x-2,d(x)+2.4); g.stroke(); } } }
+      else if (type===3){ for (const x of [16,60,104]){ g.lineWidth=5; g.beginPath(); g.moveTo(x,44); g.lineTo(x+(x===60?1:-1),14); g.stroke(); } g.lineWidth=3.4; for (const y of [21,31]){ g.beginPath(); g.moveTo(8,y+1); g.lineTo(58,y-1); g.lineTo(112,y+1.5); g.stroke(); }                    // clôture de pré
+        g.lineWidth=1.5; for (let i=0;i<14;i++){ const bx=8+i*8, bh=6+lhash(i,5)*11; g.beginPath(); g.moveTo(bx,44); g.quadraticCurveTo(bx+1,44-bh*0.6,bx+(lhash(i,6)-0.5)*9,44-bh); g.stroke(); } }
       else { g.globalAlpha=0.35; g.lineWidth=2.6;                                   // B4 (v1.18) : poutre en biais et deux briques, au trait, à 35 %
-        g.beginPath(); g.moveTo(10,42); g.lineTo(70,18); g.stroke();
-        g.lineWidth=1.6; g.strokeRect(54,34,14,8); g.strokeRect(70,36,12,6);
-        g.beginPath(); g.moveTo(22,44); g.lineTo(34,38); g.stroke(); } });
-    ctx.drawImage(sp, x-48, y0-44, 96, 44);
+        g.beginPath(); g.moveTo(22,42); g.lineTo(82,18); g.stroke();
+        g.lineWidth=1.6; g.strokeRect(66,34,14,8); g.strokeRect(82,36,12,6);
+        g.beginPath(); g.moveTo(34,44); g.lineTo(46,38); g.stroke(); } });
+    ctx.drawImage(sp, x-60, y0-44, 120, 44);
   }
 }
 function drawGremlin(u, x, gy){
@@ -2592,11 +2514,13 @@ function dmgSmoke(x, topY, frac, t, seed){
 // (profil : 15 ms/image pour les seuls emplacements vides en Élevé) ; cuits une fois, ils ne
 // coûtent plus qu'un drawImage.
 const FXC = new Map();
+const FX_ENCRE = /^M(2(RADIO|HALL|GATE|CRANE|SILO|TERM|BARGE|GUNB|P)|3|4)/;   // bâtiments de campagne cernés à la plume, comme leurs décors
 function fxSprite(key, w, h, draw){
   const SS = spriteSS(), k = key+'@'+SS;
   let c = FXC.get(k);
   if (!c){ c = document.createElement('canvas'); c.width = Math.ceil(w*SS); c.height = Math.ceil(h*SS);
     const g = c.getContext('2d'); g.scale(SS,SS); const prev = TC; TC = g; try { draw(g); } finally { TC = prev; }
+    if (FX_ENCRE.test(key)) encrerCalque(c, SS, 1);
     if (FXC.size > 220) FXC.clear();                         // garde-fou (couleurs de lumière très variées)
     FXC.set(k, c); }
   return c;

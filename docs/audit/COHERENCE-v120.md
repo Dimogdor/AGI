@@ -1,7 +1,7 @@
 # Audit de cohérence des textes — v1.20
 
 Périmètre : planches et répliques M1 à M5, intro d'escarmouche, unités, ères, pouvoirs, héros, actualités, guide, tutoriel, fiche des stores.
-Méthode : lecture complète du français, contrôle croisé des 8 autres langues par script. **Appliqué dans `src/` pour la v1.20 (sauf `INTRO_PLATES`, à réordonner à part).**
+Méthode : lecture complète du français, contrôle croisé des 8 autres langues par script. **Appliqué dans `src/` pour la v1.20.**
 
 **Mode d'emploi**
 - Chercher par **clé** (`rEco`, `lore1`…) plutôt que par ligne : `16c`, `16d` et `16e` sont en cours d'édition, les numéros peuvent glisser.

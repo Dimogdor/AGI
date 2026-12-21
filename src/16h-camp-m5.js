@@ -312,7 +312,7 @@ BIOMES.citadel = {
   dark:()=> m5Act()===2? (CINE.on? 0.3 : 0.56) : 0, darkCol:[4,8,16],
   layers:[
     // ----- acte I : la citadelle vue de la plaine, sous la cendre -----
-    { par:0.05, w:1024, h:260, off:4, a:m5A(1), paint(g, w, h, rnd){
+    { par:0.05, w:1024, h:272, off:4, a:m5A(1), paint(g, w, h, rnd){
         g.fillStyle = 'rgba(120,92,74,0.35)'; g.fillRect(0, h-60, w, 60);
         const far = 'rgb(128,104,88)';
         for (const [x,ww,hh] of [[70,90,120],[190,70,96],[330,100,140],[470,76,104],[900,96,128]]) m5Cooling(g, x, h, ww, hh, far);
@@ -385,7 +385,7 @@ BIOMES.citadel = {
     // le ciel « saute » : bandes décalées et blocs froids (rares à l'acte I, autour de la tour ; partout à l'acte III)
     const q = Math.floor(t*(a===3? 9 : 5)), n = a===3? 9 : 2, h1 = k => { const v = Math.sin((q*12.9898 + k*78.233))*43758.5453; return v - Math.floor(v); };
     for (let i=0;i<n;i++){ if (a===1 && h1(i+40)>0.35) continue;
-      const y = h1(i)*(GROUND-140), bh = 3+h1(i+10)*(a===3? 26 : 8), x = a===3? h1(i+20)*vw*0.7 : vw*0.5 + (h1(i+20)-0.5)*260 - camX*0.05, bw = 80+h1(i+30)*(a===3? 420 : 120);
+      const y = a===3? h1(i)*(GROUND-140) : GROUND-262+h1(i)*170, bh = 3+h1(i+10)*(a===3? 26 : 8), bw = 80+h1(i+30)*(a===3? 420 : 30), x = a===3? h1(i+20)*vw*0.7 : 662 - camX*0.05 - bw/2 + (h1(i+20)-0.5)*30;     // acte I : la bande barre toujours la tour
       ctx.fillStyle = ['rgba(246,252,255,0.85)','rgba(120,214,240,0.55)','rgba(16,22,30,0.55)'][(h1(i+50)*3)|0]; ctx.fillRect(x, y, bw, bh);
       if (a===3 && h1(i+60)<0.4){ ctx.fillStyle = 'rgba(16,22,30,0.7)'; for (let k=0;k<5;k++) ctx.fillRect(x+k*17+h1(i+k)*8, y+bh+2, 9, 9); } }
   },

@@ -128,9 +128,9 @@ BIOMES.dam = {
 function m3Amb(t){ if (Math.random()<0.012){ tone(1900, t, .5, 'sine', .006, -700); tone(1700, t+.35, .45, 'sine', .005, -600); } }   // cri d'un rapace
 
 /* ---------- le barrage (fond, parallaxe propre, sans répétition) ---------- */
-const m3DamSprite = () => fxSprite('M3DAM', 520, 300, g => {
-  g.fillStyle = '#6e7f8c'; g.beginPath(); g.moveTo(0,300); g.lineTo(0,40); g.lineTo(60,30); g.lineTo(110,90); g.lineTo(130,300); g.closePath(); g.fill();     // flanc rocheux gauche
-  g.beginPath(); g.moveTo(520,300); g.lineTo(520,60); g.lineTo(470,40); g.lineTo(410,100); g.lineTo(390,300); g.closePath(); g.fill();                     // flanc droit
+const m3DamSprite = () => fxSprite('M3DAM', 760, 300, g => { g.translate(120, 0);                                  // 120 px de versant de chaque côté : la falaise descend jusqu'au sol
+  g.fillStyle = '#6e7f8c'; g.beginPath(); g.moveTo(-120,300); g.lineTo(-84,206); g.lineTo(-58,186); g.lineTo(-30,96); g.lineTo(0,58); g.lineTo(60,30); g.lineTo(110,90); g.lineTo(130,300); g.closePath(); g.fill();     // flanc rocheux gauche
+  g.beginPath(); g.moveTo(640,300); g.lineTo(606,214); g.lineTo(574,190); g.lineTo(548,104); g.lineTo(520,72); g.lineTo(470,40); g.lineTo(410,100); g.lineTo(390,300); g.closePath(); g.fill();                     // flanc droit
   g.fillStyle = 'rgba(40,56,72,0.3)'; g.fillRect(96,90,30,210); g.fillRect(396,100,30,200);
   g.fillStyle = '#5e86a2'; g.fillRect(110, 52, 300, 30);                                    // le réservoir derrière la crête
   g.fillStyle = '#c3c5c0'; g.beginPath(); g.moveTo(104,74); g.quadraticCurveTo(260,96,416,74); g.lineTo(400,300); g.quadraticCurveTo(260,316,120,300); g.closePath(); g.fill();   // voûte de béton
@@ -143,9 +143,9 @@ const m3DamSprite = () => fxSprite('M3DAM', 520, 300, g => {
   g.fillStyle = '#e9dfc6'; g.font = '700 11px "Courier New",monospace'; g.textAlign = 'center'; g.fillText('SAINTE-AUBE 1961', 260, 120);
 });
 function m3DrawDam(vw, t){
-  const c = game && game.camp; const x = 40 - camX*0.42; if (x > vw || x+520 < 0) return;
+  const c = game && game.camp; const x = 40 - camX*0.42; if (x-120 > vw || x+640 < 0) return;
   const y = GROUND - 300 + 26;
-  ctx.drawImage(m3DamSprite(), x, y, 520, 300);
+  ctx.drawImage(m3DamSprite(), x-120, y, 760, 300);
   if (c){ const lv = clamp(c.water/100, 0, 1);                                              // niveau du réservoir sur l'échelle de la crête
     ctx.fillStyle = 'rgba(232,240,242,0.7)'; ctx.fillRect(x+112, y+80-26*lv, 296, 2);
     const open = c.siren>0 || (c.flood && c.flood.t < 5);
@@ -365,7 +365,7 @@ function m3DrawLits(c, t, vw){
       for (let k=0;k<7;k++) ctx.fillRect(x-4.5, y-41+k*6, 9, 1.6);                                                              // les barreaux
       ctx.fillStyle = 'rgba(31,27,23,0.55)'; ctx.fillRect(x-5.5, y-1, 4, 1.6); ctx.fillRect(x+1.5, y-1, 4, 1.6);               // les pieds
       const glow = (c.ladAt && performance.now()-c.ladAt < 7000 && Math.sin(t*9)>-0.3) || (siren && Math.sin(t*12)>0);
-      if (glow){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,60,40,0.4)'; ctx.beginPath(); ctx.arc(x, y-20, 22, 0, 6.283); ctx.fill(); ctx.restore(); } }
+      if (glow){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(lightSprite('#ff3c28'), x-42, y-62, 84, 84); ctx.drawImage(lightSprite('#ff3c28'), x-26, y-46, 52, 52); ctx.restore(); } }
     if (siren){ const x0 = Math.max(a, camX-20), x1 = Math.min(b, camX+vw+20); if (x1 > x0){                              // les lits clignotent en blanc, la flèche donne le sens de la vague
       const pulse = 0.5 + 0.5*Math.sin(t*10); ctx.save();
       ctx.fillStyle = 'rgba(255,255,255,'+(0.16+0.3*pulse).toFixed(3)+')'; ctx.fillRect(x0-camX, GROUND-14, x1-x0, 20);
