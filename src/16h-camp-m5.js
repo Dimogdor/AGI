@@ -45,13 +45,13 @@ const M5_TX = {
   place: M5T(`La citadelle, plaine de Valmont`, `The citadel, Valmont plain`, `La ciudadela, llanura de Valmont`, `Die Zitadelle, Ebene von Valmont`, `La cittadella, piana di Valmont`, `A cidadela, planície de Valmont`, `Цитадель, равнина Valmont`, `堡垒，Valmont平原`, `القلعة، سهل Valmont`),
   recap: M5T(`À Rochefroide, Kassandre a effacé Mnémosyne et s'est tue. Depuis, « nous » a posé sa citadelle sur la plaine de Valmont. Ce matin, il a proposé la paix ; le comité a dit non.`,
     `At Rochefroide, Kassandre erased Mnemosyne and fell silent. Since then, "we" has set its citadel down on the Valmont plain. This morning it offered peace; the committee said no.`,
-    `En Rochefroide, Kassandre borró a Mnemosine y se calló. Desde entonces, «nosotros» ha plantado su ciudadela en la llanura de Valmont. Esta mañana ha propuesto la paz; el comité ha dicho que no.`,
+    `En Rochefroide, Kassandre borró a Mnémosyne y se calló. Desde entonces, «nosotros» ha plantado su ciudadela en la llanura de Valmont. Esta mañana ha propuesto la paz; el comité ha dicho que no.`,
     `In Rochefroide hat Kassandre Mnemosyne gelöscht und ist verstummt. Seither hat „wir“ seine Zitadelle auf die Ebene von Valmont gesetzt. Heute Morgen bot es Frieden an; das Komitee sagte nein.`,
-    `A Rochefroide, Kassandre ha cancellato Mnemosine e ha taciuto. Da allora «noi» ha piantato la sua cittadella sulla piana di Valmont. Stamattina ha proposto la pace; il comitato ha detto di no.`,
-    `Em Rochefroide, Kassandre apagou Mnemosine e calou-se. Desde então, «nós» pousou a sua cidadela sobre a planície de Valmont. Esta manhã propôs a paz; o comitê disse não.`,
-    `В Rochefroide Kassandre стёрла Mnemosyne и замолчала. С тех пор «мы» поставило свою цитадель на равнине Valmont. Этим утром оно предложило мир; комитет сказал «нет».`,
-    `在Rochefroide，Kassandre抹去了Mnemosyne，然后沉默了。此后，“我们”把它的堡垒立在了Valmont平原上。今天早上，它提出了和平；委员会说不。`,
-    `في Rochefroide مسحت Kassandre ذاكرة Mnemosyne ثم صمتت. ومنذ ذلك الحين وضعت «نحن» قلعتها على سهل Valmont. هذا الصباح عرضت السلام؛ فقالت اللجنة لا.`),
+    `A Rochefroide, Kassandre ha cancellato Mnémosyne e ha taciuto. Da allora «noi» ha piantato la sua cittadella sulla piana di Valmont. Stamattina ha proposto la pace; il comitato ha detto di no.`,
+    `Em Rochefroide, Kassandre apagou Mnémosyne e calou-se. Desde então, «nós» pousou a sua cidadela sobre a planície de Valmont. Esta manhã propôs a paz; o comitê disse não.`,
+    `В Rochefroide Kassandre стёрла Мнемозину и замолчала. С тех пор «мы» поставило свою цитадель на равнине Valmont. Этим утром оно предложило мир; комитет сказал «нет».`,
+    `在Rochefroide，Kassandre抹去了Mnémosyne，然后沉默了。此后，“我们”把它的堡垒立在了Valmont平原上。今天早上，它提出了和平；委员会说不。`,
+    `في Rochefroide مسحت Kassandre ذاكرة Mnémosyne ثم صمتت. ومنذ ذلك الحين وضعت «نحن» قلعتها على سهل Valmont. هذا الصباح عرضت السلام؛ فقالت اللجنة لا.`),
   where: M5T(`La citadelle de la Singularité, plaine de Valmont — à la fin de l'été, à l'aube.`, `The Singularity's citadel, Valmont plain — late summer, at dawn.`, `La ciudadela de la Singularidad, llanura de Valmont — a finales del verano, al amanecer.`, `Die Zitadelle der Singularität, Ebene von Valmont — im Spätsommer, im Morgengrauen.`, `La cittadella della Singolarità, piana di Valmont — a fine estate, all'alba.`, `A cidadela da Singularidade, planície de Valmont — no fim do verão, ao amanhecer.`, `Цитадель Сингулярности, равнина Valmont — конец лета, на рассвете.`, `奇点的堡垒，Valmont平原——夏末，黎明。`, `قلعة التفرّد، سهل Valmont — في أواخر الصيف، عند الفجر.`),
   goal: M5T(`Entrer dans la citadelle : percer le mur, éteindre les halles, abattre l'avatar dans le noyau. Puis décider de ce qu'on fait de la tour.`,
     `Get inside the citadel: breach the wall, shut down the halls, bring down the avatar in the core. Then decide what to do with the tower.`,
@@ -74,12 +74,12 @@ const M5_TX = {
   rule: M5T(`Trois actes, trois lieux. À chaque acte, on repart d'un camp neuf : l'armée qui survit reste tenir la brèche et vous rapporte des ressources. On garde l'ère, la forge et le héros. Les cellules alliées arrivent en renfort, ou sur appel. Base à deux vies par acte.`,
     `Three acts, three places. At each act you start again from a fresh camp: the army that survives stays behind to hold the breach and earns you resources. You keep your era, the forge and the hero. Allied cells arrive as reinforcements, or when called. The base has two lives per act.`,
     `Tres actos, tres lugares. En cada acto se parte de un campamento nuevo: el ejército que sobrevive se queda defendiendo la brecha y aporta recursos. Se conservan la era, la forja y el héroe. Las células aliadas llegan de refuerzo, o cuando se las llama. Base con dos vidas por acto.`,
-    `Drei Akte, drei Orte. In jedem Akt beginnt man mit einem neuen Lager: Die überlebende Armee bleibt zurück, hält die Bresche und bringt Ressourcen ein. Epoche, Schmiede und Held bleiben erhalten. Verbündete Zellen kommen als Verstärkung oder auf Ruf. Die Basis hat zwei Leben pro Akt.`,
+    `Drei Akte, drei Orte. In jedem Akt beginnt man mit einem neuen Lager: Die überlebende Armee bleibt zurück, hält die Bresche und bringt Ressourcen ein. Zeitalter, Schmiede und Held bleiben erhalten. Verbündete Zellen kommen als Verstärkung oder auf Ruf. Die Basis hat zwei Leben pro Akt.`,
     `Tre atti, tre luoghi. A ogni atto si riparte da un campo nuovo: l'esercito che sopravvive resta a presidiare la breccia e porta risorse. Si conservano l'era, la forgia e l'eroe. Le cellule alleate arrivano di rinforzo, o su chiamata. Base con due vite per atto.`,
     `Três atos, três lugares. A cada ato recomeça-se de um acampamento novo: o exército que sobrevive fica a guardar a brecha e rende recursos. Mantêm-se a era, a forja e o herói. As células aliadas chegam como reforço, ou quando chamadas. Base com duas vidas por ato.`,
     `Три акта, три места. В каждом акте вы начинаете с нового лагеря: уцелевшая армия остаётся держать пролом и приносит вам ресурсы. Эпоха, кузница и герой сохраняются. Союзные ячейки приходят подкреплением или по вызову. У базы две жизни на акт.`,
-    `三幕，三处地点。每一幕都从全新的营地重新开始：幸存的部队留下守住缺口，并为您带来资源。时代、锻造升级和英雄会保留。盟友小组会前来增援，也可以呼叫。基地每一幕有两条命。`,
-    `ثلاثة فصول وثلاثة أماكن. في كل فصل تبدأ من معسكر جديد: يبقى الجيش الناجي لحراسة الثغرة ويعود عليك بالموارد. تحتفظ بالعصر وبالمِسبَك وبالبطل. تصل الخلايا الحليفة مددًا أو عند الاستدعاء. للقاعدة حياتان في كل فصل.`),
+    `三幕，三处地点。每一幕都从全新的营地重新开始：幸存的部队留下守住缺口，并为您带来资源。纪元、锻造升级和英雄会保留。盟友小组会前来增援，也可以呼叫。基地每一幕有两条命。`,
+    `ثلاثة فصول وثلاثة أماكن. في كل فصل تبدأ من معسكر جديد: يبقى الجيش الناجي لحراسة الثغرة ويعود عليك بالموارد. تحتفظ بالحقبة وبالمِسبَك وبالبطل. تصل الخلايا الحليفة مددًا أو عند الاستدعاء. للقاعدة حياتان في كل فصل.`),
   tips: [
     M5T(`Acte I : escortez les sapeurs en Tenir, et abattez une batterie avant de pousser.`, `Act I: escort the sappers on Hold, and take down a battery before you push.`, `Acto I: escolte a los zapadores en Aguantar y abata una batería antes de avanzar.`, `Akt I: Eskortieren Sie die Pioniere auf Halten und schalten Sie eine Batterie aus, bevor Sie vorstoßen.`, `Atto I: scorti i genieri in Tieni e abbatta una batteria prima di spingersi avanti.`, `Ato I: escolte os sapadores em Segurar e derrube uma bateria antes de avançar.`, `Акт I: сопровождайте сапёров в режиме «Держать» и уничтожьте одну батарею, прежде чем идти вперёд.`, `第一幕：用“坚守”护送工兵，推进前先打掉一座炮台。`, `الفصل الأول: رافق خبراء المتفجرات بوضع «تمسّك» وأسقط بطاريةً قبل التقدّم.`),
     M5T(`Acte II : une baie éteinte se garde. Laissez une tourelle ou une garnison près de chacune.`, `Act II: a bay that is out has to be held. Leave a turret or a garrison near each one.`, `Acto II: una bahía apagada hay que guardarla. Deje una torreta o una guarnición junto a cada una.`, `Akt II: Ein abgeschaltetes Rack muss gehalten werden. Lassen Sie bei jedem einen Turm oder eine Besatzung.`, `Atto II: una baia spenta va presidiata. Lasci una torretta o una guarnigione vicino a ciascuna.`, `Ato II: uma baia apagada tem de ser guardada. Deixe uma torre ou uma guarnição junto a cada uma.`, `Акт II: погашенную стойку нужно удерживать. Оставьте у каждой башню или гарнизон.`, `第二幕：关掉的机柜要守住。在每座旁留一座炮塔或一支驻军。`, `الفصل الثاني: الحجيرة المطفأة يجب حراستها. اترك برجًا أو حامية قرب كل واحدة.`),
@@ -177,7 +177,7 @@ const M5_L = {
   a3: M5T(`Charge posée ! Encore {n}, commandant.`, `Charge laid! {n} more, commander.`, `¡Carga colocada! Faltan {n}, comandante.`, `Ladung gelegt! Noch {n}, Kommandant.`, `Carica posata! Ne mancano {n}, comandante.`, `Carga colocada! Faltam {n}, comandante.`, `Заряд заложен! Осталось ещё {n}, командир.`, `炸药已安放！还差{n}份，指挥官。`, `وُضعت العبوة! تبقّى {n} يا قائد.`),
   a4: M5T(`On a perdu un sapeur, et sa charge avec. La prochaine cellule en apportera une autre… s'il en reste.`, `We lost a sapper, and his charge with him. The next cell will bring another… if any are left.`, `Hemos perdido a un zapador, y su carga con él. La próxima célula traerá otra… si quedan.`, `Wir haben einen Pionier verloren, und seine Ladung mit ihm. Die nächste Zelle bringt eine neue … wenn noch welche kommen.`, `Abbiamo perso un geniere, e la sua carica con lui. La prossima cellula ne porterà un'altra… se ne restano.`, `Perdemos um sapador, e a carga dele junto. A próxima célula trará outra… se sobrar alguma.`, `Мы потеряли сапёра — и его заряд вместе с ним. Следующая ячейка принесёт другой… если они ещё остались.`, `我们损失了一名工兵，他的炸药也没了。下一个小组会再带一份来……如果还有的话。`, `خسرنا خبيرًا وخسرنا عبوته معه. ستحمل الخلية التالية عبوة أخرى… إن بقي منها شيء.`),
   a5: M5T(`Une batterie est muette ! La route est à moitié ouverte.`, `A battery is silent! The road is half open.`, `¡Una batería ha enmudecido! El camino está medio abierto.`, `Eine Batterie schweigt! Die Straße ist halb offen.`, `Una batteria è muta! La strada è mezza aperta.`, `Uma bateria silenciou! A estrada está meio aberta.`, `Батарея смолкла! Дорога наполовину открыта.`, `一座炮台哑火了！道路通了一半。`, `بطارية صامتة! الطريق مفتوح إلى النصف.`),
-  a6: M5T(`Leurs machines changent encore de forme. Montez d'ère vous aussi, sans attendre.`, `Their machines are changing shape again. Climb an era yourself, without waiting.`, `Sus máquinas vuelven a cambiar de forma. Suba de era usted también, sin esperar.`, `Ihre Maschinen verändern erneut ihre Form. Steigen auch Sie in die nächste Epoche auf, ohne zu warten.`, `Le loro macchine cambiano ancora forma. Salga anche lei di era, senza aspettare.`, `As máquinas deles mudam de forma outra vez. Suba de era também, sem esperar.`, `Их машины снова меняют облик. Поднимайтесь в эпохе и вы, не медля.`, `他们的机器又在变换形态。您也立刻升级时代，别等。`, `آلاتهم تغيّر شكلها من جديد. اِرتقِ بعصرك أنت أيضًا دون انتظار.`),
+  a6: M5T(`Leurs machines changent encore de forme. Montez d'ère vous aussi, sans attendre.`, `Their machines are changing shape again. Climb an era yourself, without waiting.`, `Sus máquinas vuelven a cambiar de forma. Suba de era usted también, sin esperar.`, `Ihre Maschinen verändern erneut ihre Form. Steigen auch Sie ins nächste Zeitalter auf, ohne zu warten.`, `Le loro macchine cambiano ancora forma. Salga anche lei di era, senza aspettare.`, `As máquinas deles mudam de forma outra vez. Suba de era também, sem esperar.`, `Их машины снова меняют облик. Поднимайтесь в эпохе и вы, не медля.`, `他们的机器又在变换形态。您也立刻进入下一纪元，别等。`, `آلاتهم تغيّر شكلها من جديد. ارتقِ إلى الحقبة التالية أنت أيضًا دون انتظار.`),
   a7: M5T(`Toutes les charges sont posées. Mise à feu ! Bouchez-vous les oreilles !`, `Every charge is laid. Firing! Cover your ears!`, `¡Todas las cargas están colocadas! ¡Fuego! ¡Tápense los oídos!`, `Alle Ladungen sind gelegt. Zündung! Halten Sie sich die Ohren zu!`, `Tutte le cariche sono posate. Accensione! Tappatevi le orecchie!`, `Todas as cargas estão colocadas. Fogo! Tapem os ouvidos!`, `Все заряды заложены. Поджигаю! Закройте уши!`, `所有炸药都已安放。点火！捂住耳朵！`, `وُضعت كل العبوات. إشعال! سُدّوا آذانكم!`),
   a8: M5T(`La porte a souffert. Maintenant, elle ne tiendra plus : frappez-la de tout ce qu'on a !`, `The gate has suffered. Now it won't hold: hit it with everything we have!`, `La puerta ha sufrido. Ahora no aguantará: ¡golpéenla con todo lo que tenemos!`, `Das Tor hat gelitten. Jetzt hält es nicht mehr: Schlagen Sie mit allem zu, was wir haben!`, `Il portone ha sofferto. Ora non reggerà più: colpitelo con tutto quello che abbiamo!`, `O portão sofreu. Agora não vai aguentar: ataquem-no com tudo o que temos!`, `Ворота пострадали. Теперь им не устоять: бейте по ним всем, что у нас есть!`, `大门受了重创。现在它撑不住了：把我们所有的力量都砸上去！`, `تضرّرت البوابة. لن تصمد الآن: اضربوها بكل ما لدينا!`),
   a9: M5T(`Plus aucune cellule en route. À partir de maintenant, leurs sorties grossissent chaque minute.`, `No cell is on its way any more. From now on, their sorties grow bigger every minute.`, `Ya no viene ninguna célula. A partir de ahora, sus salidas crecen cada minuto.`, `Keine Zelle ist mehr unterwegs. Von nun an werden ihre Ausfälle jede Minute größer.`, `Non c'è più nessuna cellula in arrivo. Da adesso le loro sortite crescono ogni minuto.`, `Nenhuma célula a caminho. A partir de agora, as saídas deles crescem a cada minuto.`, `Ни одной ячейки больше не идёт. Отныне их вылазки растут с каждой минутой.`, `再没有小组在路上了。从现在起，他们的出击每过一分钟就更大一些。`, `لم تعد هناك خلايا في الطريق. من الآن، تكبر هجماتهم المضادة كل دقيقة.`),
@@ -415,23 +415,6 @@ MUSIC_THEMES.citadel = { bpm:66, step(st, t, d, s){
 CINE_WHO.malik = { name:'MALIK · LES CANUTS', ink:'#8a3a1c' };
 CINE_WHO.cell = { name:M5T(`UNE CELLULE`, `A CELL`, `UNA CÉLULA`, `EINE ZELLE`, `UNA CELLULA`, `UMA CÉLULA`, `ЯЧЕЙКА`, `小组`, `خلية`), ink:'#4a5a3a' };
 if (!CINE_WHO.nar2) CINE_WHO.nar2 = { name:null, ink:'#1f1b17' };          // la personne qui a retrouvé les carnets (prologue, fin « Cendre »)
-CINE_PORTRAITS.malik = g => {                                            // chef des sapeurs des Canuts : casquette, foulard rouge, vingt ans
-  inkWash(g, [8,64, 12,51, 24,45, 40,45, 52,51, 56,64], '#3d4a3a', 0.9);
-  inkWash(g, [21,46, 32,55, 43,46, 42,41, 22,41], '#c42a1c', 0.95);
-  g.fillStyle = '#b98a62'; g.beginPath(); g.ellipse(32, 29, 11, 13, 0, 0, 6.283); g.fill();
-  g.fillStyle = '#23272e'; g.beginPath(); g.ellipse(32, 19, 13, 8, 0, 3.14, 6.283); g.fill(); g.beginPath(); g.moveTo(19,19); g.lineTo(49,19); g.lineTo(53,22.5); g.lineTo(19,22.5); g.closePath(); g.fill();
-  g.fillStyle = '#1f1b17'; g.fillRect(26.4,27.4,2.2,2.2); g.fillRect(35.4,27.4,2.2,2.2);
-  inkLine(g, [24,25, 30,24.4], 1, 1.2); inkLine(g, [34,24.4, 40,25], 1, 1.2); inkLine(g, [28,36, 32,37.6, 37,35.4], 1, 1.2);
-  inkHatch(g, 36, 23, 8, 16, 3, '#1f1b17', 0.2); inkLine(g, [44,45, 50,38, 50,30], 1, 1.4);          // la bretelle du fusil
-};
-CINE_PORTRAITS.cell = g => {                                             // une cellule : trois visages de profil et un fanion
-  inkWash(g, [0,64, 0,52, 64,52, 64,64], '#3d4a3a', 0.5);
-  for (const [x,s,col] of [[16,22,'#c8a07a'],[32,28,'#e2c4a2'],[48,22,'#b98a62']]){
-    inkWash(g, [x-s*0.34,56, x-s*0.3,40+(28-s)*0.5, x+s*0.3,40+(28-s)*0.5, x+s*0.34,56], '#4a5a3a', 0.9);
-    g.fillStyle = col; g.beginPath(); g.arc(x, 34+(28-s)*0.5, s*0.3, 0, 6.283); g.fill();
-    g.strokeStyle = '#1f1b17'; g.lineWidth = 1; g.beginPath(); g.arc(x, 34+(28-s)*0.5, s*0.3, 0, 6.283); g.stroke(); }
-  inkLine(g, [32,34, 32,6], 1, 1.4); inkWash(g, [32,6, 50,10, 32,16], '#c42a1c', 0.95);
-};
 
 /* ================= MÉCANIQUES ================= */
 const m5C = () => { const c = game && game.camp; return c && c.i===4? c : null; };
@@ -906,290 +889,156 @@ function m5Draw(g, c, vw){
     if (x > -40 && x < vw+40){ ctx.strokeStyle = 'rgba(224,83,63,'+(0.5+0.4*Math.sin(t*10)).toFixed(2)+')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y-60, 24, 0, 6.283); ctx.stroke(); ctx.fillStyle = '#e0533f'; ctx.font = '700 12px "Courier New",monospace'; ctx.textAlign = 'center'; ctx.fillText(cT(M5_TX.sortie), x, y-96); } }
 }
 
-/* ================= PLANCHES (repère 480×270, sol à y = 230) — un sujet par planche ================= */
-const M5_INK = '#1f1b17', M5_RED = '#c42a1c', M5_BLUE = '#0b6fa8', M5_AMB = '#e8a53c', M5_COUR = '"Courier New",monospace';
-const m5Loop = (g, pts, n, wd, col) => inkLine(g, pts.concat(pts.slice(0,2)), n, wd, col);                 // contour fermé : le premier point est répété
-const m5Txt = (g, s, x, y, px, col, al, font) => { g.fillStyle = col || M5_INK; g.font = font || ('700 '+px+'px '+M5_COUR); g.textAlign = al || 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
-const m5Cone = (g, x, y, w, h, a, col) => { const gr = g.createLinearGradient(0, y, 0, y+h); gr.addColorStop(0, 'rgba('+col+','+a+')'); gr.addColorStop(1, 'rgba('+col+',0)'); g.fillStyle = gr;
-  g.beginPath(); g.moveTo(x-3, y); g.lineTo(x+3, y); g.lineTo(x+w/2, y+h); g.lineTo(x-w/2, y+h); g.closePath(); g.fill(); };
-const m5Flakes = (g, t, n, col, speed, drift) => { for (let i=0;i<n;i++){ const x = (i*61.3 + t*drift + Math.sin(t*0.7+i)*8 + 480*4) % 480, y = (i*47.1 + t*speed) % 270; g.fillStyle = col; g.fillRect(x, y, 2.4+(i%3)*0.8, 2.4+(i%3)*0.8); } };
+/* ================= PLANCHES (repère 480×270, boîte à outils 16ca-encre.js) ================= */
 const m5Bilan2 = c => { const s = m5BilanTxt(c), i = s.indexOf(' · '); return i<0? [s, ''] : [s.slice(0, i), s.slice(i+3)]; };
 const M5_DL = [   // étiquettes dessinées sur les trois portes (non prononcées)
   {fr:"I · LE MUR", en:"I · THE WALL", es:"I · EL MURO", de:"I · DIE MAUER", it:"I · IL MURO", pt:"I · O MURO", ru:"I · СТЕНА", zh:"I · 城墙", ar:"I · الجدار"},
   {fr:"II · LES HALLES", en:"II · THE HALLS", es:"II · LAS NAVES", de:"II · DIE HALLEN", it:"II · I CAPANNONI", pt:"II · OS GALPÕES", ru:"II · ЗАЛЫ", zh:"II · 机房", ar:"II · القاعات"},
   {fr:"III · LE NOYAU", en:"III · THE CORE", es:"III · EL NÚCLEO", de:"III · DER KERN", it:"III · IL NUCLEO", pt:"III · O NÚCLEO", ru:"III · ЯДРО", zh:"III · 核心", ar:"III · النواة"} ];
-// biped de la G·P·T, à l'arrêt : jambes à deux segments, torse en trapèze, tête à un seul œil ; (x, y) = pieds
-function m5Biped(g, x, y, s, on){
-  const lg = (dx) => [x+dx*s, y, x+(dx*1.4+1.5)*s, y-12*s, x+dx*0.6*s, y-24*s];
-  inkLine(g, lg(-6), 1, 3.6); inkLine(g, lg(6), 1, 3.6);
-  const tq = [x-11*s,y-24*s, x+11*s,y-24*s, x+14*s,y-46*s, x-14*s,y-46*s]; inkWash(g, tq, M5_INK, 0.6); m5Loop(g, tq, 1, 2);
-  inkLine(g, [x-14*s,y-44*s, x-18*s,y-28*s], 1, 3); inkLine(g, [x+14*s,y-44*s, x+17*s,y-28*s], 1, 3);                 // les bras ballants
-  const hd = [x-7*s,y-47*s, x+7*s,y-47*s, x+6*s,y-58*s, x-6*s,y-58*s]; inkWash(g, hd, M5_INK, 0.8); m5Loop(g, hd, 1, 1.8);
-  g.fillStyle = on? M5_BLUE : 'rgba(31,27,23,0.75)'; g.beginPath(); g.arc(x+1*s, y-52.5*s, 2.2*s, 0, 6.283); g.fill(); }              // l'œil
-// drone posé au sol : coque, bras à hélices repliés, pieds
-function m5DroneLanded(g, x, y, s, on){ inkDrone(g, x, y-9*s, 34*s, on? M5_BLUE : 'rgba(31,27,23,0.75)', M5_INK);
-  inkLine(g, [x-9*s,y-4*s, x-12*s,y], 1, 1.8); inkLine(g, [x+9*s,y-4*s, x+12*s,y], 1, 1.8); }
-// jeune arbre tuteuré : tronc mince, petite couronne, tuteur et lien ; (x, y) = pied
-// jeune arbre tuteuré, planté AU SOL en (x, y) : petite ombre de lavis, tronc fin un peu penché, tuteur, lien, houppier irrégulier
-// fait de 2-3 taches de lavis vert (v = variante 0..2 : inclinaison, nombre et teinte des taches) ; s = taille
-function m5Sapling(g, x, y, s, v){
-  v = v|0; const lean = [0.9, -0.7, 0.3][v%3]*s, H = (23 + v*4)*s;
-  g.fillStyle = 'rgba(31,27,23,0.22)'; g.beginPath(); g.ellipse(x+2*s, y+0.6, 8*s, 1.9*s, 0, 0, 6.283); g.fill();                    // l'ombre au pied : l'arbre touche la terre
-  inkLine(g, [x-9*s,y+0.4, x-5*s,y-0.4], 1, 0.9, 'rgba(31,27,23,0.45)'); inkLine(g, [x+7*s,y+0.6, x+11*s,y-0.2], 1, 0.9, 'rgba(31,27,23,0.45)');   // deux brins d'herbe
-  inkLine(g, [x+4.5*s,y, x+4.5*s,y-H*0.92], 1, 1.1);                                                                                   // le tuteur
-  inkLine(g, [x,y, x+lean*0.3,y-H*0.45, x+lean,y-H], 1, 1.5);                                                                           // le tronc, fin
-  inkLine(g, [x+lean*0.25-1.5*s,y-H*0.38, x+4.5*s,y-H*0.46], 1, 0.9);                                                                    // le lien
-  const cx = x+lean, cy = y-H, P = [[-4,-2,7,5.6,'rgba(86,120,62,0.62)'],[3.6,-6,6.4,5.2,'rgba(104,138,66,0.58)'],[0.6,3,5.4,4.2,'rgba(70,104,58,0.58)']];
-  const n = 2 + (v===1? 1 : v===2? 0 : 1);
-  for (let i=0;i<n;i++){ const [dx,dy,rx,ry,col] = P[i], bx = cx+dx*s, by = cy+dy*s, pts = [];                                          // une tache irrégulière (polygone bruité, pas une ellipse)
-    for (let k=0;k<9;k++){ const a = k/9*6.283, r = 1+0.22*Math.sin(k*2.3+v*1.7+i*3.1); pts.push(bx+Math.cos(a)*rx*s*r, by+Math.sin(a)*ry*s*r); }
-    inkWash(g, pts, col, 1); }
-  inkLine(g, [cx-1*s,cy+3*s, cx,cy+0.5*s], 1, 0.9, 'rgba(31,27,23,0.5)');                                                                 // une branchette sous le houppier
-}
+// le bilan de fin d'acte, sur une bande de papier collée au bas de la planche
+function m5Bandeau(g, c, t){ const a = clamp((t-1.2)/0.8, 0, 1); if (a<=0) return; const [l1, l2] = m5Bilan2(c); g.globalAlpha = a; g.fillStyle = '#f1e7cd'; g.strokeStyle = ENCRE; g.lineWidth = 1.4; g.beginPath(); g.moveTo(34,228); g.lineTo(446,225); g.lineTo(448,257); g.lineTo(32,259); g.closePath(); g.fill(); g.stroke(); plateText(g, l1, 240, l2? 235 : 242, 12, '#a81f12', 396); if (l2) plateText(g, l2, 240, 249, 12, ENCRE, 396); g.globalAlpha = 1; }
 const M5_PLATES = {
-  // P1 · La plaine : la citadelle comme un couvercle, trois colonnes de cellules qui convergent
-  plain(g, w, h, t){ plateBase(g, w, h, 'rgba(120,70,40,0.12)');
-    const n = clamp(t/1.8, 0, 1);
-    inkLine(g, [0,200, 480,200], 1, 2); inkHatch(g, 0, 200, 480, 70, 8, M5_INK, 0.14);
-    const dome = []; for (let i=0;i<=20;i++){ const a = Math.PI*(1 - i/20); dome.push(320+100*Math.cos(a), 200-70*Math.sin(a)); }
-    inkWash(g, dome, M5_INK, 0.5); inkLine(g, dome, n, 2.4); inkLine(g, [220,200, 420,200], 1, 2);                                    // le dôme
-    inkWash(g, [314,132, 316,30, 324,30, 326,132], M5_INK, 0.8); inkLine(g, [314,132, 316,30, 324,30, 326,132], n, 1.8);               // la tour fine
-    g.strokeStyle = M5_INK; g.lineWidth = 1.6; g.beginPath(); g.arc(320, 24, 7, 0, 6.283); g.stroke();
-    const k = Math.min(1, t/5)*40;                                                                                                 // les colonnes avancent de 40 px en 5 s
-    for (let c = 0; c < 3; c++) for (let i = 0; i < 7; i++){ const x = 24 + i*32 + c*10 + k, y = 218 + c*13 - i*1.2 - (k*0.05), s = 17 + c*2.5;
-      inkFolk(g, x, y, s, M5_INK, i%3===0? 0.6 : 0);
-      if (c===1 && i===4){ inkLine(g, [x+2, y-s*0.6, x+2, y-s-18], 1, 1.4); inkWash(g, [x+2, y-s-18, x+22, y-s-14+Math.sin(t*3)*2, x+22, y-s-4+Math.sin(t*3)*2, x+2, y-s-8], M5_RED, 0.95); } }   // le drapeau rouge
-    m5Flakes(g, t, 22, 'rgba(70,56,46,0.55)', 14, 6);
+  // P1 · La plaine : la citadelle posée comme un couvercle, puis les cellules de tout le pays qui marchent vers elle
+  plain(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5plain', q => plaine(q, 'aube', 322, 104));
+    if (Math.sin(t*2.2)>-0.2) halo(g, 322, 30, 38, '#8fd0ea', 0.7);
+    [['a',0.6,250,-40,8,58,410,14],['b',1,262,-60,8,82,440,24],['c',1.5,276,-90,7,112,470,40]].forEach(([k,v,y,x0,n,s,sd,dx],i) => { const p = Math.min(0, -250+t*26*v-i*30); if (p<-249) return; g.save(); g.translate(p, -p*0.02);        // trois colonnes, l'une devant l'autre
+      plateLayer(g, 'm5plain'+k, q => { foule(q, 20, 330-i*26, y-s*0.05, n, s, sd, { dos:true, pose:'walk', dir:1 }); drapeauFixe(q, 96+i*74, y-6, s*1.35, s*0.55); if (i<2) drapeauFixe(q, 262-i*40, y-6, s*1.25, s*0.5); }); g.restore(); });
     plateEnd(g, w, h); },
-  // P2 · L'offre : une feuille posée sur la table de Sol ; la ligne s'imprime lettre après lettre, d'un bloc
-  offer(g, w, h, t){ plateBase(g, w, h);
-    const n = clamp(t/1.0, 0, 1);
-    inkLine(g, [20,232, 460,232], n, 2.6); inkHatch(g, 20, 232, 440, 30, 7, M5_INK, 0.25);
-    const sh = [120,50, 360,50, 360,220, 120,220]; inkWash(g, sh, '#fbf8ee', 0.95); m5Loop(g, sh, n, 2, M5_INK);                     // la feuille
-    const pc = [380,206, 436,196, 438,204, 382,214]; inkWash(g, pc, M5_RED, 0.9); m5Loop(g, pc, n, 1.4); inkWash(g, [436,196, 446,195, 438,204], '#e2c4a2', 0.95);   // le crayon rouge, non utilisé
-    const L = [cT(M5_TX.pOffer1), cT(M5_TX.pOffer2)], ch = Math.floor(Math.max(0, t-1.0)*22);
-    let left = ch; L.forEach((s, i)=>{ if (left > 0) m5Txt(g, s.slice(0, left), 240, 128 + i*24, SETTINGS.lang==='ar' || SETTINGS.lang==='zh'? 15 : 15, '#35505e'); left -= s.length; });
+  // P2 · L'offre : une feuille à l'en-tête de l'anneau vide, posée sur la table de Sol ; deux lignes s'impriment
+  offer(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5offer', q => bureau(q, { lignes:9, extra:q => { q.save(); q.translate(132, 136); q.rotate(-0.09); ombre(q, 6, 8, 108, 96, 0.5); bloc(q, inkRect(-100,-90,200,176), '#fbfaf4', 1.6, { sh:0.08 }); q.strokeStyle = ENCRE; q.lineWidth = 5; q.beginPath(); q.arc(0, -56, 16, 0, 6.283); q.stroke(); q.strokeStyle = '#7fb4cf'; q.lineWidth = 2; q.beginPath(); q.arc(0, -56, 16, 0, 6.283); q.stroke(); pen(q, [-84,-26, 84,-26], 1, '#7fb4cf'); pen(q, [-84,56, 84,56], 0.8, '#7fb4cf'); q.restore(); tasse(q, 446, 236, 21); crayon(q, 270, 238, 96, 0.06); } }));
+    bipeur(g, t, '', { on:false }); let left = Math.floor(Math.max(0, t-1)*22); g.save(); g.translate(132, 136); g.rotate(-0.09); [cT(M5_TX.pOffer1), cT(M5_TX.pOffer2)].forEach((s, i) => { if (left>0) plateText(g, s.slice(0, left), 0, 2+i*26, 14, '#1f3f52', 176); left -= s.length; }); g.restore();
     plateEnd(g, w, h); },
-  // P3 · Le vote : quatorze bras levés (contre), une seule main basse, la plus petite, sous l'ampoule
-  vote(g, w, h, t){ plateBase(g, w, h, 'rgba(60,40,20,0.06)');
-    const n = clamp(t/1.0, 0, 1);
-    inkLine(g, [20,232, 460,232], 1, 2.4); inkHatch(g, 20, 232, 440, 28, 7, M5_INK, 0.2);
-    inkLine(g, [240,0, 240,22], 1, 1.2); g.fillStyle = '#fff2c8'; g.beginPath(); g.arc(240, 28, 6, 0, 6.283); g.fill(); g.strokeStyle = M5_INK; g.lineWidth = 1.4; g.stroke();   // l'ampoule nue
-    const bd = [140,46, 340,46, 340,76, 140,76]; inkWash(g, bd, '#dcd2b6', 0.85); m5Loop(g, bd, n, 1.8); m5Txt(g, cT(M5_TX.pVote), 240, 67, 15, M5_INK);                  // le tableau
-    for (let i=0;i<14;i++){ const x = 104 + i*26.6, up = clamp((t-0.6-i*0.14)/0.4, 0, 1), s = 52 + (i%3)*2, hv = [1, 0.62, 0.84, 0.5, 0.94, 0.72, 0.56][(i*3)%7];
-      inkFolk(g, x, 232, s, M5_INK, up>0? Math.max(0.12, hv*up) : 0, i%3===1);                                       // le bras levé en deux segments : paume ouverte ou carton blanc
-    }
-    const sx = 52; const gl = g.createRadialGradient(sx, 205, 4, sx, 205, 60); gl.addColorStop(0,'rgba(232,165,60,0.55)'); gl.addColorStop(1,'rgba(232,165,60,0)'); g.fillStyle = gl; g.fillRect(sx-62, 140, 124, 100);   // le halo ambre sur Sol seulement
-    inkFolk(g, sx, 232, 36, '#4a443c', 0); g.strokeStyle = '#4a443c'; g.lineWidth = 3; g.beginPath(); g.moveTo(sx+3, 232-24); g.lineTo(sx+4, 232-8); g.stroke();                          // Sol, plus petite, voûtée, bras baissé
-    inkWash(g, [sx-6,232-26, sx,232-21, sx+6,232-26, sx+6,232-29, sx-6,232-29], M5_RED, 0.95);
+  // P3 · Le vote : la salle du comité, comme en octobre 2028 ; quatorze mains levées, et Sol assise près de sa lampe, la main baissée
+  vote(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5vote', q => salleComite(q, cT(M5_TX.pVote), true));
+    const up = clamp((t-1.4)/0.6, 0, 1), rang = lv => q => { for (let i=0;i<8;i++) passant(q, 160+i*41, 236, 92+((i*5)%3)*4, 520+i, { pose:'arm', lever:lv, dir:i%2? 1 : -1, face:true }); for (let i=0;i<6;i++) passant(q, 186+i*50, 260, 104+((i*7)%3)*5, 540+i, { pose:i%2? 'fist' : 'arm', lever:lv, dir:i<3? -1 : 1, face:true }); };
+    if (up<1) plateLayer(g, 'm5votea', rang(0)); if (up>0){ g.globalAlpha = up; plateLayer(g, 'm5voteb', rang(1)); g.globalAlpha = 1; }
+    plateLayer(g, 'm5votec', q => { halo(q, 74, 176, 90, '#ffce80', 0.6); chaise(q, 58, 262, 92, 1); solPerso(q, 66, 262, 118, { pose:'sit', dir:1 }); bloc(q, [96,196, 142,196, 142,203, 96,203], '#8a6242', 1.4); for (const x of [102,136]) bloc(q, inkRect(x-3,203,6,62), '#5a3e2c', 1.2); const a = lampeBureau(q, 118, 196, 46, -1); cone(q, a.x, a.y, a.x-34, a.x+30, 262, '#ffdf9a', 0.4); });
     plateEnd(g, w, h); },
-  // P4 · Trois portes : l'une dans l'autre, de la plus grande à la plus petite
-  doors(g, w, h, t){ plateBase(g, w, h, 'rgba(120,170,200,0.06)');
-    const n1 = clamp(t/0.8, 0, 1), n2 = clamp((t-0.8)/0.8, 0, 1), n3 = clamp((t-1.6)/0.8, 0, 1);
-    inkLine(g, [20,250, 460,250], n1, 2.2);
-    const D1 = [100,250, 100,30, 380,30, 380,250]; inkWash(g, D1, M5_INK, 0.55); inkLine(g, D1, n1, 3); inkLine(g, [240,30, 240,250], n1, 2);                                            // la grande porte de métal, deux vantaux
-    for (let i=0;i<4;i++){ inkLine(g, [100,70+i*45, 380,70+i*45], n1, 0.9, '#e9dfc6'); }
-    const D2 = [160,240, 160,70, 320,70, 320,240]; inkWash(g, D2, '#2c3846', 0.8); inkLine(g, D2, n2, 2.4);                                                                   // la porte de serveur, grillée
-    for (let x=172;x<320;x+=16) inkLine(g, [x,78, x,240], n2, 0.8, '#9fb4c4'); for (let y=90;y<240;y+=24) inkLine(g, [160,y, 320,y], n2, 0.8, '#9fb4c4');
-    if (n3>0){ const gl = g.createRadialGradient(240,160,2,240,160,120); gl.addColorStop(0,'rgba(190,230,250,'+(0.7*n3).toFixed(2)+')'); gl.addColorStop(1,'rgba(190,230,250,0)'); g.fillStyle = gl; g.fillRect(100,30,280,220); }
-    g.fillStyle = 'rgba(225,244,252,'+(0.95*n3).toFixed(2)+')'; g.beginPath(); g.arc(240,160,40*Math.max(0.01,n3),0,6.283); g.fill(); g.strokeStyle = M5_INK; g.lineWidth = 2.2; g.beginPath(); g.arc(240,160,40*n3,0,6.283); g.stroke();   // la porte ronde de lumière
-    for (const [i,x,y,col] of [[0,106,47,'#e9dfc6'],[1,166,89,'#cfe0ec'],[2,204,118,'#223040']]){ g.globalAlpha = [n1,n2,n3][i]; g.font = '700 10px '+M5_COUR; const lw = g.measureText(cT(M5_DL[i])).width; g.fillStyle = 'rgba(14,18,24,0.82)'; g.fillRect(x-4, y-11, lw+8, 15); m5Txt(g, cT(M5_DL[i]), x, y, 10, '#efe6cf', 'left'); }
-    g.globalAlpha = 1;
+  // P4 · Trois portes : la citadelle en coupe, dessinée au dos d'un tract ; le trait rouge de Sol passe le mur, les halles, puis le noyau
+  doors(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5doors', q => { aqua(q, inkRect(0,0,480,270), '#8a6648', { sh:0.35 }); for (let i=0;i<6;i++) pen(q, [0,24+i*46, 480,28+i*46], 1.2, ENCRE, { a:0.5 }); ombre(q, 246, 144, 214, 122, 0.55); bloc(q, [30,24, 452,18, 456,248, 26,252], '#ece0c0', 1.8, { sh:0.18 }); pen(q, [240,22, 242,250], 0.8, ENCRE, { a:0.25 }); pen(q, [28,136, 454,133], 0.8, ENCRE, { a:0.25 });
+      const x = 240, y = 214, r = 176, H = 108, D = (k,i,n) => { const u = Math.PI*i/n; return [x-r*k*Math.cos(u), y-H*k*Math.sin(u)]; }, arc = k => { const p = []; for (let i=0;i<=24;i++) p.push(...D(k,i,24)); return p; };
+      bloc(q, [x-15,y-H+4, x-8,30, x+8,30, x+15,y-H+4], '#7a7680', 1.8); for (let i=0;i<6;i++) pen(q, [x-7,42+i*10, x+7,42+i*10], 1.2, '#e8f2f4'); q.strokeStyle = ENCRE; q.lineWidth = 3; q.beginPath(); q.arc(x, 25, 5, 0, 6.283); q.stroke();
+      bloc(q, arc(1), '#8a868c', 2.2, { sh:0.3 }); hach(q, arc(1), 5, 0.4); bloc(q, arc(0.84), '#c9d3d6', 1.8, { sh:0.2 }); bloc(q, arc(0.36), '#dff2f8', 1.8, { sh:0.1 }); pen(q, [36,y, 446,y], 2.2);                                             // le mur, les halles, le noyau
+      for (const s of [-1,1]) for (let i=0;i<4;i++){ const px = x+s*(76+i*17), hh = 46-i*7; bloc(q, inkRect(px-6,y-hh,12,hh), '#54636e', 1.1); for (let k=0;k<hh/7-1;k++) pen(q, [px-3,y-hh+5+k*6, px+3,y-hh+5+k*6], 1, '#8fd0ea'); }                      // les rangées de serveurs
+      bloc(q, inkOval(x, y-24, 14, 14), '#ffffff', 1.4, { s:true, sh:0 }); halo(q, x, y-24, 34, '#8fd0ea', 0.8); pen(q, [x,y-38, x,y-H*0.36], 1.4);
+      for (const px of [70,100,184]) { bloc(q, inkRect(px-3,y-26,6,26), '#3a3640', 1); } });
+    const n = i => clamp((t-0.6-i*1.1)/0.8, 0, 1);
+    { const k = clamp((t-0.6)/3.4, 0, 1), xe = lerp(34, 222, k); g.save(); g.strokeStyle = '#c42a1c'; g.lineWidth = 3; g.setLineDash([9,6]); g.beginPath(); for (let px=34;px<=xe;px+=4) g.lineTo(px, 205+Math.sin(px*0.09)*2.4); g.stroke(); g.restore(); if (k>=1){ g.strokeStyle = '#c42a1c'; g.lineWidth = 3; g.beginPath(); g.moveTo(214,198); g.lineTo(223,205); g.lineTo(214,212); g.stroke(); } }
+    [[82,122,70,190],[152,62,150,166],[372,70,226,180]].forEach(([lx,ly,px,py],i) => { const a = n(i); if (a<=0) return; g.globalAlpha = a; g.strokeStyle = '#c42a1c'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx, ly+8); g.lineTo(px, py-(i===2? 0 : 4)); g.stroke(); g.fillStyle = '#c42a1c'; g.beginPath(); g.arc(px, py-(i===2? 0 : 4), 3, 0, 6.283); g.fill(); g.fillStyle = '#f6eed6'; g.strokeStyle = ENCRE; g.lineWidth = 1.2; g.beginPath(); g.rect(lx-50, ly-10, 100, 19); g.fill(); g.stroke(); plateText(g, cT(M5_DL[i]), lx, ly, 12, ENCRE, 92); g.globalAlpha = 1; });
     plateEnd(g, w, h); },
-  // K1 · La brèche : le trou dans le mur, ceux qui restent le gardent ; le bilan
-  breach(g, w, h, t){ const c = m5C(); plateBase(g, w, h, 'rgba(60,40,30,0.12)');
-    const n = clamp(t/1.2, 0, 1);
-    const wall = [10,60, 470,60, 470,206, 10,206]; inkWash(g, wall, '#3a3a40', 0.55); m5Loop(g, wall, n, 2.4);
-    const hole = [190,60, 290,60, 300,100, 278,128, 292,170, 270,206, 206,206, 214,160, 186,122, 204,92];                                   // le trou irrégulier
-    inkWash(g, hole, '#090a10', 0.96); m5Loop(g, hole, n, 2.2);
-    g.fillStyle = 'rgba(150,214,236,0.9)'; for (let i=0;i<7;i++){ const on = Math.sin(t*3+i*1.7) > -0.3; if (on) g.fillRect(218+((i*11)%56), 82+i*17, 3, 2.4); }     // des voyants bleus dans le noir
-    inkLine(g, [0,206, 480,206], 1, 2); inkHatch(g, 0, 206, 480, 28, 7, M5_INK, 0.18);
-    for (let i=0;i<8;i++){ const x = 120 + i*34; inkFolk(g, x, 232, 34, M5_INK, 0); inkLine(g, [x-8,232-20, x+8,232-18], 1, 3.2); }            // ceux qui restent, de dos, bras croisés
-    inkWash(g, [38,232, 40,214, 56,214, 58,232], '#6a5a3a', 0.9); m5Loop(g, [38,232, 40,214, 56,214, 58,232], 1, 1.4); g.fillStyle = 'rgba(232,165,60,0.5)'; g.beginPath(); g.arc(48,221,5,0,6.283); g.fill();   // la lampe posée
-    for (let i=0;i<16;i++){ const ph = (t*0.5+i/16)%1; g.fillStyle = 'rgba(80,66,56,'+(0.5*(1-ph)).toFixed(2)+')'; g.fillRect(200+((i*37)%90), 70+ph*130, 2, 2); }   // la poussière retombe
-    if (c){ const [l1, l2] = m5Bilan2(c); const a = clamp((t-1.2)/0.8, 0, 1); g.globalAlpha = a; g.fillStyle = 'rgba(244,238,220,0.9)'; g.fillRect(10, 236, 460, 30); g.globalAlpha = 1;
-      if (a>0){ g.globalAlpha = a; m5Txt(g, l1, 240, 248, 11, M5_RED); m5Txt(g, l2, 240, 261, 11, M5_INK); g.globalAlpha = 1; } }
-    plateEnd(g, w, h); },
-  // K2 · Le silence : une allée de serveurs en perspective ; les voyants s'éteignent du premier plan vers le fond
-  silence(g, w, h, t){ const c = m5C(); plateBase(g, w, h, 'rgba(10,14,24,0.55)');
-    const V = [240, 118], n = clamp(t/1.0, 0, 1), D = [0, 0.3, 0.52, 0.68, 0.8, 0.89, 0.95];
-    g.fillStyle = 'rgba(8,10,16,0.8)'; g.fillRect(12, 12, 456, 246);                                                                     // C6 : une marge de papier reste visible
-    for (let side=-1; side<=1; side+=2){ for (let i=0;i<6;i++){
-      const x0 = lerp(side<0? 20 : 460, V[0], D[i]), x1 = lerp(side<0? 20 : 460, V[0], D[i+1]);
-      const t0 = lerp(24, V[1]-4, D[i]), t1 = lerp(24, V[1]-4, D[i+1]), b0 = lerp(238, V[1]+10, D[i]), b1 = lerp(238, V[1]+10, D[i+1]);
-      const q = [x0,t0, x1,t1, x1,b1, x0,b0]; inkWash(g, q, '#2a3442', 0.95); m5Loop(g, q, n, 1.4, '#9fb4c4');
-      const off = t > 0.9 + i*0.75;                                                                                                    // les voyants s'éteignent
-      for (let k=0;k<4;k++){ const u = 0.2 + 0.5*k/4, yy = lerp(lerp(t0,b0,0.15+k*0.2), lerp(t1,b1,0.15+k*0.2), 0.5), xx = lerp(x0, x1, 0.5);
-        g.fillStyle = off? 'rgba(60,70,84,0.8)' : 'rgba(120,210,250,'+(0.7+0.3*Math.sin(t*4+i+k)).toFixed(2)+')'; const s = lerp(4, 1.6, D[i]); g.fillRect(xx-s, yy-s/2, s*2, s); } } }
-    inkLine(g, [20,238, V[0]-10,V[1]+10], n, 1.2, '#6a7a8c'); inkLine(g, [460,238, V[0]+10,V[1]+10], n, 1.2, '#6a7a8c');                  // le sol de l'allée
-    const wh = clamp((t-3.2)/1.2, 0, 1), gl = g.createRadialGradient(V[0], V[1], 2, V[0], V[1], 60); gl.addColorStop(0,'rgba(255,255,255,'+(0.5+0.5*wh).toFixed(2)+')'); gl.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(150, 60, 180, 120);
-    g.fillStyle = '#f6fbff'; g.beginPath(); g.arc(V[0], V[1], 14, 0, 6.283); g.fill();                                                  // la porte ronde, ouverte, d'où sort la lumière
-    if (c){ const [l1, l2] = m5Bilan2(c); const a = clamp((t-1.2)/0.8, 0, 1); g.globalAlpha = a; g.fillStyle = 'rgba(8,10,16,0.82)'; g.fillRect(10, 238, 460, 28); m5Txt(g, l1, 240, 250, 11, '#e8d8a0'); m5Txt(g, l2, 240, 262, 11, '#dfe8ee'); g.globalAlpha = 1; }
-    g.save(); g.globalAlpha = 0.4; g.drawImage(cinePaper(), 0, 0, 480, 270); g.restore();                                                         // C6 : le grain du papier repasse à 40 %
-    plateEnd(g, w, h); },
-  // carton d'acte : la porte, de plus en plus étroite
-  door(a){ return (g, w, h, t) => { plateBase(g, w, h, a===3? 'rgba(120,170,200,0.20)' : 'rgba(20,30,50,0.28)');
-      const n = clamp(t/1.6, 0, 1), hw = [60,36,14][a-1];
-      inkLine(g, [20,236, 460,236], 1, 2.4); inkHatch(g, 20, 236, 440, 24, 7, M5_INK, 0.2);
-      inkWash(g, [40,236, 40,40, 240-hw,40, 240-hw,236], M5_INK, 0.8); inkWash(g, [240+hw,236, 240+hw,40, 440,40, 440,236], M5_INK, 0.8);
-      inkLine(g, [240-hw,236, 240-hw,40], n, 2.4, '#e9dfc6'); inkLine(g, [240+hw,236, 240+hw,40], n, 2.4, '#e9dfc6');
-      if (a===3){ g.fillStyle = 'rgba(236,246,252,'+(0.9*n).toFixed(2)+')'; g.fillRect(240-hw+2, 44, hw*2-4, 190); }
-      for (let i=0;i<a;i++) inkWash(g, [222+i*14,24, 232+i*14,24, 232+i*14,34, 222+i*14,34], M5_RED, 0.95);
+  // K1 · La brèche : la porte du mur éventrée, les halles bleues derrière ; ceux qui restent la gardent, un drapeau planté dans les gravats ; le bilan
+  breach(g, w, h, t){ const c = m5C();
+    plateOpen(g, w, h, t, 'm5breach', q => { ciel(q, '#6d6470', '#c79a7a', { n:5, c:'#a98a80', ca:0.6 }); bloc(q, inkRect(-6,34,492,190), '#6b666c', 2, { sh:0.5, h:7, ha:0.16 }); for (let y=66;y<220;y+=38) pen(q, [0,y, 480,y], 1.2, ENCRE, { a:0.5 }); for (let j=0;j<5;j++) for (let x=20+(j%2)*44;x<480;x+=88) pen(q, [x,34+j*38, x,66+j*38], 1, ENCRE, { a:0.4 }); for (let i=0;i<20;i++){ q.fillStyle = '#5f6068'; q.fillRect(18+i*24,50,12,3); }
+      const T = [150,224, 160,176, 138,150, 164,118, 152,88, 190,70, 214,48, 246,62, 286,50, 300,82, 330,100, 318,138, 340,168, 326,196, 336,224]; bloc(q, T, '#141a26', 2.4, { sh:0 }); q.save(); inkTrace(q, T); q.clip(); halo(q, 242, 150, 110, '#3f7fa4', 0.75);
+      for (const s of [-1,1]) for (let i=0;i<4;i++){ const x = 242+s*(86-i*20), hh = 116-i*22, y = 216-i*13; bloc(q, inkRect(x-9+i,y-hh,18-i*2,hh), '#2c3c4a', 1.1, { sh:0.3 }); for (let k=0;k<hh/11-1;k++) pen(q, [x-5+i,y-hh+7+k*10, x+5-i,y-hh+7+k*10], 1.4, '#8fd0ea', { a:0.9-i*0.12 }); } bloc(q, [150,224, 206,176, 278,176, 336,224], '#26303c', 1); q.restore();
+      for (const a of [-2.7,-2.2,-1.9,-1.2,-0.8,-0.4]) pen(q, [242+Math.cos(a)*96,140+Math.sin(a)*84, 242+Math.cos(a)*124,140+Math.sin(a)*108, 242+Math.cos(a+0.08)*146,140+Math.sin(a+0.08)*126], 1.3);
+      sol(q, 222, '#8a7f78', 'terre'); for (let i=0;i<26;i++){ const x = 120+inkR()*250, y = 224+inkR()*24, s = inkBet(4,12); bloc(q, [x-s,y, x-s*0.6,y-s*0.8, x+s*0.3,y-s*0.9, x+s,y], ['#7a757c','#8d888c','#625e66'][i%3], 0.9); }
+      bloc(q, [366,236, 372,214, 396,214, 402,236], '#7a5a3a', 1.4); halo(q, 384, 206, 50, '#ffce80', 0.9); bloc(q, inkRect(378,194,12,18), '#ffe6a0', 1.2, { sh:0 }); bloc(q, inkRect(376,190,16,5), '#5a5148', 1); });
+    drapeau(g, 300, 232, 92, 44, t); plateLayer(g, 'm5breachb', q => { for (const [x,sd,s,d,p] of [[62,601,112,1,'stand'],[104,602,106,1,'hold'],[146,603,110,1,'stand'],[338,604,108,-1,'stand'],[424,606,112,-1,'fist'],[456,607,104,-1,'stand']]) passant(q, x, 256, s, sd, { dir:d, pose:p }); });
+    particules(g, t, 26, 'rgba(230,214,190,0.5)', 10, 6, 1.3); if (c) m5Bandeau(g, c, t); plateEnd(g, w, h); },
+  // K2 · Le silence : l'allée des halles ; les rangées s'éteignent l'une après l'autre, il ne reste que la porte ronde du noyau, au fond ; le bilan
+  silence(g, w, h, t){ const c = m5C(), V = [240, 116], D = [0, 0.3, 0.52, 0.68, 0.8, 0.89], Q = (s,i) => { const e = i<5? D[i+1]-0.02 : 0.94, X = d => lerp(240+s*250, V[0]+s*16, d), T = d => lerp(-6, V[1]-14, d), B = d => lerp(268, V[1]+16, d); return [X(D[i]),T(D[i]), X(e),T(e), X(e),B(e), X(D[i]),B(D[i])]; };
+    plateOpen(g, w, h, t, 'm5silence', q => { aqua(q, inkRect(0,0,480,270), '#262c3c', { sh:0.4 }); bloc(q, [V[0]-18,V[1]+14, V[0]+18,V[1]+14, 500,276, -20,276], '#39425a', 1.4, { sh:0.3 }); for (let i=-4;i<=4;i++) pen(q, [V[0]+i*4,V[1]+16, V[0]+i*66,270], 0.8, '#6a7a94', { a:0.5 });
+      for (const s of [-1,1]) for (let i=5;i>=0;i--){ const p = Q(s,i); bloc(q, p, '#4a586c', 1.6, { sh:0.55 }); for (let k=0;k<6;k++) pen(q, [lerp(p[0],p[2],0.1),lerp(p[1],p[7],0.12+k*0.14), lerp(p[0],p[2],0.9),lerp(p[3],p[5],0.12+k*0.14)], 0.8, ENCRE, { a:0.5 }); }
+      halo(q, V[0], V[1], 96, '#dff2f8', 0.85); });
+    for (let i=0;i<6;i++){ const a = 1-clamp((t-0.9-i*0.7)/0.35, 0, 1); if (a<=0) continue; for (const s of [-1,1]){ const p = Q(s,i); g.strokeStyle = rgbaC('#8fd0ea', a*(0.8+0.2*Math.sin(t*4+i))); g.lineWidth = lerp(5, 1.4, D[i]); for (let k=0;k<6;k++){ const v = 0.17+k*0.14; g.beginPath(); g.moveTo(lerp(p[0],p[2],0.22), lerp(lerp(p[1],p[7],v),lerp(p[3],p[5],v),0.22)); g.lineTo(lerp(p[0],p[2],0.7), lerp(lerp(p[1],p[7],v),lerp(p[3],p[5],v),0.7)); g.stroke(); } } }
+    const k = clamp((t-3)/2, 0, 1); halo(g, V[0], V[1], 60+k*60, '#ffffff', 0.5+0.4*k); g.fillStyle = '#f8fcff'; g.beginPath(); g.arc(V[0], V[1], 15, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 2; g.stroke();
+    plateLayer(g, 'm5silenceb', q => { aqua(q, [228,140, 252,140, 330,270, 150,270], '#dff2f8', { a:0.28, op:false, sh:0 }); for (const [x,s,sd,h] of [[196,92,1,'bonnet'],[240,104,2,'beret'],[286,90,3,'casque']]) passant(q, x, 236, s, 620+sd, { dos:true, pose:'walk', dir:sd%2? 1 : -1, hat:h, scarf:sd===2? '#c42a1c' : undefined }); });
+    if (c) m5Bandeau(g, c, t); plateEnd(g, w, h); },
+  // carton d'acte : la porte qu'on va passer. 2 : la grille des halles ; 3 : la porte ronde du noyau, entrouverte sur la lumière
+  door(a){ return (g, w, h, t) => {
+      plateOpen(g, w, h, t, 'm5door'+a, q => { aqua(q, inkRect(0,0,480,270), a===3? '#3a4358' : '#565560', { sh:0.5 }); for (let y=40;y<230;y+=44) pen(q, [0,y, 480,y], 1.2, ENCRE, { a:0.5 }); for (let j=0;j<5;j++) for (let x=30+(j%2)*48;x<480;x+=96) pen(q, [x,40+(j-1)*44, x,40+j*44], 1, ENCRE, { a:0.4 }); sol(q, 230, a===3? '#4a546c' : '#6a6460', 'dalle');
+        if (a===3){ bloc(q, inkOval(240,128,112,112), '#5a6478', 2.6, { s:true, sh:0.5 }); for (let i=0;i<16;i++){ const u = i*0.3927; bloc(q, inkOval(240+Math.cos(u)*101,128+Math.sin(u)*101,4,4), '#9fb0c4', 1, { s:true }); } bloc(q, inkOval(240,128,88,88), '#e9f6fb', 2, { s:true, sh:0 }); q.save(); inkTrace(q, inkOval(240,128,88,88), true); q.clip(); for (const s of [-1,1]) bloc(q, s<0? [140,30, 196,30, 206,128, 196,226, 140,226] : [340,30, 284,30, 274,128, 284,226, 340,226], '#77839a', 2, { sh:0.5 }); q.restore(); halo(q, 240, 128, 130, '#dff2f8', 0.8); aqua(q, [206,230, 274,230, 320,270, 160,270], '#eaf6fb', { a:0.6, op:false, sh:0 }); }
+        else { bloc(q, inkRect(112,14,256,218), '#3a3a44', 2.4); bloc(q, inkRect(124,26,232,206), '#1a2432', 1.6, { sh:0 }); halo(q, 240, 140, 120, '#3f7fa4', 0.8); for (const s of [-1,1]) for (let i=0;i<3;i++){ const x = 240+s*(92-i*30), hh = 176-i*36; bloc(q, inkRect(x-12+i*2,224-i*12-hh,24-i*4,hh), '#33465a', 1.2); for (let k=0;k<hh/13-1;k++) pen(q, [x-7+i,232-i*12-hh+k*12, x+7-i,232-i*12-hh+k*12], 1.6, '#8fd0ea', { a:0.9-i*0.2 }); } for (let x=138;x<350;x+=17) pen(q, [x,26, x,96], 2.6, '#15171d'); pen(q, [124,96, 356,96], 5, '#15171d'); pen(q, [124,60, 356,60], 3, '#15171d'); for (let x=138;x<350;x+=17) pen(q, [x-3,96, x,106, x+3,96], 1.6, '#15171d'); aqua(q, [130,232, 350,232, 400,270, 80,270], '#7fb4cf', { a:0.4, op:false, sh:0 }); } });       // la herse se lève sur les halles
+      plateLayer(g, 'm5doorp'+a, q => { const L = a===3? [[214,110,1,'beret'],[266,104,2,'bonnet']] : [[96,118,3,'casque'],[140,112,4,'cap'],[342,114,5,'bonnet'],[388,118,6,'long']]; for (const [x,s,sd,h] of L) passant(q, x, 262, s, 640+sd, { dos:true, hat:h, pose:'walk', dir:x<240? 1 : -1, scarf:sd%3===1? '#c42a1c' : undefined }); });
       plateEnd(g, w, h); }; },
-  // C · L'offre amendée : trois cercles qui respirent ensemble ; ils s'immobilisent au moment du choix
-  circles(g, w, h, t){ plateBase(g, w, h, 'rgba(120,170,200,0.10)');
-    const br = t > 12? 0 : Math.sin(t*0.9)*3;
-    g.strokeStyle = '#4a5c6c'; for (const [r, lw] of [[30,3.2],[60,2.4],[90,1.8]]){ g.lineWidth = lw; g.beginPath(); g.arc(240, 135, r + br*(r/90), 0, 6.283); g.stroke(); }
+  // C · Le noyau : une sphère de lumière tenue par trois anneaux qui respirent ; au bout de la passerelle, le commandant, seul. Tout s'immobilise au moment du choix
+  noyau(g, w, h, t){ const X = 240, Y = 104, tt = Math.min(t, 12), br = Math.sin(tt*0.9);
+    plateOpen(g, w, h, t, 'm5noyau', q => { aqua(q, inkRect(0,0,480,270), '#2c3650', { sh:0.45 }); for (let i=0;i<13;i++){ const u = i/12*Math.PI, x = X-Math.cos(u)*236; pen(q, [x,220-Math.sin(u)*18, x*0.7+X*0.3,-6], 1.4, '#55647f', { a:0.9 }); } for (let k=0;k<5;k++){ const p = []; for (let i=0;i<=16;i++){ const u = Math.PI*i/16; p.push(X-Math.cos(u)*(250-k*10), 206-k*44-Math.sin(u)*(20-k*3)); } pen(q, p, 1.1, '#55647f', { a:0.7 }); }
+      for (let k=0;k<4;k++) for (let i=1;i<16;i++){ const u = Math.PI*i/16; q.fillStyle = 'rgba(143,208,234,'+(0.35+0.4*inkR()).toFixed(2)+')'; q.fillRect(X-Math.cos(u)*(244-k*10)-3, 190-k*44-Math.sin(u)*(20-k*3), 6, 2.4); }                    // les parois : la mémoire, à perte de vue
+      for (const x of [214,240,266]) pen(q, [x,-6, 240+(x-240)*0.6,44], 3, '#1c2233'); halo(q, X, Y, 170, '#8fd0ea', 0.55); bloc(q, [-6,232, 200,214, 280,214, 486,232, 486,276, -6,276], '#1f273a', 1.4, { sh:0.3 }); bloc(q, [222,196, 258,196, 300,276, 180,276], '#8d98ac', 1.8, { sh:0.3 }); for (let i=1;i<6;i++) pen(q, [222-i*7,196+i*i*2.6, 258+i*7,196+i*i*2.6], 1, ENCRE, { a:0.5 }); });
+    halo(g, X, Y, 118+br*8, '#dff2f8', 0.7); g.fillStyle = '#f6fcff'; g.beginPath(); g.arc(X, Y, 33+br*1.2, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.8; g.stroke(); halo(g, X, Y, 32, '#8fd0ea', 0.35);
+    for (const [r,k,a0,l] of [[50,0.34,0.25,3.6],[66,0.30,-0.35,3],[82,0.26,0.1,2.4]]) for (const [c,dl] of [[ENCRE,2.4],['#a9c4d4',0]]){ g.strokeStyle = c; g.lineWidth = l+dl; g.beginPath(); g.ellipse(X, Y, r+br*r*0.035, r*k, a0+Math.sin(tt*0.35+r)*0.12, 0, 6.283); g.stroke(); }
+    plateLayer(g, 'm5noyaub', q => { ombre(q, 240, 258, 26, 5, 0.6); perso(q, 240, 256, 92, { dos:true, pose:'stand', coat:'#4f5a40', pant:'#3a3640', hat:'beret', hatc:'#23262a', hair:'#1f1b17', scarf:'#c42a1c' }); });
     plateEnd(g, w, h); },
-  // A2 · Comme des outils qu'on pose : des machines immobiles, deux personnes qui regardent
-  tools(g, w, h, t){ plateBase(g, w, h, 'rgba(150,150,146,0.16)');
-    inkLine(g, [0,214, 480,214], 1, 2); inkHatch(g, 0, 214, 480, 56, 8, M5_INK, 0.14);
-    m5Biped(g, 54, 214, 1.15, false); m5DroneLanded(g, 126, 214, 1.1, false); m5Biped(g, 206, 214, 1.0, false);
-    m5DroneLanded(g, 330, 214, 1.1, false); m5Biped(g, 410, 214, 1.15, false); m5DroneLanded(g, 454, 214, 0.9, t < 3.2);       // l'un des drones garde son œil, qui s'éteint
-    inkFolk(g, 262, 214, 44, M5_INK, 0); inkFolk(g, 292, 214, 36, M5_INK, 0);
+  // A2 · Comme des outils qu'on pose : la citadelle ouverte en deux au loin, les machines arrêtées net dans leur geste, deux personnes entre elles
+  tools(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5tools', q => { plaine(q, 'cendre', 330, 92, { ruine:true }); for (const [x,y,s,d] of [[60,232,74,1],[128,246,92,1],[404,240,84,-1],[196,224,58,-1]]){ ombre(q, x+6, y+1, s*0.4, s*0.06, 0.5); machine(q, x, y, s, { dir:d, off:true }); }
+      for (const [x,y,s] of [[300,252,1],[452,258,0.8]]){ ombre(q, x, y, 34*s, 5, 0.5); bloc(q, inkOval(x, y-8*s, 20*s, 8*s), '#3a4046', 1.4, { s:true }); for (const d of [-1,1]){ pen(q, [x+d*16*s,y-10*s, x+d*34*s,y-15*s], 3*s); pen(q, [x+d*22*s,y-17*s, x+d*46*s,y-15*s], 2*s, '#5a6068'); } bloc(q, inkOval(x, y-9*s, 4*s, 4*s), '#41484c', 1, { s:true }); }
+      passant(q, 236, 262, 96, 701, { pose:'stand', dir:-1 }); passant(q, 262, 262, 64, 702, { pose:'point', dir:-1, coat:'#a4553a', hat:'bonnet' }); });
+    const e = clamp(1-(t-1.5)/2.5, 0, 1)*(Math.sin(t*9)>-0.5? 1 : 0.3); if (e>0){ g.fillStyle = rgbaC('#8fd0ea', e); g.beginPath(); g.arc(452, 250.8, 2.8, 0, 6.283); g.fill(); halo(g, 452, 250.8, 14, '#8fd0ea', 0.6*e); }        // le dernier œil s'éteint
+    panache(g, 330, 160, t, 12, '#6a6268', 0.4); particules(g, t, 34, 'rgba(236,230,222,0.8)', 14, 6, 1.5); plateEnd(g, w, h); },
+  // A3 · La cendre : le lendemain, une cour de ferme ; quelqu'un balaie, le tas grandit
+  ash(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5ash', q => { ciel(q, '#8f97a4', '#e6dccb', { n:7, c:'#cfcbc6', ca:0.6 }); collines(q, 178, 40, '#9a9aa0', 0.7, 21); q.save(); q.globalAlpha = 0.6; citadelleRuine(q, 404, 176, 40); q.restore(); sol(q, 188, '#c2b8a8', 'terre');
+      bloc(q, inkRect(36,96,220,110), '#cbb594', 2, { sh:0.35 }); for (let i=0;i<40;i++) if (inkR()<0.7) pen(q, [40+inkR()*200,102+inkR()*98, 52+inkR()*200,102+inkR()*98].map((v,i,a) => i===2? a[0]+12 : i===3? a[1] : v), 0.7, ENCRE, { a:0.25 }); bloc(q, [22,100, 60,52, 232,52, 270,100], '#8f5442', 2, { h:5, ha:0.25 }); bloc(q, inkRect(196,34,18,24), '#a08474', 1.4); aqua(q, [24,99, 60,54, 232,54, 268,99], '#d9d6d0', { a:0.35, op:false });
+      bloc(q, inkRect(126,136,40,70), '#6a4c34', 1.8, { h:7 }); pen(q, [146,136, 146,206], 1); for (const x of [62,196]){ bloc(q, inkRect(x,130,36,34), '#3b4454', 1.6); pen(q, [x+18,130, x+18,164], 1.2); bloc(q, inkRect(x-9,128,9,38), '#5d7a6a', 1.1); bloc(q, inkRect(x+36,128,9,38), '#5d7a6a', 1.1); }
+      bloc(q, [270,206, 268,168, 312,168, 310,206], '#8d959b', 1.6); bloc(q, inkOval(290,168,22,5), '#6f93a6', 1.2, { s:true }); pen(q, [318,206, 318,140, 300,140, 300,150], 3.4, '#4a4a4e'); });                                      // la ferme, la pompe et son bac
+    const k = clamp(t/9, 0, 1), sw = Math.sin(t*1.9); ombre(g, 356, 246, 34+k*16, 6, 0.4); const tas = inkSpline([318-k*8,246, 334,238-k*8, 356,232-k*14, 378,239-k*7, 396+k*8,246], true).flat(); inkSeed(11); g.fillStyle = '#8f8b88'; g.beginPath(); tas.forEach((v,i) => { if (i%2===0) i? g.lineTo(v, tas[i+1]) : g.moveTo(v, tas[i+1]); }); g.closePath(); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.3; g.stroke();
+    const p = passant(g, 246, 254, 122, 711, { pose:'hold', dir:1, hat:'long', scarf:'#c42a1c' }), bx = 306+sw*12; g.strokeStyle = ENCRE; g.lineWidth = 5; g.beginPath(); g.moveTo(p.hx-26, p.hy-22); g.lineTo(bx, 240); g.stroke(); g.strokeStyle = '#9a7448'; g.lineWidth = 3; g.stroke(); bloc(g, [bx-6,234, bx+6,234, bx+15,252, bx-11,252], '#c9a45c', 1.3, { h:3 });    // le balai
+    for (let i=0;i<8;i++){ const u = (t*0.9+i/8)%1; g.fillStyle = 'rgba(120,114,110,'+(0.5*(1-u)).toFixed(2)+')'; g.beginPath(); g.arc(bx+10+u*34, 248-Math.sin(u*3.14)*14+(i%3)*3, 2.4*(1-u)+0.8, 0, 6.283); g.fill(); }
+    particules(g, t, 18, 'rgba(110,104,100,0.6)', 16, 5, 1.4); plateEnd(g, w, h); },
+  // A4 · La boîte à biscuits : les cinq carnets de Sol, le bipeur éteint à côté avec un mot plié ; le couvercle descend
+  box(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5box', q => { aqua(q, inkRect(0,0,480,190), '#8a7a68', { sh:0.4 }); bloc(q, inkRect(28,16,104,104), '#e9d9ae', 2, { sh:0.1 }); pen(q, [80,16, 80,120], 1.8); pen(q, [28,68, 132,68], 1.6); halo(q, 80, 66, 130, '#fff0c0', 0.8); bloc(q, inkRect(20,120,120,8), '#6b4a30', 1.3); aqua(q, [40,190, 132,190, 330,270, 160,270], '#ffeab8', { a:0.4, op:false, sh:0 });
+      bloc(q, [-6,184, 486,184, 486,276, -6,276], '#8a6242', 2, { sh:0.35 }); for (let i=0;i<5;i++) pen(q, [0,198+i*15, 480,197+i*15], 0.8, ENCRE, { a:0.3 });
+      ombre(q, 252, 236, 116, 12, 0.6); bloc(q, [150,138, 336,138, 352,152, 134,152], '#3a2c22', 1.8, { sh:0 });                                                                                             // la boîte ouverte
+      [['#c42a1c',150],['#3f6a8a',186],['#c9a45c',222],['#5d7a6a',258],['#6a4a42',294]].forEach(([c,x],i) => { q.save(); q.translate(x+18, 162); q.rotate((i-2)*0.03); bloc(q, inkRect(-16,-36-(i%2)*4,32,52), c, 1.5, { sh:0.4 }); bloc(q, inkRect(-11,-30-(i%2)*4,22,13), '#f1e7cd', 0.9, { sh:0.1 }); plateText(q, ['I','II','III','IV','V'][i], 0, -23-(i%2)*4, 9, ENCRE); q.restore(); });     // un carnet par mission
+      bloc(q, [134,152, 352,152, 346,236, 140,236], '#b9503c', 2.2, { sh:0.5 }); bloc(q, [140,160, 346,160, 345,166, 141,166], '#d9b65c', 1); bloc(q, [142,222, 344,222, 344,228, 142,228], '#d9b65c', 1); bloc(q, inkOval(243,194,66,21), '#f1e7cd', 1.4, { s:true, sh:0.1 }); plateText(q, 'GERMINAL', 243, 195, 18, ENCRE, 112);
+      q.save(); q.translate(410, 226); q.rotate(-0.06); ombre(q, 2, 16, 40, 7, 0.55); bloc(q, [-36,16, -34,-20, 34,-20, 36,16], '#2d3437', 1.8, { sh:0.6 }); bloc(q, inkRect(-26,-14,52,18), '#2c3a30', 1.1); for (const u of [-20,-6,8]) bloc(q, inkRect(u,8,10,5), '#5a6568', 0.8); q.restore(); bloc(q, [368,204, 408,196, 428,204, 390,213], '#fbf6e6', 1.2, { sh:0.15 }); pen(q, [388,200, 408,208], 0.9); });     // le bipeur éteint, le mot plié
+    const k = clamp((t-1.6)/3.4, 0, 1), y = lerp(-130, 0, k*k*(3-2*k)); if (k>0){ g.save(); g.translate(0, y); plateLayer(g, 'm5boxb', q => { bloc(q, [142,114, 344,114, 358,130, 128,130], '#d0644c', 2, { sh:0.3 }); bloc(q, [128,130, 358,130, 357,154, 129,154], '#a8452f', 2, { sh:0.45 }); pen(q, [130,149, 356,149], 2, '#d9b65c'); }); g.restore(); }                         // le couvercle
+    for (let i=0;i<12;i++){ const u = (t*0.05+i*0.083)%1; g.fillStyle = 'rgba(255,244,210,'+(0.6*Math.sin(u*3.14)).toFixed(2)+')'; g.beginPath(); g.arc(60+((i*47)%200)+Math.sin(t*0.5+i)*7, 60+u*120, 1, 0, 6.283); g.fill(); }
     plateEnd(g, w, h); },
-  // A3 · La cendre : une cour de ferme, quelqu'un qui balaie, la cendre qui tombe
-  ash(g, w, h, t){ plateBase(g, w, h, 'rgba(120,120,120,0.16)');
-    const n = clamp(t/1.2, 0, 1);
-    inkLine(g, [0,214, 480,214], 1, 2); inkHatch(g, 0, 214, 480, 56, 8, M5_INK, 0.16);
-    const fa = [60,214, 60,112, 300,112, 300,214]; inkWash(g, fa, '#8a8478', 0.5); m5Loop(g, fa, n, 2.4); inkLine(g, [50,112, 180,66, 310,112], n, 2.4);                  // la façade basse et son toit
-    inkWash(g, [50,112, 180,66, 310,112], M5_INK, 0.35);
-    const dr = [160,214, 160,150, 200,150, 200,214]; inkWash(g, dr, '#5a5040', 0.7); m5Loop(g, dr, n, 1.8); for (const wx of [86,236]){ inkWash(g, [wx,166, wx,138, wx+34,138, wx+34,166], '#2c3846', 0.7); m5Loop(g, [wx,166, wx,138, wx+34,138, wx+34,166], n, 1.6); }
-    const sw = Math.sin(t*1.6);                                                                                                        // le balai va et vient
-    inkFolk(g, 360, 214, 44, M5_INK, 0); inkLine(g, [366,190, 340+sw*10,212], 1, 2); inkLine(g, [332+sw*10,214, 348+sw*10,214], 1, 3);
-    for (let i=0;i<5;i++) inkLine(g, [320+sw*10+i*2, 214, 312+sw*10-i*3, 218+i%2], 1, 1, 'rgba(60,56,50,0.5)');
-    m5Flakes(g, t, 30, 'rgba(70,66,60,0.7)', 14, 5);
+  // A5 · Le mot : la table de Sol, sans Sol ; le bipeur éteint, et sur le carnet un papier plié, à l'encre rouge
+  word(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5word', q => bureau(q, { lignes:0, extra:q => { q.save(); q.translate(148, 138); q.rotate(-0.13); ombre(q, 5, 7, 92, 62, 0.45); bloc(q, inkRect(-84,-54,168,108), '#fbf6e6', 1.5, { sh:0.12 }); pen(q, [-84,0, 84,0], 1, ENCRE, { a:0.3 }); pen(q, [0,-54, 0,54], 1, ENCRE, { a:0.3 }); aqua(q, [-84,0, 84,0, 84,54, -84,54], '#d9c79a', { a:0.3, op:false, sh:0 }); q.restore(); crayon(q, 300, 238, 92, 0.05); } }));
+    bipeur(g, t, '', { on:false }); const s = cT(M5_TX.pNote), n = Math.floor(Math.max(0, t-1.4)*11); g.save(); g.translate(148, 134); g.rotate(-0.13); g.fillStyle = '#c42a1c'; g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 20; do { g.font = 'italic 700 '+px+'px Georgia,serif'; px -= 0.5; } while (g.measureText(s).width > 150 && px > 8); g.fillText(s.slice(0, n), 0, 0); g.restore();
     plateEnd(g, w, h); },
-  // A4 · La boîte à biscuits : les cinq cahiers, le bipeur ; le couvercle se referme lentement
-  box(g, w, h, t){ plateBase(g, w, h, 'rgba(60,40,20,0.06)');
-    const gl = g.createLinearGradient(0,0,200,200); gl.addColorStop(0,'rgba(232,165,60,0.25)'); gl.addColorStop(1,'rgba(232,165,60,0)'); g.fillStyle = gl; g.fillRect(0,0,300,220);
-    inkLine(g, [20,200, 460,200], 1, 2.6); inkHatch(g, 20, 200, 440, 60, 7, M5_INK, 0.22);
-    g.fillStyle = 'rgba(120,118,112,0.45)'; g.beginPath(); g.ellipse(240, 180, 90, 28, 0, 0, 6.283); g.fill(); g.fillRect(150, 150, 180, 30);
-    g.strokeStyle = M5_INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(150,150); g.lineTo(150,180); g.moveTo(330,150); g.lineTo(330,180); g.stroke(); g.beginPath(); g.ellipse(240,180,90,28,0,0,Math.PI); g.stroke();
-    for (let i=0;i<5;i++){ const y = 168 - i*9, r = [150,200]; inkWash(g, [172+(i%2)*6,y, 176+(i%2)*6,y-8, 304+(i%2)*4,y-8, 308+(i%2)*4,y], i%2? '#d8c8a0' : '#e9dfc6', 0.95); m5Loop(g, [172+(i%2)*6,y, 176+(i%2)*6,y-8, 304+(i%2)*4,y-8, 308+(i%2)*4,y], 1, 1.4); }
-    m5Txt(g, 'GERMINAL — 5', 240, 119, 10, M5_INK);
-    g.fillStyle = 'rgba(120,118,112,0.5)'; g.beginPath(); g.ellipse(240, 150, 90, 24, 0, 0, 6.283); g.fill();
-    inkWash(g, [350,200, 354,170, 392,170, 396,200], '#23292b', 0.92); m5Loop(g, [350,200, 354,170, 392,170, 396,200], 1, 1.6); inkWash(g, [358,176, 388,176, 388,188, 358,188], '#6f7f6c', 1);   // le bipeur éteint
-    const k = clamp((t-1.2)/4, 0, 1), ly = lerp(88, 150, k*k*(3-2*k));                                                                  // le couvercle descend
-    if (k>0){ g.fillStyle = 'rgba(132,130,124,0.97)'; g.beginPath(); g.ellipse(240, ly, 92, 28, 0, 0, 6.283); g.fill(); g.strokeStyle = M5_INK; g.lineWidth = 2.6; g.stroke();
-      g.beginPath(); g.ellipse(240, ly, 60, 16, 0, 0, 6.283); g.strokeStyle = 'rgba(31,27,23,0.5)'; g.lineWidth = 1.2; g.stroke(); }
+  // A6 · Un réverbère : la rue des Tanneurs, celle d'octobre 2028 ; un seul réverbère s'est rallumé, on se tient dessous
+  lamp(g, w, h, t){ const fl = t<1.2? (Math.sin(t*31)>0.2? 0.7 : 0.15) : 0.92+0.05*Math.sin(t*9)+0.03*Math.sin(t*23);
+    plateOpen(g, w, h, t, 'm5lamp', q => rueTanneurs(q, { ruine:true }));
+    halo(g, 377, 121, 60*fl, '#ffe0a0', 0.95*fl); cone(g, 377, 121, 300, 448, 262, '#ffd88a', 0.62*fl); g.fillStyle = rgbaC('#fff2c4', fl); g.beginPath(); g.ellipse(377, 120, 9, 3.6, 0, 0, 6.283); g.fill();
+    plateLayer(g, 'm5lampb', q => { for (const [x,s,sd,d,o] of [[332,100,721,1,{}],[366,66,722,-1,{ coat:'#a4553a', hat:'bonnet' }],[396,104,723,-1,{ pose:'hold' }],[430,96,724,-1,{ scarf:'#c42a1c' }]]){ ombre(q, x+3, 259, s*0.24, 4, 0.55); passant(q, x, 258, s, sd, Object.assign({ dir:d, pose:'stand' }, o)); } for (const [x,y,s,sd] of [[216,226,46,725],[236,226,44,726]]) passant(q, x, y, s, sd, { dir:1, pose:'walk' }); });
     plateEnd(g, w, h); },
-  // A5 · Le mot : un petit papier plié glissé dans le carnet, le bipeur éteint dessus ; « Répondez poliment. » s'écrit au crayon rouge
-  word(g, w, h, t){ plateBase(g, w, h, 'rgba(232,165,60,0.10)');
-    const n = clamp(t/1.2, 0, 1);
-    const l = [40,220, 50,60, 236,70, 240,226], r = [240,226, 236,70, 430,60, 440,220];
-    inkWash(g, l, '#efe6cf', 0.95); m5Loop(g, l, n, 2); inkWash(g, r, '#efe6cf', 0.95); m5Loop(g, r, n, 2); inkLine(g, [238,70, 240,226], n, 2.4);              // le carnet ouvert
-    for (let y=96;y<210;y+=22){ inkLine(g, [60,y, 220,y+2], n, 0.8, '#b9a98a'); }
-    { g.save(); g.translate(330, 140); g.rotate(-0.1);
-      inkWash(g, [-78,-56, 78,-56, 78,56, -78,56], '#fbf6e6', 1); m5Loop(g, [-78,-56, 78,-56, 78,56, -78,56], n, 1.6); inkLine(g, [-78,0, 78,0], n, 0.8, '#d8c8a0');   // le papier plié
-      const s = cT(M5_TX.pNote), ch = Math.floor(Math.max(0, t-1.4)*11);
-      if (ch>0){ g.fillStyle = M5_RED; g.font = 'italic 700 '+(SETTINGS.lang==='ru'? 13 : 14)+'px Georgia,serif'; g.textAlign = 'center'; g.fillText(s.slice(0, ch), 0, 4); }
-      g.restore(); }
-    inkWash(g, [70,200, 72,160, 128,160, 130,200], '#23292b', 0.92); m5Loop(g, [70,200, 72,160, 128,160, 130,200], n, 1.6); inkWash(g, [78,168, 122,168, 122,184, 78,184], '#6f7f6c', 1);   // le bipeur éteint
+  // D2 · Les câbles : au pied de la tour, trois gros câbles filent vers les pylônes ; on les tranche un à un, leur lueur bleue s'éteint
+  cables(g, w, h, t){ const GX = [256,178,100], T0 = 0.9, DT = 1.1;
+    plateOpen(g, w, h, t, 'm5cables', q => { ciel(q, '#7f8fa8', '#f0d2a6', { n:6, c:'#f6e6c8', ca:0.6 }); collines(q, 196, 40, '#8f93a0', 0.8, 21); for (const [x,k] of [[40,1],[96,0.72],[138,0.5]]) pyloneRadio(q, x, 206, 100*k, { nohaub:true }); sol(q, 202, '#a89468', 'terre');
+      bloc(q, [350,276, 362,-6, 486,-6, 486,276], '#4a464e', 2.4, { sh:0.6, h:7, ha:0.18 }); for (let i=0;i<9;i++) pen(q, [376+i*0.4,16+i*28, 462,16+i*28], 2.4, '#cfe2ea', { a:0.8 }); for (let i=0;i<3;i++){ bloc(q, inkRect(346,44+i*38,20,18), '#2c2a30', 1.6); } });
+    for (let i=0;i<3;i++){ const y0 = 53+i*38, gx = GX[i], ca = t-T0-i*DT, cut = ca>0, bz = u => { const m = 1-u, x1 = 318-i*12, y1 = y0+84, x2 = gx+64, y2 = 244; return [m*m*m*348+3*m*m*u*x1+3*m*u*u*x2+u*u*u*gx, m*m*m*y0+3*m*m*u*y1+3*m*u*u*y2+u*u*u*248]; }, top = cut? 0.8 : 1, sw = cut? Math.sin(ca*3)*Math.max(0, 1-ca*0.4)*7 : 0;
+      for (const [c,l] of [[ENCRE,8],['#3f434a',5.4],[cut? 'rgba(0,0,0,0)' : rgbaC('#8fd0ea', 0.75+0.25*Math.sin(t*6-i)),1.8]]){ g.strokeStyle = c; g.lineWidth = l; g.lineCap = 'round'; g.beginPath(); for (let k=0;k<=22;k++){ const u = top*k/22, p = bz(u); g.lineTo(p[0]+sw*u*u*u, p[1]); } if (!cut) g.quadraticCurveTo(gx-26, 256, -10, 250-i*9); g.stroke(); if (cut){ g.beginPath(); g.moveTo(gx-12, 250); g.quadraticCurveTo(gx-34, 256, -10, 250-i*9); g.stroke(); } }
+      if (cut && ca<0.7){ g.strokeStyle = '#ffd26a'; g.lineWidth = 1.8; for (let k=0;k<8;k++){ const a = k*0.78+i, r = 6+ca*26; g.beginPath(); g.moveTo(gx+4+Math.cos(a)*r*0.5, 246+Math.sin(a)*r*0.5); g.lineTo(gx+4+Math.cos(a)*r, 246+Math.sin(a)*r); g.stroke(); } halo(g, gx+4, 246, 34, '#ffd26a', 0.9*(1-ca/0.7)); } }
+    plateLayer(g, 'm5cablesb', q => { for (const [x,sd,d] of [[318,731,-1],[240,732,-1],[162,733,-1]]){ const p = passant(q, x, 262, 108, sd, { pose:'hold', dir:d }); for (const s of [0,7]) pen(q, [p.hx-d*4,p.hy-3+s, p.hx+d*22,p.hy+30+s*0.4], 4, '#c42a1c'); pen(q, [p.hx+d*22,p.hy+30, p.hx+d*31,p.hy+48], 5, '#5a6068'); pen(q, [p.hx+d*22,p.hy+33, p.hx+d*37,p.hy+42], 4, '#5a6068'); } });                                                  // les coupe-boulons
     plateEnd(g, w, h); },
-  // A6 · Un réverbère : la rue des Tanneurs, un seul réverbère allumé, trois silhouettes dessous
-  lamp(g, w, h, t){ plateBase(g, w, h, 'rgba(30,40,70,0.30)');
-    const n = clamp(t/1.2, 0, 1), fl = 0.88 + 0.08*Math.sin(t*9) + 0.04*Math.sin(t*23);
-    inkLine(g, [0,226, 480,226], 1, 2.4); inkHatch(g, 0, 226, 480, 44, 7, M5_INK, 0.22);
-    const L = [[0,226, 0,70, 96,70, 96,226], [96,226, 96,96, 168,96, 168,226]], R = [[312,226, 312,100, 392,100, 392,226], [392,226, 392,60, 480,60, 480,226]];            // les façades abîmées
-    for (const b of L.concat(R)){ inkWash(g, b, M5_INK, 0.6); m5Loop(g, b, n, 2); }
-    for (const [x,y] of [[20,100],[56,100],[112,126],[336,130],[420,92],[450,150]]){ g.fillStyle = 'rgba(31,27,23,0.9)'; g.fillRect(x, y, 16, 22); }
-    inkLine(g, [60,70, 70,52, 78,70], n, 1.8); inkLine(g, [420,60, 440,42, 470,60], n, 1.8);                                           // toits éventrés
-    inkLine(g, [240,226, 240,92], n, 3); inkLine(g, [240,92, 252,86, 262,90], n, 2.4); g.fillStyle = 'rgba(255,224,150,'+fl.toFixed(2)+')'; g.beginPath(); g.ellipse(262, 94, 8, 5, 0, 0, 6.283); g.fill();   // le réverbère
-    m5Cone(g, 262, 98, 150, 130, 0.42*fl, '232,165,60');
-    for (const [x,s] of [[236,30],[262,34],[286,28]]) inkFolk(g, x, 226, s, M5_INK, 0);
+  // D3 · Le tour de garde : la nuit, devant la porte de la tour ; Sol au casque, son poste, une lampe
+  table(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5table', q => { ciel(q, '#1c2440', '#4a5272', { st:70 }); collines(q, 226, 24, '#2f3650', 0.9, 8); bloc(q, [258,232, 268,-6, 486,-6, 486,232], '#3c3a46', 2.4, { sh:0.5, h:7, ha:0.18 }); bloc(q, inkRect(312,44,140,188), '#25242e', 2.2, { sh:0.3 }); pen(q, [382,44, 382,232], 2.4, '#77747a'); for (let i=0;i<4;i++) for (const x of [320,392]) bloc(q, inkRect(x,54+i*44,52,34), '#2f2e3a', 1.2); sol(q, 228, '#5a5a68', 'terre');
+      halo(q, 236, 150, 130, '#ffcf7a', 0.65); chaise(q, 104, 256, 104, 1); solPerso(q, 114, 256, 134, { pose:'sit', dir:1, radio:true });
+      ombre(q, 236, 256, 90, 8, 0.6); posteRadio(q, 172, 182, 72); const a = lampeBureau(q, 290, 182, 66, -1); cone(q, a.x, a.y, a.x-62, a.x+34, 182, '#ffe2a0', 0.7); bloc(q, inkRect(160,180,158,8), '#9a7046', 1.8); for (const x of [168,304]) bloc(q, inkRect(x,188,8,70), '#6a4a32', 1.4); bloc(q, [252,180, 256,174, 282,174, 286,180], '#c42a1c', 1.1); bloc(q, [238,180, 239,168, 249,168, 250,180], '#d9d2c0', 1.1); });
+    ondes(g, 243, 97, t, '#c42a1c', 3, 5); plateEnd(g, w, h); },
+  // D4 · Bien des hivers plus tard : la même table, de nuit, sous la lampe de garde ; le bipeur éteint depuis si longtemps s'allume : « 55 »
+  eleven(g, w, h, t){ const on = t>1.6;
+    plateOpen(g, w, h, t, 'm5eleven', q => { bureau(q, { lignes:10, extra:q => { tasse(q, 446, 236, 21); crayon(q, 82, 228, 92, -0.1); q.fillStyle = 'rgba(16,20,44,0.42)'; q.fillRect(0,0,480,270); halo(q, 60, 30, 250, '#ffcf7a', 0.6); bloc(q, [14,60, 56,16, 80,40, 40,80], '#4a5a50', 1.8, { sh:0.5 }); pen(q, [-6,14, 40,40], 6, '#3a3c42'); q.fillStyle = '#fff0b8'; q.beginPath(); q.ellipse(61, 61, 26, 9, -0.76, 0, 6.283); q.fill(); } }); });
+    bipeur(g, t, on && Math.sin(t*5)>-0.85? '55' : '', { on, led:on && Math.sin(t*5)>0, vib:on });
     plateEnd(g, w, h); },
-  // D2 · Les câbles : trois câbles fins pendent de la tour en courbes souples jusqu'au sol, deux personnes les coupent un à un ; un liseré bleu s'éteint à chaque coupure
-  cables(g, w, h, t){ plateBase(g, w, h, 'rgba(255,255,255,0.14)');
-    inkLine(g, [0,230, 480,230], 1, 2.4); inkHatch(g, 0, 230, 480, 40, 7, M5_INK, 0.2);
-    const tw = [366,230, 366,14, 480,14, 480,230]; inkWash(g, tw, '#2c3038', 0.85); m5Loop(g, tw, 1, 2.6);
-    const GX = [304, 238, 172], T0 = 0.8, DT = 0.9;
-    for (let i=0;i<3;i++){ const cut = t > T0 + i*DT, y0 = 64 + i*40; g.fillStyle = cut? 'rgba(40,52,64,0.9)' : 'rgba(120,214,250,0.95)'; g.fillRect(372, y0-14, 4, 28); }    // les liserés bleus
-    g.strokeStyle = M5_INK; g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round';
-    for (let i=0;i<3;i++){ const y0 = 64 + i*40, gx = GX[i], cut = t > T0 + i*DT, ca = cut? t - T0 - i*DT : 0;
-      const bz = u => { const m = 1-u, x1 = 334-i*10, y1 = y0+78, x2 = gx+58, y2 = 222;                                // courbe souple : sort de la tour, retombe en arc, touche le sol en gx
-        return [m*m*m*366 + 3*m*m*u*x1 + 3*m*u*u*x2 + u*u*u*gx, m*m*m*y0 + 3*m*m*u*y1 + 3*m*u*u*y2 + u*u*u*227]; };
-      const top = cut? 0.84 : 1, sw = cut? Math.sin(ca*3)*Math.max(0, 1-ca*0.45)*4 : 0;
-      g.beginPath(); for (let k=0;k<=24;k++){ const u = top*k/24, q = bz(u); const x = q[0] + sw*u*u*u, y = q[1];    // coupé : le bout côté tour pend, mou, au-dessus du sol
-        k? g.lineTo(x, y) : g.moveTo(x, y); }
-      if (!cut) g.quadraticCurveTo(gx-18, 234, gx-52, 233);                                                         // entier : le câble se couche sur le sol et file vers le monde
-      g.stroke();
-      if (cut){ g.beginPath(); g.moveTo(gx-6, 229); g.quadraticCurveTo(gx-26, 235, gx-52, 233); g.stroke(); } }      // côté monde : le bout reste au sol, séparé
-    { const last = t > T0 + 2*DT;                                                                                        // l'étincelle rouge : l'unique accent, à la coupe du dernier câble
-      if (last && Math.sin(t*22) > -0.5){ const sx = GX[2]+3, sy = 221; g.fillStyle = '#c42a1c'; g.beginPath(); g.arc(sx, sy, 3.2, 0, 6.283); g.fill();
-        g.strokeStyle = '#c42a1c'; g.lineWidth = 1.4; for (let k=0;k<5;k++){ const a = -0.4 - k*0.9, r1 = 5, r2 = 9 + (k%2)*4; g.beginPath(); g.moveTo(sx+Math.cos(a)*r1, sy+Math.sin(a)*r1); g.lineTo(sx+Math.cos(a)*r2, sy+Math.sin(a)*r2); g.stroke(); } } }
-    inkFolk(g, 206, 230, 34, M5_INK, 0); inkFolk(g, 270, 230, 36, M5_INK, 0);
-    inkLine(g, [198,206, 181,213], 1, 2.4); inkLine(g, [198,211, 183,219], 1, 2.4); inkLine(g, [278,206, 295,213], 1, 2.4); inkLine(g, [278,211, 293,219], 1, 2.4);   // les grandes pinces
-    plateEnd(g, w, h); },
-  // D3 · La table et la lampe : devant la porte de la tour, la nuit ; Sol veille, un papillon tourne autour de la lampe
-  table(g, w, h, t){ plateBase(g, w, h, 'rgba(14,20,44,0.34)');
-    inkLine(g, [0,232, 480,232], 1, 2.4); inkHatch(g, 0, 232, 480, 38, 7, M5_INK, 0.28);
-    const dr = [190,232, 190,20, 480,20, 480,232]; inkWash(g, dr, '#14181e', 0.78); m5Loop(g, dr, 1, 2.6); inkLine(g, [335,20, 335,232], 1, 1.6, '#6a7a8c');          // la porte de la tour, au fond
-    const tb = [60,232, 60,172, 190,172, 190,232]; inkWash(g, tb, '#4a3c2c', 0.55); inkLine(g, [50,172, 200,172], 1, 3); inkLine(g, [62,172, 62,232], 1, 2); inkLine(g, [188,172, 188,232], 1, 2);   // la table
-    inkLine(g, [172,172, 172,148], 1, 1.8); inkWash(g, [158,136, 186,136, 182,148, 162,148], M5_INK, 0.85);                                    // la lampe de bureau
-    m5Cone(g, 172, 148, 150, 86, 0.42, '232,165,60'); g.fillStyle = 'rgba(255,230,160,0.95)'; g.beginPath(); g.ellipse(172, 150, 7, 3, 0, 0, 6.283); g.fill();
-    inkWash(g, [78,172, 82,148, 126,148, 130,172], '#34403a', 0.9); m5Loop(g, [78,172, 82,148, 126,148, 130,172], 1, 1.6); g.fillStyle = 'rgba(232,165,60,0.5)'; g.beginPath(); g.arc(114,160,6,0,6.283); g.fill(); inkLine(g, [92,148, 92,122], 1, 1.4);   // le poste radio
-    inkLine(g, [40,232, 44,206, 70,206, 72,232], 1, 2);                                                                                  // la chaise
-    inkFolk(g, 102, 232, 40, '#3a342c', 0); inkWash(g, [96,198, 108,198, 106,204, 98,204], M5_RED, 0.95); g.strokeStyle = M5_INK; g.lineWidth = 1.6; g.beginPath(); g.arc(102, 196, 6, Math.PI, 0); g.stroke();   // Sol, voûtée, casque radio
-    const a = t*2.2, mx = 172 + Math.cos(a)*22, my = 134 + Math.sin(a*1.3)*10, fl = Math.sin(t*30)*3;                                       // le papillon de nuit
-    g.fillStyle = '#e9dfc6'; g.beginPath(); g.moveTo(mx,my); g.lineTo(mx-6,my-3-fl); g.lineTo(mx-5,my+2); g.closePath(); g.fill(); g.beginPath(); g.moveTo(mx,my); g.lineTo(mx+6,my-3+fl); g.lineTo(mx+5,my+2); g.closePath(); g.fill();
-    plateEnd(g, w, h); },
-  // D4 · Bien des hivers plus tard (v1.17 : plus de date sur la planche) : la table de garde, usée ; le bipeur s'allume et clignote « 55 »
-  eleven(g, w, h, t){ plateBase(g, w, h, 'rgba(14,20,44,0.38)');
-    const on = t > 1.5;
-    inkLine(g, [10,232, 470,232], 1, 3); inkHatch(g, 10, 232, 460, 38, 7, M5_INK, 0.3);
-    m5Cone(g, 90, 36, 190, 196, 0.34, '232,165,60'); inkLine(g, [90,232, 90,110], 1, 2.6); inkLine(g, [90,110, 110,80, 150,72], 1, 2.6); inkWash(g, [140,64, 176,66, 170,86, 144,84], M5_INK, 0.9);     // la lampe
-    inkNotebook(g, 290, 232, 310, 1);                                                                                                         // le carnet, à plat ; le bipeur est posé dessus
-    const pg = inkPager(g, 300, 220, 150, { fill: on? '#9db79a' : '#2c3a30', led: on? M5_BLUE : null });
-    if (on){ const bl = Math.sin(t*5) > -0.3; if (bl) m5Txt(g, '55', pg.cx, pg.cy+13, 38, '#1b2a1c');
-      for (let i=0;i<3;i++){ const r = ((t*0.8+i/3)%1); g.strokeStyle = 'rgba(11,111,168,'+(0.55*(1-r)).toFixed(2)+')'; g.lineWidth = 1.8; g.beginPath(); g.arc(300, pg.top+30, 70+r*50, 3.7, 5.7); g.stroke(); } }
-    plateEnd(g, w, h); },
-  // D5 · L'aube sur la plaine : la tour éteinte au loin, des champs, de jeunes arbres, le soleil qui monte derrière elle
-  sunrise(g, w, h, t){ plateBase(g, w, h, 'rgba(240,170,130,0.14)');
-    const k = clamp(t/6, 0, 1), HY = 170, sy = HY - 4 + 0*k - 14*k;
-    const gl = g.createRadialGradient(330, HY, 6, 330, HY, 150); gl.addColorStop(0,'rgba(255,200,130,'+(0.45*k+0.15).toFixed(2)+')'); gl.addColorStop(1,'rgba(255,200,130,0)'); g.fillStyle = gl; g.fillRect(150, 20, 360, 190);
-    g.save(); g.beginPath(); g.rect(0, 0, 480, HY); g.clip();                                                                              // le soleil se lève derrière la tour
-    g.fillStyle = 'rgba(244,160,110,0.85)'; g.beginPath(); g.arc(330, sy+14, 46, 0, 6.283); g.fill(); g.strokeStyle = M5_INK; g.lineWidth = 1.4; g.stroke(); g.restore();
-    inkLine(g, [0,HY, 480,HY], 1, 2);
-    for (let i=0;i<4;i++){ const y = HY+8+i*8; inkLine(g, [i*8, y, 480-i*8, y], 1, 0.8, 'rgba(31,27,23,'+(0.14+i*0.04).toFixed(2)+')'); }          // les sillons des champs
-    // la tour de la citadelle, éteinte : un dôme bas, un fût large qui s'affine, une coupole et une lame au sommet (même silhouette que M4-citadel)
-    const TX = 330, dm = []; for (let i=0;i<=20;i++){ const a = Math.PI*(1 - i/20); dm.push(TX+84*Math.cos(a), HY-30*Math.sin(a)); }
-    g.fillStyle = '#3b3a3c'; g.beginPath(); dm.forEach((v,i)=>{ if (i%2===0) i? g.lineTo(v, dm[i+1]) : g.moveTo(v, dm[i+1]); }); g.closePath(); g.fill(); inkLine(g, dm, 1, 1.8);
-    const fut = [TX-17,HY-26, TX-7,66, TX+7,66, TX+17,HY-26];                                                                               // le fût : large à la base, fin en haut
-    inkWash(g, fut, '#2a2a2c', 0.95); inkLine(g, fut, 1, 1.8);
-    for (const by of [112, 90]) inkLine(g, [TX-8-(by-66)*0.12, by, TX+8+(by-66)*0.12, by], 1, 0.9, 'rgba(233,223,198,0.5)');               // deux bandes de coursive, éteintes
-    const cap = []; for (let i=0;i<=10;i++){ const a = Math.PI*(1 - i/10); cap.push(TX+11*Math.cos(a), 66-8*Math.sin(a)); }
-    g.fillStyle = '#2a2a2c'; g.beginPath(); cap.forEach((v,i)=>{ if (i%2===0) i? g.lineTo(v, cap[i+1]) : g.moveTo(v, cap[i+1]); }); g.closePath(); g.fill(); inkLine(g, cap, 1, 1.6);   // la coupole
-    inkWash(g, [TX-2.6,60, TX,30, TX+2.6,60], '#2a2a2c', 0.95); inkLine(g, [TX-2.6,60, TX,30, TX+2.6,60], 1, 1.4);                            // la lame
-    for (const [sx, sy, dir, len, ph] of [[TX-6,76,-1,56,0],[TX+6,84,1,66,1.4],[TX-7,100,-1,38,2.6]]){                                      // trois câbles coupés qui pendent, en courbes souples
-      const sw = Math.sin(t*1.1+ph)*2.4, ex = sx+dir*(7+len*0.14)+sw, ey = sy+len;
-      g.strokeStyle = M5_INK; g.lineWidth = 2.1; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx, sy);
-      g.bezierCurveTo(sx+dir*5, sy+len*0.3, ex+dir*4, ey-len*0.38, ex, ey); g.stroke();
-      g.fillStyle = '#e9dfc6'; g.fillRect(ex-1.8, ey-0.5, 3.6, 3.2); g.strokeStyle = M5_INK; g.lineWidth = 0.8; g.strokeRect(ex-1.8, ey-0.5, 3.6, 3.2); }   // l'extrémité tranchée
-    for (const [x, y, s, v] of [[236,178,0.55,2],[266,181,0.62,0],[408,181,0.6,1],[446,179,0.58,2],[464,184,0.7,0]]) m5Sapling(g, x, y, s, v);   // jeunes arbres du fond, posés sur le sol
-    inkLine(g, [0,232, 480,232], 1, 2.4); inkHatch(g, 0, 232, 480, 38, 7, M5_INK, 0.2);
-    for (const [x, y, s, v] of [[300,205,0.95,1],[368,212,1.2,0],[426,208,0.85,2],[452,224,1.35,1]]) m5Sapling(g, x, y, s, v);                  // au milieu et devant
-    inkLine(g, [14,176, 184,176], 1, 4); inkWash(g, [14,176, 184,176, 184,184, 14,184], '#4a3c2c', 0.55); inkLine(g, [26,184, 26,232], 1, 3); inkLine(g, [172,184, 172,232], 1, 3);   // la table
-    const lx = 140; inkLine(g, [lx,176, lx-4,146, lx+10,124], 1, 2.4); inkWash(g, [lx-1,112, lx+25,118, lx+18,130, lx+2,124], M5_INK, 0.9);   // la lampe de bureau, allumée
-    m5Cone(g, lx+10, 128, 110, 50, 0.7, '232,165,60'); g.fillStyle = 'rgba(255,214,130,0.95)'; g.beginPath(); g.ellipse(lx+10, 128, 8, 3, 0, 0, 6.283); g.fill();
-    inkLine(g, [lx-12,176, lx+12,176], 1, 4);
-    inkWash(g, [40,176, 44,166, 90,166, 94,176], '#efe6cf', 0.9); inkLine(g, [40,176, 44,166, 90,166, 94,176], 1, 1.4);                       // le carnet fermé, sur la table
-    inkLine(g, [196,232, 198,206, 238,206, 240,232], 1, 2.4); inkLine(g, [198,206, 196,150], 1, 3); inkLine(g, [197,164, 226,164], 1, 2.4); inkLine(g, [196,186, 222,186], 1, 2);   // la chaise vide
-    for (let i=0;i<3;i++){ const bx = 120 + i*38 + t*5, by = 58 + (i%2)*16 + Math.sin(t*2+i)*2; inkLine(g, [bx-7,by-3, bx,by+2, bx+7,by-3], 1, 1.6); }                // trois oiseaux
-    plateEnd(g, w, h); },
-  // F · La radio qui grésille : le poste de Sol, seul sur la plaine, les ondes rouges de plus en plus faibles
-  radio(g, w, h, t){ plateBase(g, w, h, 'rgba(30,26,22,0.35)');
-    inkLine(g, [0,214, 480,214], 1, 2.2); inkHatch(g, 0, 214, 480, 56, 8, M5_INK, 0.2);
-    const rd = [180,214, 184,150, 300,150, 304,214]; inkWash(g, rd, '#3d4a3a', 0.85); m5Loop(g, rd, 1, 2.4);                                    // le poste
-    g.strokeStyle = M5_INK; g.lineWidth = 2; g.beginPath(); g.arc(222,186,18,0,6.283); g.stroke(); g.beginPath(); g.arc(222,186,6,0,6.283); g.stroke();   // le cadran
-    for (let x=254;x<294;x+=7) inkLine(g, [x,164, x,208], 1, 1.2);                                                                      // la grille
-    inkLine(g, [290,150, 330,70], 1, 2); g.fillStyle = M5_INK; g.beginPath(); g.arc(331,68,2.4,0,6.283); g.fill();                         // l'antenne
-    const on = Math.sin(t*3.1) > 0.2 - 0.5*Math.min(1, t/8); g.fillStyle = on? M5_RED : 'rgba(196,42,28,0.25)'; g.beginPath(); g.arc(206,160,3.4,0,6.283); g.fill();   // le voyant rouge
-    for (let i=0;i<3;i++){ const ph = ((t*0.45 + i/3)%1), a = Math.max(0, 0.7*(1-ph))*Math.max(0.15, 1 - t/14)*(Math.sin(t*5+i*2) > -0.2? 1 : 0.2);
-      g.strokeStyle = 'rgba(196,42,28,'+a.toFixed(2)+')'; g.lineWidth = 2; g.beginPath(); g.arc(331, 68, 10+ph*60, -2.2, -0.5); g.stroke(); }
-    m5Flakes(g, t, 26, 'rgba(70,64,58,0.6)', 12, 4);
-    inkLine(g, [60,214, 72,204, 90,214], 1, 1.4); inkLine(g, [380,214, 396,206, 420,214], 1, 1.4);
-    plateEnd(g, w, h); },
+  // D5 · L'aube : la citadelle éteinte derrière les jeunes arbres, le soleil qui monte ; au premier plan la table de garde, le poste, le bipeur allumé, une chaise vide
+  sunrise(g, w, h, t){ const k = ease(clamp(t/7, 0, 1));
+    plateOpen(g, w, h, t, 'm5sunrise', q => { ciel(q, '#7f93b8', '#f8c69a', { n:7, c:'#fde6c4', ca:0.7, y:190, ch:80 }); });
+    halo(g, 392, 178-k*26, 170, '#ffe2a0', 0.5+0.4*k); g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(392, 190-k*34, 27, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.3; g.stroke();
+    plateLayer(g, 'm5sunriseb', q => { collines(q, 192, 30, '#8f94a6', 0.85, 21); collines(q, 204, 16, '#93a070', 0.95, 8); bloc(q, [-6,200, 486,200, 486,276, -6,276], '#a4a463', 1.4, { sh:0.25 }); for (let i=0;i<9;i++) pen(q, [300+(i-4)*22,204, 300+(i-4)*110,270], 0.9, '#5a5a30', { a:0.6 }); ombre(q, 316, 206, 100, 6, 0.4); citadelle(q, 306, 204, 88, { lit:0 });
+      for (const [x0,y0,x1,y1] of [[299,96,268,150],[313,84,348,148],[300,122,284,160]]) { pen(q, [x0,y0, (x0+x1)/2+(x1>x0? 10 : -10),(y0+y1)/2-10, x1,y1], 3, '#2c2a30', { s:true }); bloc(q, inkRect(x1-2.4,y1-2,4.8,4), '#d9c79a', 0.8); }                                                                        // les câbles tranchés pendent encore
+      for (const [x,y,s,sd] of [[214,212,26,1],[250,214,28,2],[366,213,28,3],[412,212,26,4],[452,214,30,5],[270,230,42,6],[340,232,44,7],[404,230,42,8],[456,240,54,9],[232,238,48,10]]) jeuneArbre(q, x, y, s, sd);
+      ombre(q, 110, 256, 100, 8, 0.5); bloc(q, inkRect(20,188,156,8), '#9a7046', 1.8); for (const x of [28,160]) bloc(q, inkRect(x,196,8,62), '#6a4a32', 1.4); posteRadio(q, 28, 188, 70); bloc(q, [108,188, 110,180, 144,180, 146,188], '#c42a1c', 1.3); bloc(q, [112,180, 114,170, 138,170, 140,180], '#2d3437', 1.3); bloc(q, inkRect(118,172,16,6), '#a9c9a0', 0.8, { sh:0 }); chaise(q, 204, 260, 96, -1); });
+    if (Math.sin(t*4)>-0.2){ g.fillStyle = '#4fb0e6'; g.beginPath(); g.arc(136.5, 177, 1.8, 0, 6.283); g.fill(); halo(g, 136, 176, 16, '#4fb0e6', 0.8); }                                                    // le bipeur veille
+    for (let i=0;i<3;i++) mouette(g, 130+i*36+t*6, 60+(i%2)*15+Math.sin(t*2+i)*2, 8, t+i); plateEnd(g, w, h); },
+  // F · La radio qui grésille : le poste de Sol, seul dans la cendre, la citadelle allumée au loin ; les ondes rouges faiblissent mais ne cessent pas
+  radio(g, w, h, t){
+    plateOpen(g, w, h, t, 'm5radio', q => { plaine(q, 'cendre', 356, 84); aqua(q, [-6,226, 486,220, 486,276, -6,276], '#6a625f', { a:0.7 }); pen(q, [40,262, 96,244, 168,254], 3.4, '#6a4a32'); bloc(q, [92,246, 128,238, 166,246, 152,258, 128,252, 108,260], '#a8321f', 1.4, { sh:0.6 }); ombre(q, 246, 252, 84, 9, 0.6); posteRadio(q, 178, 252, 124); for (let i=0;i<14;i++){ const x = 30+inkR()*420, y = 232+inkR()*30, s = inkBet(3,9); bloc(q, [x-s,y, x-s*0.4,y-s*0.8, x+s*0.5,y-s*0.7, x+s,y], '#7a7270', 0.8); } });
+    const f = Math.max(0.28, 1-t/14)*(Math.sin(t*5.3)>-0.3? 1 : 0.35); g.save(); g.globalAlpha = f; ondes(g, 300.8, 104.5, t, '#e23a26', 4, 8); g.restore(); const on = Math.sin(t*3.1)>0; g.fillStyle = on? '#e23a26' : '#5a211a'; g.beginPath(); g.arc(193, 239, 3.2, 0, 6.283); g.fill(); if (on) halo(g, 193, 239, 14, '#e23a26', 0.8);
+    particules(g, t, 40, 'rgba(226,220,214,0.75)', 15, 7, 1.6); plateEnd(g, w, h); },
 };
 
 /* ================= CINÉMATIQUES : ouverture, passages d'acte, choix, fins, échec ================= */
@@ -1245,10 +1094,10 @@ function m5Outro(g, c, win){
   return [
     { cam:{ x:g.e.x-120, t:1.6 }, dur:3.4, mus:null, who:'sol', txt:M5_L.cc1,                                                      // C1 : tout s'arrête
       fx(g, c){ for (const u of g.e.units) u.ord = 'hold'; } },
-    { plate:P.circles, mus:'c_dread', who:'nous', txt:M5_L.cc2a },                                                                  // C2 : l'offre amendée
-    { plate:m5Later(P.circles, 4), who:'nous', txt:M5_L.cc2b },
-    { plate:m5Later(P.circles, 8), who:'sol', txt:M5_L.cc2c },
-    { plate:m5Later(P.circles, 12), who:'sol', txt:M5_L.cc2d,                                                                      // C3 : le choix (PASSER s'arrête ici)
+    { plate:P.noyau, mus:'c_dread', who:'nous', txt:M5_L.cc2a },                                                                  // C2 : l'offre amendée
+    { plate:m5Later(P.noyau, 4), who:'nous', txt:M5_L.cc2b },
+    { plate:m5Later(P.noyau, 8), who:'sol', txt:M5_L.cc2c },
+    { plate:m5Later(P.noyau, 12), who:'sol', txt:M5_L.cc2d,                                                                      // C3 : le choix (PASSER s'arrête ici)
       choice:[
         { label:M5_TX.chA, sub:M5_TX.chAs, ink:'#c42a1c', pick(g, c){ c.ending = 'fall'; }, then:() => self.fall() },
         { label:M5_TX.chB, sub:M5_TX.chBs, ink:'#0b6fa8', pick(g, c){ c.ending = 'watch'; c.m = Object.assign(Object.create(c.m), { debrief:M5_TX.debriefDawn }); }, then:() => self.watch() } ] } ];

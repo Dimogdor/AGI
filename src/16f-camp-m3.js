@@ -156,28 +156,6 @@ function m3DrawDam(vw, t){
 /* ---------- personnages : voix et portraits (64×64, encre sur papier) ---------- */
 CINE_WHO.ines = { name:'INÈS', ink:'#7a5a2e' };
 CINE_WHO.voix = { name:{fr:'LA VOIX', en:'THE VOICE', es:'LA VOZ', de:'DIE STIMME', it:'LA VOCE', pt:'A VOZ', ru:'ГОЛОС', zh:'广播之声', ar:'الصوت'}, ink:'#4f7a8c' };
-// INÈS FERRAND : hydraulicienne, casque de chantier blanc, lunettes
-CINE_PORTRAITS.ines = g => {
-  inkWash(g, [8,64, 12,52, 24,46, 40,46, 52,52, 56,64], '#c8841c', 0.8);                                  // gilet orange
-  g.fillStyle = '#e2c4a2'; g.beginPath(); g.ellipse(32, 30, 10.5, 13, 0, 0, 6.283); g.fill();                // visage
-  g.fillStyle = '#5a3a24'; g.beginPath(); g.ellipse(32, 24, 11.5, 8, 0, 3.4, 6.03); g.fill();               // mèches sous le casque
-  g.fillStyle = '#f4f1e8'; g.beginPath(); g.ellipse(32, 19, 15, 10, 0, 3.14, 6.283); g.fill(); g.fillRect(17, 18.5, 30, 3.6);   // casque blanc
-  g.strokeStyle = '#1f1b17'; g.lineWidth = 1.4; g.beginPath(); g.ellipse(32, 19, 15, 10, 0, 3.14, 6.283); g.stroke();
-  g.beginPath(); g.moveTo(17,22.1); g.lineTo(47,22.1); g.stroke(); g.beginPath(); g.moveTo(32,9); g.lineTo(32,14); g.stroke();
-  g.lineWidth = 1.2; g.beginPath(); g.arc(27, 30, 3.8, 0, 6.283); g.stroke(); g.beginPath(); g.arc(37, 30, 3.8, 0, 6.283); g.stroke();   // lunettes
-  g.beginPath(); g.moveTo(30.8,30); g.lineTo(33.2,30); g.stroke();
-  g.fillStyle = '#1f1b17'; g.fillRect(26.2,29.4,1.6,1.6); g.fillRect(36.2,29.4,1.6,1.6);
-  inkLine(g, [28,38, 32,39.4, 36,38], 1, 1.1);
-};
-// LA VOIX : un haut-parleur à pavillon, une ligne bleue
-CINE_PORTRAITS.voix = g => {
-  g.fillStyle = '#dfe6ea'; g.fillRect(0,0,64,64);
-  inkWash(g, [14,26, 24,26, 46,10, 46,54, 24,38, 14,38], '#4f7a8c', 0.55);                                   // le pavillon
-  inkLine(g, [14,26, 24,26, 46,10, 46,54, 24,38, 14,38, 14,26], 1, 1.6);
-  g.strokeStyle = '#0b6fa8'; g.lineWidth = 1.6; g.lineCap = 'round';
-  for (let k=0;k<3;k++){ g.beginPath(); g.arc(48, 32, 6+k*5, -0.8, 0.8); g.stroke(); }                         // les ondes
-  inkLine(g, [4,56, 60,56], 1, 1.4, '#0b6fa8');                                                              // la ligne bleue
-};
 
 /* ---------- textes courts du terrain et des planches ---------- */
 const M3_UI = {
@@ -195,128 +173,84 @@ const M3_UI = {
   arb:    {fr:'ARBITRAGE.', en:'TRADE-OFF.', es:'ARBITRAJE.', de:'ABWÄGUNG.', it:'COMPROMESSO.', pt:'ARBITRAGEM.', ru:'КОМПРОМИСС.', zh:'取舍。', ar:'مفاضلة.'},
   vanne:  {fr:'V1 · V2 · V3', en:'V1 · V2 · V3', es:'V1 · V2 · V3', de:'V1 · V2 · V3', it:'V1 · V2 · V3', pt:'V1 · V2 · V3', ru:'V1 · V2 · V3', zh:'V1 · V2 · V3', ar:'V1 · V2 · V3'},
 };
-const m3Plate = (g, s, x, y, px, col) => { g.fillStyle = col || M3_INK0; g.font = '700 '+px+'px '+M3_COUR; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
-const m3Loop = (g, pts, n, wd, col) => inkLine(g, pts.concat(pts.slice(0,2)), n, wd, col);     // contour fermé : le premier point est répété
-
-/* ---------- planches (repère 480×270, sol à y = 230) ---------- */
+/* ---------- PLANCHES (repère 480×270, boîte à outils 16ca-encre.js) ----------
+   Sainte-Aube : la même place, la même fontaine et le même barrage au loin, à sec puis en eau. */
+function m3Village(q, eau){
+  if (eau) ciel(q, '#7fa8c4', '#f6e2b8', { n:6, c:'#fff6e2', ca:0.75, ch:70 }); else { ciel(q, '#d39f62', '#f6e0b2', { n:1, c:'#fff0cc', ca:0.4 }); halo(q, 150, 44, 130, '#fff2c6', 0.95); q.fillStyle = '#fff6d8'; q.beginPath(); q.arc(150, 44, 17, 0, 6.283); q.fill(); }
+  collines(q, 150, 62, eau? '#93a07c' : '#c79c68', 0.9, 6); bloc(q, [-6,190, -6,118, 60,112, 130,126, 204,150, 214,190], eau? '#9aa172' : '#bd9058', 1.2, { h:8, ha:0.12 }); bloc(q, [486,190, 486,104, 400,108, 330,128, 276,150, 268,190], eau? '#8f9a6c' : '#b48750', 1.2, { h:8, ha:0.12 }); barrage(q, 208, 272, 118, 150, 5); if (eau) for (const x of [222,240,258]) aqua(q, [x-4,136, x+4,136, x+7,160, x-7,160], '#eef4f2', { a:0.9, op:false, sh:0 });
+  immeuble(q, -14, 192, 78, 104, '#c9a884', { toit:'pente', tc:'#a4573c', r:3, c:3 }); immeuble(q, 68, 188, 58, 70, '#d6bd96', { toit:'pente', tc:'#96503a', r:2, c:2 }); immeuble(q, 340, 188, 62, 76, '#cfb08c', { toit:'pente', tc:'#a4573c', r:2, c:2 }); immeuble(q, 408, 192, 90, 110, '#d8c09c', { toit:'pente', tc:'#8f4a36', r:3, c:3 });
+  sol(q, 186, eau? '#b9a78a' : '#cfae7e', 'pave'); }
+// la fontaine de la place : (x,y) = centre de la vasque ; les enfants s'assoient sur le bord du fond
+const M3_FT = { x:240, y:208, rx:112, ry:22 };
+function m3Fontaine(q, eau){ const { x, y, rx, ry } = M3_FT, st = '#b7ab98';
+  ombre(q, x+10, y+40, rx*1.15, 14, 0.5); bloc(q, [x-rx-6,y, x-rx+4,y+34, x+rx-4,y+34, x+rx+6,y], st, 1.6, { h:6 }); bloc(q, inkOval(x, y, rx+7, ry+6), st, 1.8, { s:true, sh:0.2 }); bloc(q, inkOval(x, y, rx-3, ry-2), eau? '#6fa3b8' : '#8f8472', 1.4, { s:true, sh:0.35 });
+  if (!eau){ pen(q, [x-70,y-4, x-40,y+3, x-22,y-2, x-6,y+8], 0.9); pen(q, [x+30,y+9, x+52,y+1, x+78,y+5], 0.9); aqua(q, inkOval(x-46,y+8,16,4), '#a4673c', { a:0.6, op:false, s:true }); }
+  bloc(q, [x-13,y+4, x-9,y-66, x+9,y-66, x+13,y+4], shade(st,0.95), 1.5, { h:4 }); bloc(q, inkOval(x, y-68, 36, 8), st, 1.5, { s:true }); bloc(q, inkOval(x, y-70, 30, 5), eau? '#7fb0c2' : '#8f8472', 1, { s:true }); bloc(q, [x-5,y-72, x-3,y-92, x+3,y-92, x+5,y-72], st, 1.2); bloc(q, inkOval(x, y-95, 6, 5), st, 1.2, { s:true }); }
 const M3_PLATES = {
-  // P1 · La file d'eau : un camion-citerne, neuf personnes et leurs bidons ; la file avance d'un pas (8 px) toutes les 1,5 s
-  queue(g, w, h, t){ plateBase(g, w, h, 'rgba(210,150,80,0.14)');
-    const n = clamp(t/1.2, 0, 1);
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, M3_INK0, 0.2);
-    inkLine(g, [26,230, 28,150, 24,118], n, 2.6); inkLine(g, [28,150, 48,126, 60,116], n, 1.8); inkLine(g, [27,134, 8,112], n, 1.6); inkLine(g, [24,118, 34,100], n, 1.4);   // le platane sec
-    const tk = [306,158, 414,158, 422,166, 422,200, 414,208, 306,208, 298,200, 298,166];                      // la cuve
-    inkWash(g, tk, '#6b6a63', 0.5); m3Loop(g, tk, n, 2.4);
-    inkLine(g, [314,158, 314,208], n, 1.2); inkLine(g, [406,158, 406,208], n, 1.2);
-    const cb = [424,214, 424,174, 438,164, 452,164, 460,186, 460,214];                                        // la cabine
-    inkWash(g, cb, '#4a4a46', 0.55); m3Loop(g, cb, n, 2.4); inkWash(g, [430,178, 438,170, 450,170, 454,184], '#e9dfc6', 0.9);
-    inkLine(g, [298,198, 288,198, 288,206], n, 2);                                                            // le robinet
-    g.fillStyle = M3_INK0; for (const wx of [318,372,436]){ g.beginPath(); g.arc(wx, 220, 10, 0, 6.283); g.fill(); }
-    m3Plate(g, cT(M3_UI.tank), 360, 188, 12, '#2a2620');
-    const step = Math.min(6, Math.floor(t/1.5));                                                              // un pas de 8 px toutes les 1,5 s
-    for (let i=0;i<9;i++){ const x = 262 - i*26 + step*8, s = 28 + ((i*5)%3);
-      inkFolk(g, x, 230, s); g.fillStyle = M3_RED; g.fillRect(x+5, 230-s*0.42, 6, 8); }                      // chacun son bidon
+  // P1 · La file d'eau : la place en plein soleil, le camion-citerne, les bidons vides ; la file avance d'un pas toutes les 1,5 s
+  queue(g, w, h, t){
+    plateOpen(g, w, h, t, 'm3queue', q => { m3Village(q); arbreSec(q, 150, 214, 112, -1); ombre(q, 366, 254, 118, 9, 0.6); citerne(q, 256, 254, 220, cT(M3_UI.tank)); passant(q, 226, 256, 84, 37, { pose:'hold', dir:1 }); bidon(q, 252, 256, 21); });
+    g.strokeStyle = '#6fa3b8'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(251.6, 226); g.lineTo(251+Math.sin(t*20)*0.4, 238); g.stroke();                     // un filet, pas plus
+    const k = t/1.5, s = Math.min(5, Math.floor(k)+ease(clamp((k%1)/0.35, 0, 1))-1); g.save(); g.translate(Math.max(-1, s)*7-22, 0);
+    plateLayer(g, 'm3queueb', q => { for (let i=6;i>=0;i--){ const p = passant(q, 212-i*31, 258+(i%2)*4, 82+((i*5)%3)*4, 61+i*3, { pose:i%3===1? 'walk' : 'stand', dir:1 }); bidon(q, p.hx, p.hy+19, 17, ['#c42a1c','#4f7488','#d8d2c0','#c42a1c','#5d7a52'][i%5]); } }); g.restore();
     plateEnd(g, w, h); },
-  // P2 · Les centres de calcul : un bâtiment bas sans fenêtres, trois tours qui fument, la rivière captée
-  compute(g, w, h, t){ plateBase(g, w, h, 'rgba(255,255,255,0.16)');
-    const n = clamp(t/1.4, 0, 1);
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, M3_INK0, 0.2);
-    for (let i=0;i<3;i++){ const cx = 130 + i*110, tw = [cx-34,150, cx-22,104, cx+22,104, cx+34,150];            // trois tours de refroidissement
-      inkWash(g, tw, '#8a8a86', 0.4); m3Loop(g, tw, n, 2);
-      for (let k=0;k<3;k++){ const ph = (t*0.3 + k/3 + i*0.19) % 1, r = 8 + ph*20;                             // volutes de vapeur
-        g.fillStyle = 'rgba(40,40,40,'+(0.2*(1-ph)).toFixed(3)+')'; g.beginPath(); g.arc(cx + Math.sin(ph*5+i)*6, 100 - ph*74, r, 0, 6.283); g.fill(); } }
-    const bd = [60,230, 60,150, 420,150, 420,230];                                                            // le bâtiment, sans fenêtres
-    inkWash(g, bd, '#5d5d58', 0.45); m3Loop(g, bd, n, 2.6);
-    const pipe = [12,230, 12,196, 60,196, 60,212, 28,212, 28,230];                                            // la rivière captée entre dans le bâtiment
-    inkWash(g, pipe, '#34506a', 0.6); m3Loop(g, pipe, n, 2);
-    m3Plate(g, cT(M3_UI.calc), 240, 196, 16, '#201c18');
-    g.fillStyle = (Math.sin(t*4) > 0)? M3_RED : 'rgba(196,42,28,0.3)'; g.beginPath(); g.arc(398, 218, 4, 0, 6.283); g.fill();
+  // P2 · En amont : le lac de retenue baisse, le centre de calcul d'Omnicorp boit par trois gros tuyaux
+  compute(g, w, h, t){
+    plateOpen(g, w, h, t, 'm3compute', q => { ciel(q, '#8f9fae', '#e6d8bc', { n:4, c:'#f4ecd8', ca:0.5 }); collines(q, 150, 90, '#a89f94', 0.8, 9); collines(q, 176, 60, '#b8a07c', 0.95, 5); aqua(q, inkRect(-4,184,488,40), '#b99a6c'); centreCalcul(q, 92, 192, 340, { nom:cT(M3_UI.calc) });
+      bloc(q, [-6,190, 60,194, 180,206, 330,210, 486,200, 486,276, -6,276], '#c4a877', 1.4, { sh:0.3 }); for (let i=0;i<4;i++) pen(q, [-6,200+i*7, 120,206+i*7, 300,216+i*6, 486,208+i*7], 0.8, '#7a5f3a', { s:true, a:0.6 });                          // les anciennes lignes d'eau
+      bloc(q, [-6,232, 110,236, 280,242, 486,236, 486,276, -6,276], '#6c94a8', 1.4, { sh:0.35 });
+      for (const [x,y] of [[126,246],[160,250],[194,254]]){ const p = [x,190, x,y-24, x-14,y-12, x-14,y+6]; tuyau(q, p, 11); } });
+    for (const [x,y] of [[160,42.4],[262,42.4],[364,42.4]]) panache(g, x, y, t+x, 13, '#f6f0e2', 0.75);
+    for (const [x,y] of [[110,252],[144,256],[178,260]]) for (let i=0;i<2;i++){ const r = (t*0.6+i/2+x*0.1)%1; g.strokeStyle = 'rgba(240,248,250,'+(0.8*(1-r)).toFixed(2)+')'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(x, y, 18*(1-r)+4, 5*(1-r)+1, 0, 0, 6.283); g.stroke(); }   // l'eau aspirée : les ronds se referment
     plateEnd(g, w, h); },
-  // P3 · Kassandre : le bipeur, la table, le carnet ; le texte défile à l'écran. P6 (mode 'arb') : « ARBITRAGE. », puis l'écran s'éteint.
-  pager(g, w, h, t, mode){ plateBase(g, w, h, 'rgba(18,28,56,0.38)');
-    const arb = mode === 'arb', n = clamp(t/1.2, 0, 1), fade = arb? clamp(1 - (t-3.6)/2.6, 0, 1) : 1;       // l'écran s'éteint lentement
-    const gl = g.createRadialGradient(240,146,10,240,146,170); gl.addColorStop(0, 'rgba(11,111,168,'+(0.30*fade).toFixed(3)+')'); gl.addColorStop(1, 'rgba(11,111,168,0)');
-    g.fillStyle = gl; g.fillRect(0,0,480,270);
-    inkLine(g, [10,214, 470,214], n, 3); inkHatch(g, 10, 214, 460, 30, 7, M3_INK0, 0.28);
-    inkNotebook(g, 150, 214, 300, n);                                                                         // le carnet, à plat ; le bipeur de poche est posé dessus
-    const pg = inkPager(g, 252, 201, 150, { fill: fade > 0.02? 'rgb('+Math.round(20+150*fade)+','+Math.round(36+170*fade)+','+Math.round(34+130*fade)+')' : '#101a1a',
-      led: (fade > 0.05 && Math.sin(t*5) > 0)? M3_BLUE : null });
-    g.save(); g.beginPath(); g.rect(pg.x+1, pg.y+1, pg.w-2, pg.h-2); g.clip();
-    const typed = (s, k) => s.slice(0, Math.max(0, Math.floor(k*14)));
-    if (arb){ if (t < 3.4) m3Plate(g, typed(cT(M3_UI.arb), t-0.4), pg.cx, pg.cy+5, 14, '#10241c'); }
-    else { const off = clamp((t-2.8)/0.7, 0, 1)*pg.h*0.6;
-      m3Plate(g, typed(cT(M3_UI.kname), t-0.3), pg.cx, pg.y+pg.h*0.42-off, 11, '#10241c'); m3Plate(g, typed(cT(M3_UI.codes), t-3.3), pg.cx, pg.y+pg.h*0.8-off, 10, '#10241c'); }
-    g.restore();
+  // P3 · La voix d'Omnicorp : le haut-parleur de la place, au-dessus de la fontaine à sec
+  speaker(g, w, h, t){
+    plateOpen(g, w, h, t, 'm3speaker', q => { m3Village(q); m3Fontaine(q); bidon(q, 330, 252, 22); bidon(q, 356, 258, 22, '#4f7488');
+      pen(q, [402,262, 402,40], 5.6, '#4a4a4e'); pen(q, [402,262, 402,40], 1, '#a9a9a4', { a:0.5 }); bloc(q, inkRect(362,100,80,20), '#e4dcc6', 1.4); plateText(q, 'OMNICORP', 402, 110.5, 13, ENCRE, 72); for (const d of [-1,1]){ bloc(q, inkRect(402+(d>0? 2 : -14),54,12,18), '#5a5f66', 1.2); bloc(q, [402+d*13,58, 402+d*46,42, 402+d*46,84, 402+d*13,68], '#8d959b', 1.8); bloc(q, inkOval(402+d*46,63,6,21), '#33373c', 1.4, { s:true }); }
+      for (const [x,sd,d] of [[56,12,1],[92,30,1],[126,45,1]]) passant(q, x, 262, 96, sd, { dir:d, pose:'stand' }); });
+    for (const d of [-1,1]) for (let i=0;i<3;i++){ const r = (t*0.5+i/3)%1; g.strokeStyle = 'rgba(11,111,168,'+(0.7*(1-r)).toFixed(2)+')'; g.lineWidth = 2; g.beginPath(); g.arc(402+d*46, 63, 14+r*40, d>0? -0.5 : Math.PI-0.5, d>0? 0.5 : Math.PI+0.5); g.stroke(); }
     plateEnd(g, w, h); },
-  // P4 · Les vannes : coupe du barrage ; les trois vannes de fond passent au rouge l'une après l'autre (codes acceptés)
-  sluices(g, w, h, t){ plateBase(g, w, h, 'rgba(40,80,130,0.10)');
-    const n = clamp(t/1.4, 0, 1);
-    inkWash(g, [0,90, 150,90, 142,230, 0,230], '#4a6a82', 0.5); inkLine(g, [0,90, 150,90], n, 1.8);          // l'eau du réservoir
-    const wall = [150,60, 330,60, 340,230, 140,230];                                                          // le mur du barrage
-    inkWash(g, wall, '#3a3a3a', 0.3); m3Loop(g, wall, n, 2.6);
-    for (let i=0;i<3;i++){ const x = 176 + i*50, on = t > 1.2 + i*0.9;                                        // les trois vannes de fond
-      g.fillStyle = on? M3_RED : 'rgba(31,27,23,0.75)'; g.fillRect(x, 184, 28, 38);
-      inkLine(g, [x,184, x+28,184, x+28,222, x,222, x,184], n, 1.6); }
-    inkLine(g, [340,230, 480,230], n, 2.2); inkHatch(g, 340, 230, 140, 40, 6, M3_INK0, 0.22);               // le lit asséché : une hachure
-    inkFolk(g, 240, 60, 32); g.fillStyle = '#f4f1e8'; g.beginPath(); g.arc(240, 31, 6, Math.PI, 6.283); g.closePath(); g.fill();       // Inès, casque blanc
-    g.strokeStyle = M3_INK0; g.lineWidth = 1.3; g.beginPath(); g.arc(240, 31, 6, Math.PI, 6.283); g.closePath(); g.stroke();
-    m3Plate(g, cT(M3_UI.vanne), 240, 254, 15);
+  // P4 · Kassandre : la table de Sol, la carte de la vallée sous le carnet, la tasse vide ; « 55 · KASSANDRE », puis les codes. P7 (mode 'arb') : « ARBITRAGE. », et l'écran s'éteint.
+  pager(g, w, h, t, mode){ const arb = mode==='arb';
+    plateOpen(g, w, h, t, arb? 'm3arb' : 'm3kass', q => bureau(q, { lignes:arb? 10 : 9, sous:q => { q.save(); q.translate(20,24); q.rotate(-0.12); bloc(q, inkRect(0,0,120,120), '#d8cda6', 1.4); pen(q, [10,106, 40,70, 60,64, 84,34, 112,16], 4, '#6c94a8', { s:true }); pen(q, [52,54, 70,74], 4); pen(q, [16,30, 40,20, 60,28, 50,44], 0.8, '#8a6a3a', { s:true }); pen(q, [70,100, 92,84, 112,90], 0.8, '#8a6a3a', { s:true }); q.restore(); },
+      extra:q => { tasse(q, 446, 236, 21, arb? '#8fbccb' : '#b3a88f'); crayon(q, 80, 228, 96, -0.1); } }));                                 // sa tasse : vide avant la crue, pleine d'eau après
+    const u = s => cT(s).replace(/\s*[:：·]\s*/, '|'), off = arb && t>3.6;
+    bipeur(g, t, arb? (t<0.5? '' : cT(M3_UI.arb)) : t<0.7? '' : t<3.4? u(M3_UI.kname) : u(M3_UI.codes), { on:!off, led:!off && Math.sin(t*5)>0, vib:!off && t<3 });
     plateEnd(g, w, h); },
-  // P5 · La fontaine : trois enfants, pieds dans la vasque ; l'eau coule, des ronds s'élargissent
-  fountain(g, w, h, t){ plateBase(g, w, h, 'rgba(232,165,60,0.10)');
-    const n = clamp(t/1.4, 0, 1);
-    inkLine(g, [0,230, 480,230], 1, 2.2); inkHatch(g, 0, 230, 480, 40, 7, M3_INK0, 0.2);
-    const ped = [200,206, 204,230, 276,230, 280,206];                                                          // le pied de pierre
-    inkWash(g, ped, '#8a8478', 0.7); m3Loop(g, ped, n, 2.2);
-    g.fillStyle = 'rgba(138,132,120,0.85)'; g.beginPath(); g.ellipse(240, 190, 90, 20, 0, 0, 6.283); g.fill();   // la vasque : le bord
-    g.strokeStyle = M3_INK0; g.lineWidth = 2.6; g.beginPath(); g.ellipse(240, 190, 90, 20, 0, 0, 6.283); g.stroke();
-    g.fillStyle = 'rgba(70,130,170,0.85)'; g.beginPath(); g.ellipse(240, 190, 78, 14, 0, 0, 6.283); g.fill();   // l'eau
-    g.lineWidth = 1.1; for (let i=0;i<3;i++){ const ph = (t*0.4 + i/3) % 1; g.strokeStyle = 'rgba(240,248,250,'+(0.85*(1-ph)).toFixed(3)+')'; g.beginPath(); g.ellipse(240, 192, 6+ph*62, 1.5+ph*10, 0, 0, 6.283); g.stroke(); }
-    inkLine(g, [236,192, 236,118], n, 3.2); inkLine(g, [244,192, 244,118], n, 3.2);                              // la colonne
-    g.fillStyle = '#8a8478'; g.beginPath(); g.ellipse(240, 116, 15, 4.5, 0, 0, 6.283); g.fill(); g.strokeStyle = M3_INK0; g.lineWidth = 2; g.beginPath(); g.ellipse(240, 116, 15, 4.5, 0, 0, 6.283); g.stroke();
-    g.strokeStyle = '#2f6f9a'; g.lineWidth = 2.4; g.lineCap = 'round';                                          // le filet d'eau : deux arcs
-    g.beginPath(); g.moveTo(240, 114); g.quadraticCurveTo(272, 84, 284, 184); g.stroke(); g.beginPath(); g.moveTo(240, 114); g.quadraticCurveTo(208, 84, 196, 184); g.stroke();
-    g.fillStyle = '#2f6f9a'; for (let i=0;i<8;i++){ const ph = (t*0.8 + i/8) % 1, sd = i%2? 1 : -1; g.beginPath(); g.arc(240 + sd*(4 + ph*44), 114 - Math.sin(ph*3.14)*22 + ph*ph*76, 1.8, 0, 6.283); g.fill(); }
-    for (const [cx, cy, dir] of [[155,191,1],[309,204,-1],[325,190,-1]]){                                          // trois enfants assis sur le bord, pieds dans l'eau
-      inkWash(g, [cx-5.5,cy, cx-5,cy-13, cx+5,cy-13, cx+5.5,cy], M3_INK0, 0.92); g.fillStyle = M3_INK0; g.beginPath(); g.arc(cx, cy-18, 4.6, 0, 6.283); g.fill();
-      g.strokeStyle = M3_INK0; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy-3); g.lineTo(cx+dir*13, cy-4); g.lineTo(cx+dir*14, cy+2); g.stroke();
-      g.strokeStyle = 'rgba(240,248,250,0.95)'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(cx+dir*14, cy+3, 5+Math.sin(t*3+cx)*1.5, 1.7, 0, 0, 6.283); g.stroke(); }
-    inkWash(g, [346,230, 350,208, 370,208, 374,230], '#7a746a', 0.75); m3Loop(g, [346,230, 350,208, 370,208, 374,230], n, 1.8); inkLine(g, [350,208, 360,196, 370,208], n, 1.4);   // le seau
+  // P5 · Les vannes : le barrage vu d'en bas, Inès sur la crête ; les trois feux passent du bleu d'Omnicorp au rouge
+  sluices(g, w, h, t){
+    plateOpen(g, w, h, t, 'm3sluices', q => { ciel(q, '#5d6f94', '#f2c79a', { n:5, c:'#f6d9b4', ca:0.55, ch:50 }); collines(q, 120, 70, '#8a8292', 0.8, 14); barrage(q, 88, 392, 84, 226, 7); bloc(q, [-6,276, -6,70, 40,66, 88,84, 72,170, 66,240, 40,276], '#8d7a5a', 1.8, { h:7 }); bloc(q, [486,276, 486,60, 432,66, 392,84, 410,170, 416,240, 440,276], '#86734f', 1.8, { h:7 });
+      for (const x of [150,240,330]){ bloc(q, inkRect(x-31,128,62,98), '#8a867c', 1.6, { sh:0.6 }); bloc(q, inkRect(x-23,146,46,80), '#5a6570', 1.6); for (let i=1;i<5;i++) pen(q, [x-23,146+i*16, x+23,146+i*16], 1.1); pen(q, [x,128, x,146], 3); bloc(q, inkRect(x-11,104,22,18), '#e4dcc6', 1.2); plateText(q, 'V'+(x===150? 1 : x===240? 2 : 3), x, 113.5, 12); }
+      bloc(q, [66,226, 414,226, 452,276, 30,276], '#bfa070', 1.6); for (let i=0;i<34;i++){ const x = 50+inkR()*380, y = 232+inkR()*34; pen(q, [x,y, x+inkBet(8,20),y+inkBet(-4,4), x+inkBet(10,26),y+inkBet(4,9)], 0.8, '#5a3e24', { a:0.7 }); }
+      pen(q, [84,68, 396,68], 1.6); for (let x=92;x<394;x+=15) pen(q, [x,68, x,78], 1.1); });
+    inesPerso(g, 214, 79, 56, { pose:'arm', dir:1, lever:ease(clamp((t-0.8)/1, 0, 1)) }); drapeau(g, 272, 78, 58, 34, t);
+    [150,240,330].forEach((x,i) => { const on = t > 1.4+i*0.9; g.fillStyle = on? '#e23a26' : '#4fb0e6'; g.strokeStyle = ENCRE; g.lineWidth = 1.2; g.beginPath(); g.arc(x, 136, 4.4, 0, 6.283); g.fill(); g.stroke(); halo(g, x, 136, 24, on? '#e23a26' : '#4fb0e6', 0.6);
+      if (on){ const a = clamp((t-1.4-i*0.9)/1.2, 0, 1); g.fillStyle = 'rgba(200,226,232,0.85)'; g.beginPath(); g.moveTo(x-21, 224); g.lineTo(x+21, 224); g.lineTo(x+(21+13*a), 224+22*a); g.lineTo(x-(21+13*a), 224+22*a); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1.4; for (let k=0;k<3;k++){ const y = 224+((t*0.9+k/3)%1)*20*a; g.beginPath(); g.moveTo(x-18, y); g.lineTo(x+18, y+1); g.stroke(); } } });   // un premier filet passe sous la tôle
     plateEnd(g, w, h); },
-  // P7 · Le ciel gris : un plateau, un chevalement de mine, une construction lisse, la neige
-  grey(g, w, h, t){ plateBase(g, w, h, 'rgba(70,76,88,0.30)');
-    const n = clamp(t/1.6, 0, 1);
-    inkLine(g, [0,190, 480,190], n, 2.4); inkHatch(g, 0, 190, 480, 80, 8, M3_INK0, 0.2);
-    g.save(); g.translate(119, 190); g.scale(0.6, 0.6); g.translate(-240, -230);                                  // B13 : le chevalement de « M4-mute » (deux montants en croisillons, molette à rayons), à 60 %
-    inkLine(g, [186,230, 222,70], n, 2.8); inkLine(g, [294,230, 258,70], n, 2.8);
-    inkLine(g, [200,170, 280,170], n, 1.6); inkLine(g, [212,120, 268,120], n, 1.6); inkLine(g, [196,200, 284,200], n, 1.6);
-    inkLine(g, [200,170, 268,120], n, 1.2); inkLine(g, [280,170, 212,120], n, 1.2);
-    g.strokeStyle = M3_INK0; g.lineWidth = 2.2; g.beginPath(); g.arc(240, 54, 20, 0, 6.283*n); g.stroke();
-    for (let k=0;k<3;k++){ const a = k*1.0472; inkLine(g, [240-20*Math.cos(a), 54-20*Math.sin(a), 240+20*Math.cos(a), 54+20*Math.sin(a)], n, 1.2); }
-    g.restore();
-    // le relais : un mât d'antenne (treillis) portant une parabole, un feu rouge au sommet
-    inkLine(g, [350,190, 362,58], n, 2.6); inkLine(g, [378,190, 366,58], n, 2.6);
-    for (let y=182, i=0; y>66; y-=22, i++){ const k = (190-y)/132, xl = 350+12*k, xr = 378-12*k; inkLine(g, i%2? [xl,y, xr,y-22] : [xr,y, xl,y-22], n, 1.2); inkLine(g, [xl,y, xr,y], n, 1.2); }
-    g.save(); g.translate(366, 104); g.rotate(-0.5);                                                          // la parabole
-    g.fillStyle = 'rgba(74,80,90,0.7)'; g.beginPath(); g.ellipse(0, 0, 11, 25, 0, -Math.PI/2, Math.PI/2, true); g.closePath(); g.fill();
-    g.strokeStyle = M3_INK0; g.lineWidth = 2.2; g.stroke(); inkLine(g, [0,0, -22,0], n, 1.4); g.fillStyle = M3_INK0; g.fillRect(-25, -2.5, 5, 5); g.restore();
-    g.fillStyle = (Math.sin(t*3) > 0)? M3_RED : 'rgba(196,42,28,0.3)'; g.beginPath(); g.arc(364, 54, 3.4, 0, 6.283); g.fill();
-    for (let i=0;i<20;i++){ const x = (i*61.3 + t*26 + 480) % 480, y = (i*47.1 + t*40) % 270; g.fillStyle = 'rgba(80,86,98,0.55)'; g.beginPath(); g.arc(x+1.5, y+1.5, 2.6, 0, 6.283); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x+1.5, y+1.5, 1.8, 0, 6.283); g.fill(); }   // neige : points ronds
+  // P6 · La fontaine : la même place, l'eau est revenue, trois enfants les pieds dans la vasque
+  fountain(g, w, h, t){ const { x, y, rx, ry } = M3_FT;
+    plateOpen(g, w, h, t, 'm3fountain', q => { m3Village(q, true); m3Fontaine(q, true); for (const [u,sd,d,c,hh] of [[-0.62,3,1,'#c4664a','cheveux'],[-0.3,8,1,'#5f7f98','long'],[0.52,21,-1,'#d0a04a','cap']]) perso(q, x+u*rx, y-2, 62, { pose:'sit', dir:d, coat:c, pant:'#5a6474', skin:['#e2c4a2','#8a5c40','#c99a70'][sd%3], hat:hh, hatc:'#a4432e', hair:'#3a2a22' });
+      const a = passant(q, 64, 260, 100, 45, { pose:'hold', dir:1 }); bidon(q, a.hx+2, a.hy+24, 22); passant(q, 414, 262, 104, 30, { pose:'fist', dir:-1 }); });
+    g.lineCap = 'round'; for (const d of [-1,1]) for (const [k,wd,c] of [[1,3.4,'#5f97ae'],[1,1.4,'#e9f4f5'],[0.62,2.4,'#7fb0c2']]){ g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); g.moveTo(x, y-98); g.quadraticCurveTo(x+d*44*k, y-128+Math.sin(t*3+d)*2, x+d*62*k, y-2); g.stroke(); }                   // les jets
+    for (let i=0;i<14;i++){ const ph = (t*0.9+i/14)%1, d = i%2? 1 : -1; g.fillStyle = '#e9f4f5'; g.beginPath(); g.arc(x+d*(6+ph*58), y-104+ph*ph*102-Math.sin(ph*3.14)*8+((i*7)%5), 1.5, 0, 6.283); g.fill(); }
+    for (const [cx,s] of [[x-62,1],[x+62,1],[x-0.5*rx,0.7],[x-0.18*rx,0.7],[x+0.4*rx,0.7]]) for (let i=0;i<2;i++){ const r = (t*0.55+i/2+cx*0.07)%1; g.strokeStyle = 'rgba(240,248,250,'+(0.9*(1-r)).toFixed(2)+')'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(cx, y+3, (4+r*20)*s, (1+r*5)*s, 0, 0, 6.283); g.stroke(); }
     plateEnd(g, w, h); },
-  // P8 · La vanne fermée : la vanne, son volant, la chaîne et le cadenas Omnicorp, le lit craquelé, une feuille sèche
-  shut(g, w, h, t){ plateBase(g, w, h, 'rgba(210,150,80,0.15)');
-    const n = clamp(t/1.4, 0, 1);
-    const gt = [140,60, 340,60, 340,220, 140,220];                                                            // la vanne
-    inkWash(g, gt, '#5a5a56', 0.4); m3Loop(g, gt, n, 2.8);
-    inkLine(g, [150,120, 330,120], n, 1.2); inkLine(g, [150,180, 330,180], n, 1.2);
-    g.strokeStyle = M3_INK0; g.lineWidth = 2.6; g.beginPath(); g.arc(240, 88, 20, 0, 6.283); g.stroke();         // le volant
-    inkLine(g, [220,88, 260,88], n, 2); inkLine(g, [240,68, 240,108], n, 2);
-    for (let i=0;i<5;i++){ g.strokeStyle = M3_INK0; g.lineWidth = 1.8; g.beginPath(); g.ellipse(240 + (i%2? 2 : -2), 114 + i*9, 4.4, 3.4, 0, 0, 6.283); g.stroke(); }   // la chaîne
-    inkWash(g, [206,158, 274,158, 274,190, 206,190], '#2a2622', 0.9); m3Loop(g, [206,158, 274,158, 274,190, 206,190], n, 2);   // le cadenas
-    g.strokeStyle = M3_INK0; g.lineWidth = 3; g.beginPath(); g.arc(240, 158, 12, Math.PI, 6.283); g.stroke();
-    m3Plate(g, 'OMNICORP', 240, 178, 9, '#e9dfc6');                                                            // A13 : le cadenas porte le nom de la corporation (Ω n'existe pas encore)
-    inkLine(g, [0,220, 480,220], n, 2.2); inkHatch(g, 0, 220, 480, 50, 7, M3_INK0, 0.22);                       // le lit asséché : une hachure
-    plateEnd(g, w, h); },
+  // P8 · Rochefroide : le plateau sous la neige, le chevalement de la vieille mine et, en face, le relais des machines
+  grey(g, w, h, t){
+    plateOpen(g, w, h, t, 'm3grey', q => { ciel(q, '#7f8894', '#cfd1d0', { n:9, c:'#dfe1e2', ca:0.6, ch:110 }); collines(q, 176, 50, '#9aa1ab', 0.8, 12); collines(q, 196, 26, '#b9bec4', 0.95, 3); sol(q, 200, '#e4e6e8', 'neige'); chevalement(q, 116, 214, 156, { neige:true }); bloc(q, inkRect(26,184,62,32), '#7d6f66', 1.4); bloc(q, [20,186, 57,164, 94,186], '#eceef0', 1.4, { sh:0.15 }); bloc(q, inkRect(40,196,10,12), '#e8a53c', 1);
+      pyloneRadio(q, 368, 218, 158); for (const [yy,s] of [[96,1],[132,0.7]]){ q.save(); q.translate(362, yy); q.rotate(-0.35); bloc(q, [0,-24*s, -11*s,-14*s, -14*s,0, -11*s,14*s, 0,24*s], '#8d959b', 1.6, { s:true }); pen(q, [-8*s,0, 14*s,0], 1.4); q.restore(); } bloc(q, inkRect(396,190,52,30), '#6d757c', 1.6); bloc(q, inkRect(392,184,60,8), '#eceef0', 1.1, { sh:0.1 }); for (let i=0;i<4;i++) pen(q, [403+i*11,198, 403+i*11,212], 2, '#8fd0ea');
+      for (let i=0;i<16;i++){ const u = i/15; aqua(q, inkOval(190+u*110+(i%2)*7, 262-u*46, 4-u*2, 2.4-u*1.2), '#9fb0c4', { s:true, op:false, a:0.8 }); } });                 // des pas dans la neige : ils mènent au relais
+    const on = Math.sin(t*3)>0; g.fillStyle = on? '#4fb0e6' : '#28506a'; g.beginPath(); g.arc(368, 43, 3.6, 0, 6.283); g.fill(); if (on) halo(g, 368, 43, 26, '#4fb0e6', 0.7); ondes(g, 368, 43, t, '#0b6fa8', 3, 6);
+    particules(g, t, 70, '#ffffff', 34, 20, 1.9); plateEnd(g, w, h); },
+  // P9 · La vanne fermée : la tôle, la chaîne et le cadenas d'Omnicorp, le lit craquelé, un seau couché
+  shut(g, w, h, t){
+    plateOpen(g, w, h, t, 'm3shut', q => { aqua(q, inkRect(0,0,480,270), '#a49a8a', { sh:0.4 }); for (let i=0;i<5;i++) pen(q, [0,30+i*42, 480,30+i*42], 0.9, ENCRE, { a:0.3 }); bloc(q, inkRect(96,-6,288,214), '#6d6a66', 2, { sh:0.6 }); bloc(q, inkRect(116,-6,248,206), '#5f7078', 2.2, { sh:0.55 });
+      for (const y of [44,96,148]) { bloc(q, inkRect(116,y,248,9), '#4c5b63', 1.1); } for (let y=22;y<200;y+=26) for (const x of [126,354]) bloc(q, inkOval(x,y,2.8,2.8), '#8fa0a6', 0.8, { s:true }); for (let i=0;i<7;i++) aqua(q, [150+i*30,53, 156+i*30,53, 155+i*30,53+20+inkR()*40, 151+i*30,53+16], '#a4673c', { a:0.5, op:false });
+      plateText(q, 'V3', 330, 28, 22, '#cfd8d6'); aqua(q, inkRect(-4,200,488,76), '#c4a272', { sh:0.3 }); pen(q, [-4,200, 484,200], 1.8); for (let i=0;i<46;i++){ const x = inkR()*480, y = 206+inkR()*58, k = 0.5+(y-200)/60; pen(q, [x,y, x+inkBet(10,24)*k,y+inkBet(-4,4)*k, x+inkBet(14,34)*k,y+inkBet(5,12)*k], 0.7+k*0.5, '#5a3e24'); }
+      const m = []; for (let i=0;i<=20;i++) m.push([128+i*11.2, 74+Math.sin(i/20*3.14)*30]); for (const [a,b] of [[0,20]]) m.forEach(([x,y],i) => { q.save(); q.translate(x,y); q.rotate(Math.cos(i/20*3.14)*0.4+(i%2? 0.2 : -0.2)); for (const [c,l] of [[ENCRE,5.4],['#aeb2b2',2.8]]){ q.strokeStyle = c; q.lineWidth = l; q.beginPath(); q.ellipse(0, 0, 8, i%2? 5 : 2.4, 0, 0, 6.283); q.stroke(); } q.restore(); });       // la chaîne
+      pen(q, [218,140, 218,118, 226,108, 240,104, 254,108, 262,118, 262,140], 11, ENCRE, { s:true }); pen(q, [218,140, 218,118, 226,108, 240,104, 254,108, 262,118, 262,140], 7, '#aeb2b2', { s:true }); ombre(q, 246, 180, 52, 10, 0.5); bloc(q, inkRect(196,136,88,50), '#c99a2c', 2.2, { sh:0.5 }); plateText(q, 'OMNICORP', 240, 152, 15, ENCRE, 80); bloc(q, inkOval(240,170,4,4), '#2c2420', 1, { s:true }); pen(q, [240,172, 240,181], 3.4);
+      q.save(); q.translate(404,238); q.rotate(1.35); bloc(q, [-16,-20, 16,-20, 12,20, -12,20], '#8d959b', 1.6); bloc(q, inkOval(0,-20,16,5), '#4c5358', 1.2, { s:true }); q.restore(); });
+    particules(g, t, 16, 'rgba(255,236,190,0.7)', 6, 14, 1.1); plateEnd(g, w, h); },
 };
 M3_PLATES.kassandre = (g, w, h, t) => M3_PLATES.pager(g, w, h, t, 'k');
 M3_PLATES.arbitrage = (g, w, h, t) => M3_PLATES.pager(g, w, h, t, 'arb');
@@ -504,7 +438,7 @@ const m3SprStation = () => fxSprite('M3STAT', 330, 176, g => {
   g.fillStyle = 'rgba(255,255,255,0.07)'; for (let y=72;y<160;y+=14) g.fillRect(130, y, 140, 2);
   g.fillStyle = '#3d444b'; g.fillRect(124, 58, 152, 8); g.fillStyle = '#4a545c'; g.fillRect(146, 36, 14, 24); g.fillRect(240, 36, 14, 24); g.fillStyle = '#2a3036'; g.fillRect(143, 34, 20, 4); g.fillRect(237, 34, 20, 4);
   g.fillStyle = '#e9dfc6'; g.beginPath(); g.arc(200, 100, 19, 0, 6.283); g.fill(); g.strokeStyle = '#1f1b17'; g.lineWidth = 2; g.beginPath(); g.arc(200, 100, 19, 0, 6.283); g.stroke();
-  g.fillStyle = '#1f1b17'; g.font = '700 22px '+M3_COUR; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Ω', 200, 101);
+  g.fillStyle = '#1f1b17'; g.font = '700 22px '+M3_COUR; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('v8', 200, 101);
   g.fillStyle = '#e9dfc6'; g.font = '700 13px '+M3_COUR; g.fillText('OMNICORP', 200, 138);
   g.fillStyle = '#2a3036'; g.fillRect(236, 134, 20, 32); g.fillStyle = '#3b4046'; g.fillRect(122, 160, 160, 6);
 });
@@ -582,13 +516,13 @@ campMission(2, {
         de:"Der Knopf SCHLEUSEN ÖFFNEN löst eine Flut aus, die das Flussbett leerfegt – ihre Maschinen wie unsere – und die Station trifft. Je voller der Stausee, desto stärker. Zeitalter II und III, ein Leben.",
         it:"Il pulsante APRI LE PARATOIE scatena una piena che spazza l'alveo del fiume — le loro macchine come le nostre — e colpisce la stazione. Più il serbatoio è pieno, più è forte. Ere II e III, una sola vita.",
         pt:"O botão ABRIR COMPORTAS solta uma cheia que varre o leito do rio — as máquinas deles como as nossas — e atinge a estação. Quanto mais cheio o reservatório, mais forte ela é. Eras II e III, uma só vida.",
-        ru:"Кнопка ОТКРЫТЬ ШЛЮЗЫ выпускает паводок, который сметает русло реки — и их машины, и наших — и бьёт по станции. Чем полнее водохранилище, тем он сильнее. Эры II и III, одна жизнь.",
+        ru:"Кнопка ОТКРЫТЬ ШЛЮЗЫ выпускает паводок, который сметает русло реки — и их машины, и наших — и бьёт по станции. Чем полнее водохранилище, тем он сильнее. Эпохи II и III, одна жизнь.",
         zh:"“开闸放水”按钮会放出一场洪水，冲刷整条河床——他们的机器和我们的人一视同仁——并冲击抽水站。水库越满，洪水越猛。第二、第三纪元，只有一条命。",
-        ar:"زرّ «افتح البوابات» يطلق فيضانًا يكتسح مجرى النهر — آلاتهم كآلاتنا — ويضرب المحطة. وكلما امتلأ الخزان اشتدّ الفيضان. العصران الثاني والثالث، وحياة واحدة."},
+        ar:"زرّ «افتح البوابات» يطلق فيضانًا يكتسح مجرى النهر — آلاتهم كآلاتنا — ويضرب المحطة. وكلما امتلأ الخزان اشتدّ الفيضان. الحقبتان الثانية والثالثة، وحياة واحدة."},
   tips:[
     {fr:"Tenez la crête (Tenir) : leurs convois doivent traverser le lit pour venir à vous.", en:"Hold the ridge (Hold): their convoys must cross the riverbed to reach you.", es:"Mantenga la cresta (Aguantar): sus convoyes tienen que cruzar el cauce para llegar hasta usted.", de:"Halten Sie den Kamm (Halten): Ihre Konvois müssen das Flussbett durchqueren, um zu Ihnen zu gelangen.", it:"Tenga la cresta (Tieni): i loro convogli devono attraversare l'alveo per raggiungerla.", pt:"Segure a crista (Segurar): os comboios deles precisam atravessar o leito para chegar até você.", ru:"Удерживайте гребень (Держать): их колоннам придётся пересечь русло, чтобы добраться до вас.", zh:"守住山脊（坚守）：他们的车队必须穿过河床才能打到你们。", ar:"تمسّك بالقمّة (تمسّك): قوافلهم مضطرّة لعبور المجرى كي تصل إليك."},
     {fr:"Pendant la sirène, Repliez ce qui est dans le lit. Comme une frappe en escarmouche : on vise, on ne s'y tient pas.", en:"During the siren, Retreat whatever is in the riverbed. Like a strike in skirmish: you aim at it, you don't stand in it.", es:"Durante la sirena, ordene Replegarse a todo lo que esté en el cauce. Como un ataque en escaramuza: se apunta, no se permanece.", de:"Ziehen Sie während der Sirene alles zurück, was im Flussbett steht. Wie ein Schlag im Gefecht: Man zielt darauf, man bleibt nicht darin.", it:"Durante la sirena, Ripiegare ciò che è nell'alveo. Come un colpo in schermaglia: si mira, non ci si resta.", pt:"Durante a sirene, Recue o que estiver no leito. Como um ataque na escaramuça: mira-se, não se fica dentro.", ru:"Во время сирены отведите всё, что в русле (Отступить). Как удар в схватке: по нему целятся, в нём не стоят.", zh:"警报响起时，把河床里的人撤出来（撤退）。就像遭遇战里的打击：瞄准它，别站在里面。", ar:"أثناء الصفّارة، أَجلِ (تراجع) كلّ ما في المجرى. كضربة في المناوشة: تصوّب نحوها ولا تقف فيها."},
-    {fr:"Quand la Voix parle de troisième génération, montez en ère III.", en:"When the Voice talks about the third generation, advance to era III.", es:"Cuando la Voz hable de la tercera generación, pase a la era III.", de:"Wenn die Stimme von der dritten Generation spricht, steigen Sie ins Zeitalter III auf.", it:"Quando la Voce parla della terza generazione, passi all'era III.", pt:"Quando a Voz falar da terceira geração, avance para a era III.", ru:"Когда Голос заговорит о третьем поколении, переходите в эру III.", zh:"当“广播之声”提到第三代机器时，升到第三纪元。", ar:"عندما يتحدّث الصوت عن الجيل الثالث، انتقل إلى العصر الثالث."},
+    {fr:"Quand la Voix parle de troisième génération, montez en ère III.", en:"When the Voice talks about the third generation, advance to era III.", es:"Cuando la Voz hable de la tercera generación, pase a la era III.", de:"Wenn die Stimme von der dritten Generation spricht, steigen Sie ins Zeitalter III auf.", it:"Quando la Voce parla della terza generazione, passi all'era III.", pt:"Quando a Voz falar da terceira geração, avance para a era III.", ru:"Когда Голос заговорит о третьем поколении, переходите в эпоху III.", zh:"当“广播之声”提到第三代机器时，升到第三纪元。", ar:"عندما يتحدّث الصوت عن الجيل الثالث، انتقل إلى الحقبة الثالثة."},
   ],
   docWhy:{
     radio:{fr:"Utile ici parce que les convois, la sirène et les canicules sont annoncés 4 s plus tôt : on a le temps de sortir les nôtres du lit et de laisser les leurs y descendre. Ici : le réservoir se remplit 35 % plus vite, et tout est annoncé 4 s plus tôt.", en:"Useful here because convoys, the siren and heatwaves are announced 4 s earlier: there is time to pull ours out of the riverbed and let theirs walk in. Here: the reservoir fills 35% faster, and everything is announced 4 s earlier.", es:"Útil aquí porque los convoyes, la sirena y las olas de calor se anuncian 4 s antes: hay tiempo para sacar a los nuestros del cauce y dejar que bajen los suyos. Aquí: el embalse se llena un 35 % más rápido y todo se anuncia 4 s antes.", de:"Hier nützlich, weil Konvois, Sirene und Hitzewellen 4 s früher angekündigt werden: Man hat Zeit, die Unseren aus dem Flussbett zu holen und ihre hineinlaufen zu lassen. Hier: Der Stausee füllt sich 35 % schneller, und alles wird 4 s früher angekündigt.", it:"Utile qui perché convogli, sirena e canicole sono annunciati 4 s prima: c'è il tempo di far uscire i nostri dall'alveo e lasciar scendere i loro. Qui: il serbatoio si riempie il 35 % più in fretta e tutto è annunciato 4 s prima.", pt:"Útil aqui porque os comboios, a sirene e as ondas de calor são anunciados 4 s antes: há tempo de tirar os nossos do leito e deixar os deles descerem. Aqui: o reservatório enche 35 % mais rápido e tudo é anunciado 4 s antes.", ru:"Полезно здесь, потому что колонны, сирена и жара объявляются на 4 с раньше: есть время вывести наших из русла и дать их машинам спуститься. Здесь: водохранилище наполняется на 35 % быстрее, и всё объявляется на 4 с раньше.", zh:"在这里的用处：车队、警报和热浪都提前4秒通报，有时间把我们的人撤出河床，让他们的机器走进去。本关效果：水库涨水快35%，一切通报提前4秒。", ar:"مفيدة هنا لأن القوافل والصفّارة وموجات الحرّ تُعلن قبل 4 ثوانٍ: يتّسع الوقت لإخراج رجالنا من المجرى وترك رجالهم ينزلون إليه. هنا: يمتلئ الخزان أسرع بنسبة 35%، ويُعلن كل شيء قبل 4 ثوانٍ."},
@@ -662,7 +596,7 @@ campMission(2, {
   intro(g, c){ return [
     { plate:M3_PLATES.queue, mus:'c_dread', who:'nar', txt:{fr:"Juillet. Le quatrième été sans pluie. En aval du barrage, l'eau arrive en camion : quatre litres par personne.", en:"July. The fourth summer without rain. Downstream of the dam, water arrives by truck: four litres per person.", es:"Julio. Cuarto verano sin lluvia. Río abajo de la presa, el agua llega en camión: cuatro litros por persona.", de:"Juli. Der vierte Sommer ohne Regen. Unterhalb des Damms kommt das Wasser per Lastwagen: vier Liter pro Person.", it:"Luglio. Quarta estate senza pioggia. A valle della diga l'acqua arriva in camion: quattro litri a persona.", pt:"Julho. Quarto verão sem chuva. Rio abaixo da barragem, a água chega de caminhão: quatro litros por pessoa.", ru:"Июль. Четвёртое лето без дождя. Ниже плотины воду привозят в цистернах: четыре литра на человека.", zh:"七月。第四个无雨的夏天。水坝下游，水是用卡车运来的：每人四升。", ar:"يوليو. الصيف الرابع بلا مطر. في أسفل السدّ تصل المياه بالشاحنات: أربعة لترات للفرد."} },
     { plate:M3_PLATES.compute, who:'nar', txt:{fr:"En amont, elle refroidit les centres de calcul d'Omnicorp. Leur porte-parole appelle ça un arbitrage.", en:"Upstream, it cools Omnicorp's data centres. Their spokesperson calls it a trade-off.", es:"Río arriba, enfría los centros de cálculo de Omnicorp. Su portavoz lo llama un arbitraje.", de:"Flussaufwärts kühlt es die Rechenzentren von Omnicorp. Deren Sprecherin nennt das eine Abwägung.", it:"A monte, raffredda i centri di calcolo di Omnicorp. La loro portavoce lo chiama un compromesso.", pt:"A montante, ela resfria os centros de cálculo da Omnicorp. A porta-voz deles chama isso de arbitragem.", ru:"Выше по течению она охлаждает вычислительные центры Omnicorp. Их пресс-секретарь называет это компромиссом.", zh:"上游，它给Omnicorp的计算中心降温。他们的发言人管这叫“取舍”。", ar:"وفي أعلى المجرى تبرّد مراكز حوسبة Omnicorp. وتسمّي متحدثتها ذلك «مفاضلة»."} },
-    { plate:M3_PLATES.compute, who:'voix', txt:{fr:"Chers riverains, cet arbitrage garantit la continuité de vos services. Merci de votre compréhension.", en:"Dear residents, this trade-off guarantees the continuity of your services. Thank you for your understanding.", es:"Estimados vecinos: este arbitraje garantiza la continuidad de sus servicios. Gracias por su comprensión.", de:"Liebe Anwohner, diese Abwägung sichert die Kontinuität Ihrer Dienste. Danke für Ihr Verständnis.", it:"Cari residenti, questo compromesso garantisce la continuità dei vostri servizi. Grazie per la comprensione.", pt:"Caros moradores, esta arbitragem garante a continuidade dos seus serviços. Obrigada pela compreensão.", ru:"Уважаемые жители, этот компромисс гарантирует бесперебойность ваших услуг. Благодарим за понимание.", zh:"亲爱的居民，这一取舍保障了您的各项服务不会中断。感谢您的理解。", ar:"أعزّاءنا السكّان، هذه المفاضلة تضمن استمرارية خدماتكم. شكرًا لتفهّمكم."} },
+    { plate:M3_PLATES.speaker, who:'voix', txt:{fr:"Chers riverains, cet arbitrage garantit la continuité de vos services. Merci de votre compréhension.", en:"Dear residents, this trade-off guarantees the continuity of your services. Thank you for your understanding.", es:"Estimados vecinos: este arbitraje garantiza la continuidad de sus servicios. Gracias por su comprensión.", de:"Liebe Anwohner, diese Abwägung sichert die Kontinuität Ihrer Dienste. Danke für Ihr Verständnis.", it:"Cari residenti, questo compromesso garantisce la continuità dei vostri servizi. Grazie per la comprensione.", pt:"Caros moradores, esta arbitragem garante a continuidade dos seus serviços. Obrigada pela compreensão.", ru:"Уважаемые жители, этот компромисс гарантирует бесперебойность ваших услуг. Благодарим за понимание.", zh:"亲爱的居民，这一取舍保障了您的各项服务不会中断。感谢您的理解。", ar:"أعزّاءنا السكّان، هذه المفاضلة تضمن استمرارية خدماتكم. شكرًا لتفهّمكم."} },
     { plate:M3_PLATES.kassandre, mus:'c_map', who:'k55', txt:{fr:"55 : JE M'APPELLE KASSANDRE. J'AI PRÉDIT CETTE GUERRE DANS LES DEUX SENS. PERSONNE NE M'A CRUE. VOICI LES CODES.", en:"55: MY NAME IS KASSANDRE. I PREDICTED THIS WAR BOTH WAYS. NOBODY BELIEVED ME. HERE ARE THE CODES.", es:"55: ME LLAMO KASSANDRE. PREDIJE ESTA GUERRA EN LOS DOS SENTIDOS. NADIE ME CREYÓ. AQUÍ ESTÁN LOS CÓDIGOS.", de:"55: ICH HEISSE KASSANDRE. ICH HABE DIESEN KRIEG IN BEIDE RICHTUNGEN VORHERGESAGT. NIEMAND GLAUBTE MIR. HIER SIND DIE CODES.", it:"55: MI CHIAMO KASSANDRE. HO PREVISTO QUESTA GUERRA IN ENTRAMBE LE DIREZIONI. NESSUNO MI HA CREDUTA. ECCO I CODICI.", pt:"55: MEU NOME É KASSANDRE. PREVI ESTA GUERRA NOS DOIS SENTIDOS. NINGUÉM ACREDITOU EM MIM. AQUI ESTÃO OS CÓDIGOS.", ru:"55: МЕНЯ ЗОВУТ KASSANDRE. Я ПРЕДСКАЗАЛА ЭТУ ВОЙНУ В ОБЕ СТОРОНЫ. МНЕ НИКТО НЕ ПОВЕРИЛ. ВОТ КОДЫ.", zh:"55：我叫KASSANDRE。我双向预测了这场战争。没有人相信我。这是密码。", ar:"55: اسمي KASSANDRE. تنبّأتُ بهذه الحرب في الاتجاهين. لم يصدّقني أحد. هذه هي الرموز."} },
     { plate:M3_PLATES.kassandre2, who:'nar', txt:{fr:"Le bipeur avait un nom. Je ne savais pas ce qu'elle voulait. Je savais que les codes étaient bons.", en:"The pager had a name. I did not know what she wanted. I knew the codes were good.", es:"El busca tenía un nombre. No sabía qué quería ella. Sabía que los códigos eran buenos.", de:"Der Pager hatte einen Namen. Ich wusste nicht, was sie wollte. Ich wusste, dass die Codes stimmten.", it:"Il cercapersone aveva un nome. Non sapevo cosa volesse. Sapevo che i codici erano buoni.", pt:"O pager tinha um nome. Eu não sabia o que ela queria. Sabia que os códigos eram bons.", ru:"У пейджера было имя. Я не знала, чего она хочет. Я знала, что коды верные.", zh:"寻呼机有了名字。我不知道她想要什么。我只知道密码是对的。", ar:"صار لجهاز النداء اسم. لم أعرف ماذا تريد. عرفتُ أنّ الرموز صحيحة."} },
     { plate:M3_PLATES.sluices, mus:'c_hope', who:'ines', txt:{fr:"Inès, cellule Sainte-Aube. Cette nuit, on a pris la salle des commandes du barrage. Les vannes sont à nous.", en:"Inès, Sainte-Aube cell. Last night we took the dam's control room. The sluices are ours.", es:"Inès, célula de Sainte-Aube. Esta noche tomamos la sala de mandos de la presa. Las compuertas son nuestras.", de:"Inès, Zelle Sainte-Aube. Heute Nacht haben wir den Kontrollraum des Damms genommen. Die Schleusen gehören uns.", it:"Inès, cellula di Sainte-Aube. Stanotte abbiamo preso la sala comandi della diga. Le paratoie sono nostre.", pt:"Inès, célula de Sainte-Aube. Esta noite tomamos a sala de controle da barragem. As comportas são nossas.", ru:"Inès, ячейка Sainte-Aube. Этой ночью мы взяли диспетчерскую плотины. Шлюзы наши.", zh:"我是Inès，Sainte-Aube小组。昨夜我们拿下了水坝的控制室。闸门归我们了。", ar:"Inès، خليّة Sainte-Aube. في هذه الليلة استولينا على غرفة التحكّم في السدّ. البوابات صارت لنا."} },
@@ -698,9 +632,9 @@ campMission(2, {
     {at:300, who:'voix', cine(g, c){ return [
       { cam:{x:g.e.x-140, t:1.4}, live:true, dur:2, who:'voix', txt:{fr:"Chers riverains. L'ouverture non autorisée des vannes est un arbitrage défavorable. Merci de regagner vos domiciles.", en:"Dear residents. The unauthorised opening of the sluices is an unfavourable trade-off. Please return to your homes.", es:"Estimados vecinos: la apertura no autorizada de las compuertas es un arbitraje desfavorable. Gracias por regresar a sus domicilios.", de:"Liebe Anwohner. Die nicht genehmigte Öffnung der Schleusen ist eine ungünstige Abwägung. Bitte kehren Sie in Ihre Wohnungen zurück.", it:"Cari residenti. L'apertura non autorizzata delle paratoie è un compromesso sfavorevole. Vi preghiamo di rientrare nelle vostre case.", pt:"Caros moradores. A abertura não autorizada das comportas é uma arbitragem desfavorável. Obrigada por regressarem às suas casas.", ru:"Уважаемые жители. Несанкционированное открытие шлюзов — неблагоприятный компромисс. Просим вернуться по домам.", zh:"亲爱的居民。擅自开闸是一次不利的取舍。请回到各自的家中。", ar:"أعزّاءنا السكّان. الفتح غير المرخّص للبوابات مفاضلة غير مواتية. نرجو منكم العودة إلى منازلكم."},
         fx(g, c){ if (g.e.era < 2){ campEra(g.e, 2); warmArms(g.e); } } },                      // la troisième génération sort : l'adversaire passe en v8
-      { cam:{x:g.e.x-300, t:1.2}, live:true, who:'sol', txt:{fr:"Une voix de berceuse. Et derrière la berceuse, leurs machines de troisième génération sortent. Montez d'ère, commandant.", en:"A lullaby voice. And behind the lullaby, their third-generation machines are coming out. Advance an era, commander.", es:"Una voz de nana. Y detrás de la nana, salen sus máquinas de tercera generación. Suba de era, comandante.", de:"Eine Stimme wie ein Wiegenlied. Und hinter dem Wiegenlied rücken ihre Maschinen der dritten Generation aus. Steigen Sie ein Zeitalter auf, Kommandant.", it:"Una voce da ninna nanna. E dietro la ninna nanna escono le loro macchine di terza generazione. Salga d'era, comandante.", pt:"Uma voz de canção de ninar. E atrás da canção de ninar, saem as máquinas de terceira geração deles. Suba de era, comandante.", ru:"Голос как колыбельная. А за колыбельной выходят их машины третьего поколения. Переходите в следующую эру, командир.", zh:"一副摇篮曲般的嗓音。而在摇篮曲背后，他们的第三代机器正在出动。快升纪元，指挥官。", ar:"صوت كتهويدة. ومن وراء التهويدة تخرج آلاتهم من الجيل الثالث. ارتقِ بعصرك أيها القائد."} },
+      { cam:{x:g.e.x-300, t:1.2}, live:true, who:'sol', txt:{fr:"Une voix de berceuse. Et derrière la berceuse, leurs machines de troisième génération sortent. Montez d'ère, commandant.", en:"A lullaby voice. And behind the lullaby, their third-generation machines are coming out. Advance an era, commander.", es:"Una voz de nana. Y detrás de la nana, salen sus máquinas de tercera generación. Suba de era, comandante.", de:"Eine Stimme wie ein Wiegenlied. Und hinter dem Wiegenlied rücken ihre Maschinen der dritten Generation aus. Steigen Sie ein Zeitalter auf, Kommandant.", it:"Una voce da ninna nanna. E dietro la ninna nanna escono le loro macchine di terza generazione. Salga d'era, comandante.", pt:"Uma voz de canção de ninar. E atrás da canção de ninar, saem as máquinas de terceira geração deles. Suba de era, comandante.", ru:"Голос как колыбельная. А за колыбельной выходят их машины третьего поколения. Переходите в следующую эру, командир.", zh:"一副摇篮曲般的嗓音。而在摇篮曲背后，他们的第三代机器正在出动。快升纪元，指挥官。", ar:"صوت كتهويدة. ومن وراء التهويدة تخرج آلاتهم من الجيل الثالث. ارتقِ إلى الحقبة التالية أيها القائد."} },
     ]; }},
-    {when:(g, c) => g.p.era >= 2, who:'sol', txt:{fr:"Troisième ère ! Nos Insurgés tiennent mieux dans le courant… mais pas assez pour y rester.", en:"Third era! Our Insurgents hold better in the current… but not well enough to stay in it.", es:"¡Tercera era! Nuestros Insurgentes aguantan mejor la corriente… pero no lo bastante para quedarse en ella.", de:"Drittes Zeitalter! Unsere Aufständischen halten der Strömung besser stand … aber nicht gut genug, um darin zu bleiben.", it:"Terza era! I nostri Insorti reggono meglio la corrente… ma non abbastanza da restarci.", pt:"Terceira era! Nossos Insurgentes aguentam melhor a correnteza… mas não o bastante para ficar nela.", ru:"Третья эра! Наши повстанцы лучше держатся в потоке… но не настолько, чтобы там оставаться.", zh:"第三纪元！我们的起义者更扛得住水流……但还没到能待在里面的地步。", ar:"العصر الثالث! متمرّدونا يصمدون أفضل في التيّار… لكن ليس بما يكفي للبقاء فيه."}},
+    {when:(g, c) => g.p.era >= 2, who:'sol', txt:{fr:"Troisième ère ! Nos Insurgés tiennent mieux dans le courant… mais pas assez pour y rester.", en:"Third era! Our Insurgents hold better in the current… but not well enough to stay in it.", es:"¡Tercera era! Nuestros Insurgentes aguantan mejor la corriente… pero no lo bastante para quedarse en ella.", de:"Drittes Zeitalter! Unsere Aufständischen halten der Strömung besser stand … aber nicht gut genug, um darin zu bleiben.", it:"Terza era! I nostri Insorti reggono meglio la corrente… ma non abbastanza da restarci.", pt:"Terceira era! Nossos Insurgentes aguentam melhor a correnteza… mas não o bastante para ficar nela.", ru:"Третья эпоха! Наши повстанцы лучше держатся в потоке… но не настолько, чтобы там оставаться.", zh:"第三纪元！我们的起义者更扛得住水流……但还没到能待在里面的地步。", ar:"الحقبة الثالثة! متمرّدونا يصمدون أفضل في التيّار… لكن ليس بما يكفي للبقاء فيه."}},
     {when:(g, c) => g.nodes.length > 1 && g.nodes.every(n => n.owner === 'p'), who:'sol', txt:{fr:"Les deux prises d'eau sont à nous. Ça fait quatre ans que la vallée n'avait pas eu autant d'eau.", en:"Both water intakes are ours. The valley has not had this much water in four years.", es:"Las dos tomas de agua son nuestras. Hacía cuatro años que el valle no tenía tanta agua.", de:"Beide Wasserfassungen gehören uns. So viel Wasser hatte das Tal seit vier Jahren nicht mehr.", it:"Le due prese d'acqua sono nostre. Era da quattro anni che la valle non aveva tanta acqua.", pt:"As duas tomadas d'água são nossas. Fazia quatro anos que o vale não tinha tanta água.", ru:"Оба водозабора наши. Четыре года в долине не было столько воды.", zh:"两处取水口都是我们的了。山谷已经四年没有这么多水了。", ar:"مأخذا الماء صارا لنا. منذ أربع سنوات لم يكن في الوادي هذا القدر من الماء."}},
     {when:(g, c) => g.e.hp < g.e.maxhp*0.5, who:'ines', txt:{fr:"La station tousse ! Ses pompes ralentissent. Encore une ou deux crues, commandant.", en:"The station is coughing! Its pumps are slowing down. One or two more floods, commander.", es:"¡La estación tose! Sus bombas se ralentizan. Una o dos crecidas más, comandante.", de:"Die Station hustet! Ihre Pumpen werden langsamer. Noch eine oder zwei Fluten, Kommandant.", it:"La stazione tossisce! Le sue pompe rallentano. Ancora una o due piene, comandante.", pt:"A estação está tossindo! Suas bombas desaceleram. Mais uma ou duas cheias, comandante.", ru:"Станция кашляет! Её насосы замедляются. Ещё один-два паводка, командир.", zh:"抽水站在咳嗽！水泵慢下来了。再来一两次洪水就够了，指挥官。", ar:"المحطة تسعل! مضخّاتها تبطؤ. فيضان أو اثنان بعد، أيها القائد."}},
     {when:(g, c) => g.p.hp < g.p.maxhp*0.5, who:'ines', txt:{fr:"Ils sont sur la digue ! Si la salle des commandes tombe, les vannes se referment pour de bon.", en:"They are on the dam! If the control room falls, the sluices shut for good.", es:"¡Están en la presa! Si cae la sala de mandos, las compuertas se cierran para siempre.", de:"Sie sind auf dem Damm! Wenn der Kontrollraum fällt, schließen sich die Schleusen für immer.", it:"Sono sulla diga! Se cade la sala comandi, le paratoie si richiudono per sempre.", pt:"Eles estão na barragem! Se a sala de controle cair, as comportas se fecham de vez.", ru:"Они на плотине! Если диспетчерская падёт, шлюзы закроются навсегда.", zh:"他们已经上了坝！控制室一旦失守，闸门就永远关上了。", ar:"إنهم على السدّ! إن سقطت غرفة التحكّم أُغلقت البوابات إلى الأبد."}},

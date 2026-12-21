@@ -38,8 +38,8 @@ document.addEventListener('visibilitychange', ()=>{
   try { if (document.hidden) AC.suspend(); else AC.resume(); } catch(e){}
 });
 function audioInit(){
-  if (AC) { if (AC.state==='suspended') AC.resume(); return; }
-  AC = new (window.AudioContext||window.webkitAudioContext)();
+  if (AC) { if (AC.state==='suspended'||AC.state==='interrupted') AC.resume(); return; }
+  try { AC = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ return; }   // sans audio, on joue quand même
   audioBuses(AC);
   try { sampInit(); } catch(e){}                       // sons enregistrés : manifeste puis lot « core » (03b)
 }
@@ -247,6 +247,7 @@ function musicWanted(){
   return 'war';
 }
 function musicStart(){
+  if (!AC) return;
   ambStart();
   if (MUSIC.started) return; MUSIC.started=true;
   MUSIC.nextT = AC.currentTime+0.1; MUSIC.step=0;

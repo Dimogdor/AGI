@@ -14,6 +14,8 @@ function onlinePauseRequest(){
   paused = true; pauseSend('req');
   announce(t('np_paused_you'), '#e8d8a0');
 }
+// hôte/invité qui passe en arrière-plan : le navigateur gèle la simulation → on demande une pause (l'autre est prévenu)
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden && isOnline() && !game.over && !paused) onlinePauseRequest(); });
 function endOnlinePause(broadcast){
   if (broadcast) pauseSend('end');
   netPause = null; paused = false; settingsOpen = false;
@@ -25,7 +27,7 @@ function onPauseMsg(d){
   if (d.act==='req'){
     // anti-harcèlement : une pause déjà en cours n'est pas relancée, et au-delà de PAUSE_MAX_FOE
     // demandes on refuse automatiquement (sinon un client modifié figeait la partie à l'infini)
-    if (netPause && netPause.active) return;
+    if (netPause && netPause.active){ if (netPause.byMe && game.net==='guest') netPause.byMe=false; return; }
     game.foePauses = (game.foePauses||0) + 1;
     if (game.foePauses > PAUSE_MAX_FOE){ pauseSend('no'); return; }
     netPause = {active:true, byMe:false, timer:PAUSE_WINDOW, voting:false};
@@ -220,7 +222,7 @@ async function getIceServers(){
 function nsend(t, d){ try { if (net && net.conn && net.conn.open) net.conn.send({t, d}); } catch(e){} }
 function versionFail(){
   netStatus(tr('net_vermismatch'));
-  try { iosHint('Versions différentes — rechargez le jeu des deux côtés.'); } catch(e){}
+  try { iosHint(tr('net_vermismatch')); } catch(e){}
   setTimeout(netDisconnect, 50);
 }
 // SÉCURITÉ : tout message du pair est NON FIABLE (client modifié possible). Corps toujours objet,

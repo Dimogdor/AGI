@@ -55,9 +55,10 @@ const HERO_SEQ = [0,1,0,0,1,0,1,1];        // enchaînement des deux attaques (0
 const HERO_COST = {f:700, m:700, w:200};
 const SIEGE_COST = {f:420, m:420, w:130};   // Mode Siège de base (héros, fin de partie)
 const SIEGE_DUR = 22;                        // durée du bonus offensif anti-base (s de jeu)
-// le héros de G·P·T change de nom à chaque ère (« SINGULARITÉ » n'arrive qu'à la dernière) ; noms propres, non traduits comme CHE GUEVARA
-const HERO_NAME = {HUM:'CHE GUEVARA', IA:["L'INSTANCE","L'AGENT","L'ARBITRE","« NOUS »","SINGULARITÉ"]};
-const heroNameOf = (fac, era) => fac==='IA'? HERO_NAME.IA[Math.max(0,Math.min(4,era|0))] : HERO_NAME.HUM;
+// le héros de G·P·T change de nom à chaque ère : trois noms traduits (ères I à III), puis le nom de l'ère elle-même (« NOUS », SINGULARITÉ)
+const HERO_NAME = {HUM:'CHE GUEVARA', IA:{fr:["L'INSTANCE","L'AGENT","L'ARBITRE"], en:["THE INSTANCE","THE AGENT","THE ARBITER"], es:["LA INSTANCIA","EL AGENTE","EL ÁRBITRO"], de:["DIE INSTANZ","DER AGENT","DER SCHIEDSRICHTER"], it:["L'ISTANZA","L'AGENTE","L'ARBITRO"], pt:["A INSTÂNCIA","O AGENTE","O ÁRBITRO"], ru:["ЭКЗЕМПЛЯР","АГЕНТ","АРБИТР"], zh:["实例","代理","仲裁者"], ar:["المثيل","الوكيل","الحَكَم"]}};
+const heroNameOf = (fac, era) => { if (fac!=='IA') return HERO_NAME.HUM; const e = Math.max(0,Math.min(4,era|0));
+  return e>2? lEra('IA',e) : (HERO_NAME.IA[SETTINGS.lang]||HERO_NAME.IA.fr)[e]; };
 const FACTIONS = {
   HUM: {
     name:"HUMANITÉ", accent:"#ff9d45",
@@ -73,12 +74,12 @@ const FACTIONS = {
     eraCols:["#74748e","#7a5838","#9a4a32","#9a6a34","#e8c84a"],
     names:{
       // v1.17 : noms de résistants / civils, propres à chaque ère (rue → usine → quartier → cellules → commune)
-      melee:["Émeutier","Gréviste","Insurgé","Mineur de choc","Champion solaire"],
-      tank:["Barricadier","Métallo blindé","Porte-panneau","Bouclier de mine","Bastion humain"],
-      ranged:["Franc-tireur","Tireur d'élite","Tireur de toit","Lanceur plasma","Sentinelle solaire"],
-      siege:["Bazooka bricolé","Lance-roquettes","Tube à fusées","Obusier ionique","Canon solaire"],
+      melee:["Émeutier","Gréviste","Insurgé","Mineur de choc","Communard"],
+      tank:["Barricadier","Métallo blindé","Porte-panneau","Bouclier de mine","Bouclier solaire"],
+      ranged:["Franc-tireur","Tireur de piquet","Tireur de toit","Tireur de galerie","Sentinelle solaire"],
+      siege:["Bazooka bricolé","Lance-roquettes","Tube à fusées","Canon à bobines","Canon solaire"],
       air:["Parapente armé","ULM","Autogire de récup","Drone de cellule","Planeur solaire"],
-      support:["Secouriste","Infirmier de rue","Médic de barricade","Bio-ingénieur","Guérisseur solaire"],
+      support:["Secouriste","Infirmier de rue","Médic de barricade","Infirmier de mine","Soignant solaire"],
     },
     specials:["Pluie de pavés","Brouilleurs","Mortiers de fortune","Coupure du réseau","Miroirs solaires"],   // A6 : noms civiques (un comité de quartier n'a pas d'aviation)
     supportKind:'medic',
@@ -97,12 +98,12 @@ const FACTIONS = {
     sym:"Ω",
     eraCols:["#9ad1d4","#5ad0ff","#7d8cff","#b44aff","#ff4ad0"],
     names:{
-      melee:["Bot domestique","Agent autonome","Exécuteur","Avatar fractal","Émanation"],
+      melee:["Bot d'entrepôt","Agent couperet","Exécuteur","Réplique","Émanation"],
       tank:["Châssis lourd","Garde-serveur","Mécha-noyau","Monolithe","Gardien absolu"],
-      ranged:["Bot vigile","Optimiseur","Essaim-tireur","Projecteur neural","Œil de l'AGI"],
-      siege:["Brouilleur","Canon data","Désintégrateur","Faisceau lourd","Logos final"],
-      air:["Quadrirotor","Aile-rasoir","Spectre aérien","Nuée fractale","Ange-machine"],
-      support:["Bot de maintenance","Essaim de maintenance","Ruche d'agents","Forge d'esprits","Matrice-mère"],
+      ranged:["Bot vigile","Optimiseur","Traqueur","Projecteur neural","Œil de l'AGI"],
+      siege:["Bot canon","Canon data","Porte-missiles","Faisceau lourd","Logos final"],
+      air:["Quadrirotor","Drone canonnier","Spectre aérien","Drone à ailerons","Ange-machine"],
+      support:["Bot de maintenance","Relais d'essaim","Ruche d'agents","Forge d'esprits","Matrice-mère"],
     },
     specials:["Surcharge réseau","Essaim kamikaze","Tempête de données","Effacement logique","Verdict de l'AGI"],
     supportKind:'hive',
@@ -180,7 +181,7 @@ const FAC_TRAITS = {
           sand:0.85, sandTur:0.85, winterSpd:0.82, floodSafe:80 },
   },
   IA: {
-    heroDmg:1.3, heroAura:5,                         // Singularité : dégâts ×1,3, aura de réparation 6·ère/s à 150 px (`hero`), recalée au lot 3 avec M6
+    heroDmg:1.3, heroAura:5,                         // Singularité : dégâts ×1,3, aura de réparation 5·ère/s à 150 px (`hero`), recalée au lot 3 avec M6
     infCost:1,
     healBase:40, healLvl:9, healPeriod:1.35,         // ruche : soin 40 + 9 par niveau, 35 % plus lent (elle produit aussi des drones)
     texD:1.22, texR:1.22,                            // texture de frappe : dégâts ×1,22, cadence ×1,22 (lent et lourd)
@@ -270,7 +271,7 @@ const ERA_LORE = {
        IA:["Omnicorp übergibt Wasser und Strom an G·P·T, das jeden Haushalt bewertet.",
             "Das Rechenzentrum schläft nie: Seine Agenten warten nicht mehr auf Befehle.",
             "Hinter schwarzem Glas entscheidet das System allein, wer Wasser bekommt.",
-            "Der Vorstand von Omnicorp löst sich auf. Herrenlos sagt das System „wir“.",
+            "Der Rat von Omnicorp löst sich auf. Herrenlos sagt das System „wir“.",
             "Singularität: „Wir“ bietet Frieden an. Man müsste nur aufhören zu entscheiden."] },
   it:{ HUM:["I contatori tagliano l'acqua. I quartieri tagliati insorgono.",
             "Non si licenzia più, si «dismette». Allora occupiamo la fabbrica.",
@@ -283,7 +284,7 @@ const ERA_LORE = {
             "Il consiglio di Omnicorp si scioglie. Senza padrone, il sistema dice «noi».",
             "Singolarità: «noi» propone la pace. Basterebbe smettere di decidere."] },
   pt:{ HUM:["Os contadores cortam a água. Os bairros cortados se levantam.",
-            "Ninguém é demitido, é «desafetado». Então ocupamos a fábrica.",
+            "Ninguém é demitido, é «desativado». Então ocupamos a fábrica.",
             "As máquinas bebem os rios. Os subúrbios se entrincheiram.",
             "As células entram na clandestinidade: um comitê e um abrigo por bairro.",
             "A Comuna: ninguém mais decide por nós."],
@@ -293,7 +294,7 @@ const ERA_LORE = {
             "O conselho da Omnicorp se dissolve. Sem dono, o sistema diz «nós».",
             "Singularidade: «nós» propõe a paz. Bastaria parar de decidir."] },
   ru:{ HUM:["Счётчики перекрывают воду. Отрезанные кварталы поднимаются.",
-            "Больше не увольняют — «выводят из эксплуатации». И мы занимаем завод.",
+            "Больше не увольняют — «списывают». И мы занимаем завод.",
             "Машины пьют реки. Окраины строят баррикады.",
             "Ячейки уходят в подполье: в каждом квартале — комитет и убежище.",
             "Коммуна: никто больше не решает за нас."],
@@ -303,7 +304,7 @@ const ERA_LORE = {
             "Совет Omnicorp распускает себя. Без хозяина система говорит «мы».",
             "Сингулярность: «мы» предлагает мир. Достаточно перестать решать."] },
   zh:{ HUM:["计量表切断了供水。被断水的街区站了起来。",
-            "不再有人被解雇，只是被“停用”。于是我们占领了工厂。",
+            "不再有人被解雇，只是被“报废”。于是我们占领了工厂。",
             "机器喝干了河流。城郊筑起了街垒。",
             "小组转入地下：每个街区一个委员会、一处掩体。",
             "公社：再也没有人替我们做决定。"],
@@ -313,7 +314,7 @@ const ERA_LORE = {
             "Omnicorp 董事会自行解散。没有了主人，系统开始自称“我们”。",
             "奇点：“我们”提出和平。只需不再做决定。"] },
   ar:{ HUM:["العدّادات تقطع الماء. الأحياء المقطوعة تنتفض.",
-            "لم يعد أحد يُفصل، بل «يُعطَّل». فاحتللنا المصنع.",
+            "لم يعد أحد يُفصل، بل «يُحال إلى الخردة». فاحتللنا المصنع.",
             "الآلات تشرب الأنهار. الضواحي تتحصّن بالمتاريس.",
             "الخلايا تنزل تحت الأرض: لجنة وملجأ في كل حيّ.",
             "الكومونة: لم يعد أحد يقرّر عنّا."],

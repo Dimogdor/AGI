@@ -35,7 +35,7 @@ window.addEventListener('keydown', e=>{
   }
   if (e.code==='Space' || e.code===K.special) e.preventDefault();
   // tutoriel : Espace/Entrée valide les étapes d'info (« Continuer »)
-  if (game.tut && TUT && (e.code==='Space'||e.code==='Enter') && !TUT.confirmSkip && TUT.steps[TUT.i].tap){ tutBeginAct(); return; }
+  if (game.tut && TUT && !paused && !settingsOpen && (e.code==='Space'||e.code==='Enter') && !TUT.confirmSkip && TUT.steps[TUT.i].tap){ tutBeginAct(); return; }
   if (e.repeat) return;                 // touche maintenue : jamais de bascule/commande en rafale (pause en ligne, formation…)
   if (e.code===K.softpause){ e.preventDefault(); toggleSoftPause(); return; }
   if (paused || settingsOpen) return;   // réglages ouverts (même hors pause en ligne) : pas d'action de jeu au clavier
@@ -310,6 +310,7 @@ function handleTap(sx, sy, shift, opts){
       else if (r.key==='follow') camFollow=!camFollow;
       else if (r.key==='fs') toggleFullscreen();       // geste utilisateur : requête plein écran autorisée
       else if (r.key==='quit'){
+        if (game && game.tut) try { localStorage.setItem('agi_tutoSeen','1'); } catch(e){}
         netDisconnect();
         paused=false; settingsOpen=false; netPause=null; game=null; buildMenu=null; selMode=false; selBox=null;
         M1_RETRY = M3_RETRY = M4_RETRY = false;                  // campagne quittée : plus de reprise allégée
@@ -366,7 +367,6 @@ function handleTap(sx, sy, shift, opts){
     if (hit==='repair') tryRepair(p, slot);
     else if (hit==='upgrade') tryUpgBuild(p, slot);
     else if (hit==='garrison') tryGarrison(p, slot);
-    else if (hit==='gar_recruit') dispatchGarrison(p, slot, 'ranged');
     else if (hit.startsWith('gar_')) dispatchGarrison(p, slot, hit.slice(4));
     else if (hit==='ungarrison'){
       if (game.net==='guest'){ guestCmd({c:'ungar', ref:slotRef(p,slot)}); }
@@ -476,7 +476,7 @@ function handleTap(sx, sy, shift, opts){
 
 /* molette : caméra · Ctrl+molette : zoom */
 cv.addEventListener('wheel', e=>{
-  if (!game || paused || game.over) return;
+  if (!game || paused || game.over || CINE.on) return;
   e.preventDefault();
   const {sx} = evXY(e);
   if (e.ctrlKey) setZoom(zoom - e.deltaY*0.0016, s2wX(sx));

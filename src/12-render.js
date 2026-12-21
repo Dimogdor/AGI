@@ -300,22 +300,39 @@ function drawCracks(dev, vw){
 }
 /* ---------- écran-titre : dystopie animée ---------- */
 /* ---------- INTRO : le lore en six planches à l'encre + carton-titre ----------
-   I le travail s'éteint · II la soif des machines · III la corporation · IV sans maître ·
-   V le monde optimisé · VI la résistance · titre. Chaque chapitre rejoue une planche de campagne
-   existante (papier de carnet, encre, vignettage et grain de src/16c-cine.js) avec, dessous, une
-   légende sur papier : titre de chapitre, texte ligne à ligne. Léger travelling avant sur la planche,
-   fondu au noir entre deux chapitres, avance automatique après ~11 s pour qui se laisse porter.
+   I la compagnie · II le travail s'éteint · III la soif des machines · IV le monde optimisé ·
+   V sans maître · VI la résistance · titre : dans l'ordre de l'histoire. Chaque chapitre rejoue une planche de
+   campagne (aquarelle à la plume, src/16ca-encre.js) avec, dessous, une légende sur papier : titre de
+   chapitre, texte ligne à ligne. Léger travelling avant sur la planche, fondu au noir entre deux
+   chapitres, avance automatique après ~11 s pour qui se laisse porter.
    Aucun Ω avant l'ère V ; rien de néon. L'intro n'est pas lue (pas de voix). */
 const INTRO_N = 7;
-const INTRO_LORE = ['lore_work','lore_res','lore0','lore1','lore_opt','lore2'];
+const INTRO_LORE = ['lore0','lore_work','lore_res','lore_opt','lore1','lore2'];
 const INTRO_INK = '#1f1b17', INTRO_RED = '#8a2418';
 const INTRO_PLATES = [
-  (g,w,h,t) => M2_PL.tools(g,w,h,t),                          // I · gants, clé, casque, pointeuse : 6 h 00
-  (g,w,h,t) => M3_PLATES.compute(g,w,h,t),                    // II · le centre de calcul « OMNICORP · CALCUL »
-  (g,w,h,t) => M4_PLATES.board(g,w,h,t,'corp'),               // III · la salle du conseil, l'écran « OMNICORP »
-  (g,w,h,t) => M5_PLATES.circles(g,w,h,t),                    // IV · les cercles du système, sans maître
-  (g,w,h,t) => M3_PLATES.queue(g,w,h,t),                      // V · la file à la citerne, 4 L / pers.
-  (g,w,h,t) => M5_PLATES.plain(g,w,h,t) ];                    // VI · la foule devant le dôme, le drapeau rouge
+  (g,w,h,t) => introCompagnie(g,w,h,t),                       // I · la tour, les conduites, les pylônes, le péage : tout est à Omnicorp
+  (g,w,h,t) => M2_PL.tools(g,w,h,t),                          // II · gants, clé, casque, pointeuse : 6 h 00
+  (g,w,h,t) => M3_PLATES.compute(g,w,h,t),                    // III · le centre de calcul boit le fleuve
+  (g,w,h,t) => M3_PLATES.queue(g,w,h,t),                      // IV · la file à la citerne, 4 L / pers.
+  (g,w,h,t) => M4_PLATES.board2(g,w,h,t),                     // V · douze fauteuils vides, l'écran dit « NOUS »
+  (g,w,h,t) => M1_PLATES.halvard(g,w,h,t) ];                  // VI · octobre 2028 : la foule et le drapeau rouge devant le dépôt
+// planche I : la ville au crépuscule ; la tour de la compagnie, la conduite d'eau, la ligne électrique et la route à péage portent son nom
+function introCompagnie(g, w, h, t){
+  const L = [[96,76],[214,92],[330,76],[470,88]];             // têtes des pylônes : la ligne file de l'un à l'autre
+  plateOpen(g, w, h, t, 'compagnie', q => { ciel(q, '#39476a', '#e0ac86', { n:5, c:'#a996a2', ca:0.5, st:26 }); skyline(q, 176, 50, '#6a6880', 0.6, 23); skyline(q, 186, 34, '#5a5870', 0.75, 41);
+    bloc(q, [214,186, 219,34, 240,24, 261,34, 266,186], '#4d5a70', 1.8, { sh:0.7 }); for (let i=0;i<13;i++) pen(q, [220,52+i*10, 262,52+i*10], 0.7, '#a9c3d2', { a:0.75 }); pen(q, [240,24, 240,8], 1.4);                                                                 // la tour
+    bloc(q, inkRect(196,66,88,20), '#e4dcc6', 1.4, { sh:0.15 }); plateText(q, 'OMNICORP', 240, 76.6, 14, ENCRE, 82);
+    const C = ['#7b6f72','#8a7566','#6e7280','#87766c','#74707c','#7f6e64']; [[-8,60,82,'pente'],[52,48,62,'cit'],[100,56,74,''],[156,50,58,'pente'],[280,54,64,'cit'],[334,48,78,'pente'],[382,56,60,''],[438,52,86,'ant']].forEach(([x,bw,bh,r],i) => immeuble(q, x, 190, bw, bh, C[i%6], { toit:r, lit:0.42 }));
+    sol(q, 188, '#7f786a', null); aqua(q, [180,188, 212,188, 330,276, 150,276], '#5d5c64', { sh:0.3 }); pen(q, [180,188, 150,270], 1.4); pen(q, [212,188, 326,270], 1.4); for (let i=0;i<5;i++){ const k = i/5, y = 192+k*k*74; pen(q, [197+k*k*40,y, 199+k*k*46,y+4+k*8], 1+k*2.4, '#e8dfc6'); }      // la route
+    for (const [x,y] of L){ const b = 206; pen(q, [x-13,b, x-3,y+8, x-3,y-6], 1.8, '#3a3a42'); pen(q, [x+13,b, x+3,y+8, x+3,y-6], 1.8, '#3a3a42'); for (let k=0;k<5;k++){ const u = k/5, v = (k+1)/5; pen(q, [x-13+u*10,b-(b-y-8)*u, x+13-v*10,b-(b-y-8)*v], 0.8, '#3a3a42'); pen(q, [x+13-u*10,b-(b-y-8)*u, x-13+v*10,b-(b-y-8)*v], 0.8, '#3a3a42'); } pen(q, [x-20,y, x+20,y], 1.8, '#3a3a42'); pen(q, [x-15,y+11, x+15,y+11], 1.6, '#3a3a42'); }
+    for (const [o,d] of [[-19,0],[19,0],[-14,11],[14,11]]) for (let i=-1;i<L.length;i++){ const a = L[i]||[-24,88], b = L[i+1]||[590,76]; pen(q, [a[0]+o,a[1]+d, (a[0]+b[0])/2+o,(a[1]+b[1])/2+d+9, b[0]+o,b[1]+d], 0.8, ENCRE, { s:true, a:0.75 }); }                         // la ligne
+    ombre(q, 90, 252, 150, 9, 0.4); tuyau(q, [-10,232, 150,232], 28); tuyau(q, [330,232, 490,232], 28); for (const x of [18,96,150,334,410]) bloc(q, inkRect(x-5,214,10,36), '#66717a', 1.3); for (const x of [40,120,372,452]) bloc(q, [x-9,266, x-6,246, x+6,246, x+9,266], '#8d8478', 1.2);          // la conduite
+    bloc(q, inkRect(30,223,58,16), '#e4dcc6', 1.1, { sh:0.1 }); plateText(q, 'OMNICORP', 59, 231.4, 10.5, ENCRE, 54); bloc(q, inkRect(384,223,58,16), '#e4dcc6', 1.1, { sh:0.1 }); plateText(q, 'OMNICORP', 413, 231.4, 10.5, ENCRE, 54);
+    bloc(q, inkRect(160,196,24,50), '#c9bfa8', 1.6); bloc(q, inkRect(156,190,32,7), '#7a4a3a', 1.2); bloc(q, inkRect(165,204,14,14), '#f2c878', 1); ombre(q, 176, 248, 26, 4, 0.5); });                                                                                              // la guérite du péage
+  const o = Math.max(0, Math.sin(t*0.55-0.6)), a = -1.15*Math.min(1, o*1.6); g.save(); g.translate(184, 222); g.rotate(a); inkSeed(8); bloc(g, inkRect(0,-3,122,6), '#f1e7cd', 1.1, { sh:0.1 }); for (let i=0;i<5;i++) bloc(g, inkRect(8+i*24,-3,11,6), '#c42a1c', 0.6, { sh:0.1 }); g.restore();   // la barrière
+  g.fillStyle = Math.sin(t*3)>0? '#e23a26' : '#6a2620'; g.beginPath(); g.arc(240, 8, 2.2, 0, 6.283); g.fill();
+  const k = (t*0.22)%5, i = k|0, u = k-i, A = L[i-1]||[-24,88], B = L[i]||[590,76], x = lerp(A[0],B[0],u), y = lerp(A[1],B[1],u)+Math.sin(u*Math.PI)*9; halo(g, x-19, y, 9, '#ffe9a8', 0.9);                                                                                        // le courant qui passe
+  plateEnd(g, w, h); }
 let introOut = 0, introNext = 0;          // fondu de sortie (s) et tableau suivant
 let introChrome = true;                    // bouton PASSER + indications (coupés pour les captures du store)
 let INTRO_LAY = null;
@@ -378,7 +395,7 @@ function drawIntro(dt){
     plateBase(ctx, W, H, 'rgba(120,90,50,0.06)'); plateEnd(ctx, W, H);
     ctx.textAlign = 'center';
     const pulse = 0.5+0.5*Math.sin(t*1.6), fs = clamp(124, 60, H*0.23);
-    inkLine(ctx, [W/2-190, 262, W/2-60, 258, W/2+60, 263, W/2+190, 259], clamp(t*1.2, 0, 1), 2.4, INTRO_INK);
+    inkSeed(4); { const u = clamp(t*1.2, 0, 1); if (u>0) pen(ctx, [W/2-190*u,261, W/2+190*u,260], 2.6, INTRO_INK); }
     ctx.font = '800 '+fs+'px '+UI_STEN; ctx.fillStyle = 'rgba(165,42,28,0.45)'; ctx.fillText('AGI', W/2+3, 244+3);
     ctx.fillStyle = INTRO_INK; ctx.fillText('AGI', W/2, 244);
     ctx.font = HF(14); ctx.fillStyle = '#5a4634'; ctx.fillText(_t('lore_sub'), W/2, 292, W-70);

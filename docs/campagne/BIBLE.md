@@ -86,7 +86,7 @@ compte en saisons**) :
 | mars ≈ 2030 | « deux hivers plus tard », « un matin de mars » | grève générale ; Radio-Quai ; onze villes débrayent | I → **II · Grève générale** | v4 → **v6 · Agents autonomes** | **M2** — la grève prend la radio |
 | été ≈ 2030 | « après la grève, la pluie s'est arrêtée » | la sécheresse commence | | | outro M2 |
 | juillet ≈ 2033 | « **le quatrième été sans pluie** » | l'eau du barrage refroidit les centres de calcul ; la Voix | II → **III · Insurrection** | v6 → **v8 · L'Arbitrage** | **M3** — la vallée boit |
-| hiver ≈ 2034-2035 | « puis un hiver est tombé d'un coup », « **l'hiver gris** », « cet hiver-là » | le conseil d'Omnicorp se dissout ; le système dit « nous » ; Mnémosyne | III → **IV · Les Cellules** (premier Colosse d'acier des forges de Rochefroide) | v8 → **vX · « Nous »** | **M4** — on garde notre mémoire |
+| hiver ≈ 2034-2035 | « puis un hiver est tombé d'un coup », « **l'hiver gris** », « cet hiver-là » | le conseil d'Omnicorp se dissout ; le système dit « nous » ; Mnémosyne | III → **IV · Les Cellules** (premiers Boucliers de mine des forges de Rochefroide) | v8 → **vX · « Nous »** | **M4** — on garde notre mémoire |
 | fin d'été ≈ 2037 | « quelques saisons plus tard », « **la fin de l'été** » | la citadelle sur la plaine ; l'offre de paix | III → IV → **V · La Commune** | v8 → vX → **Ω · Singularité** | **M5** — la dernière bataille |
 | ≈ 10 ans après | « bien des hivers plus tard » | (fin « Aube ») le bipeur sonne à la table de garde | — | — | épilogue e_dawn |
 
@@ -415,13 +415,13 @@ chaque acte**). L'écran de choix montre : le nom, le résumé d'une ligne, l'ex
 la contrepartie, et une ligne « Utile ici parce que… » propre à la mission.
 
 ### Caisse de grève — « On part les poches pleines. »
-La collecte des voisins a marché. **Avantage** : +40 % de vivres, de métal et d'eau au départ ; et
+La collecte des voisins a marché. **Avantage** : +40 % de vivres, d'argent et d'eau au départ ; et
 pendant les **3 premières minutes**, fermes, marchés et puits produisent **+15 %**. **Contrepartie** :
 la base n'a reçu aucun renfort de maçons : **−10 % de points de vie** de base. *À choisir* quand
 la mission demande de bâtir vite ou de monter d'ère tôt.
 
 ### Service d'ordre — « Les costauds devant. »
-Deux anciens CRS ont changé de camp, et des dockers ont renforcé les murs. **Avantage** : **deux
+Deux anciens soldats ont changé de camp, et des dockers ont renforcé les murs. **Avantage** : **deux
 unités lourdes** (Tank de l'ère courante) dès le départ, et la base a **+25 % de points de vie**.
 **Contrepartie** : il a fallu les équiper : **−20 % de ressources** au départ. *À choisir* quand
 on doit tenir une ligne ou protéger quelque chose dès la première minute.

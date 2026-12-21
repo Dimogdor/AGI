@@ -156,19 +156,6 @@ const m2Creak = () => { if (!AC || !SETTINGS.sfx) return; const t = AC.currentTi
 
 /* ---------- personnages ---------- */
 CINE_WHO.mado = { name:'MADO', ink:'#2f4a6a' };
-// MADO : déléguée des dockers, la quarantaine, bonnet de docker, écharpe rouge, mégaphone
-CINE_PORTRAITS.mado = g => {
-  inkWash(g, [8,64, 12,48, 24,42, 40,42, 52,48, 56,64], '#2f4a6a', 0.92);                     // veste de docker
-  g.fillStyle = '#2a201a'; for (const [x,y,r] of [[21,27,4.5],[43,27,4.5],[20,34,4],[44,34,4]]){ g.beginPath(); g.arc(x,y,r,0,6.283); g.fill(); }   // boucles sous le bonnet
-  g.fillStyle = '#c99a72'; g.beginPath(); g.ellipse(32, 29, 10, 12.5, 0, 0, 6.283); g.fill();   // visage
-  inkWash(g, [19,21, 20,11, 32,6, 44,11, 45,21, 38,17, 26,17], '#26303c', 0.97);              // bonnet de docker
-  inkLine(g, [19,21, 20,11, 32,6, 44,11, 45,21], 1, 1.1);
-  g.fillStyle = '#1f1b17'; g.fillRect(26.5,27,2,2); g.fillRect(35.5,27,2,2);
-  inkLine(g, [25,24.5, 29.5,23.6], 1, 1.4); inkLine(g, [34.5,23.6, 39,24.5], 1, 1.4);        // sourcils froncés
-  inkLine(g, [28.5,37, 35.5,37], 1, 1.3); inkLine(g, [32,29, 31,33, 33,33], 1, 0.8);
-  inkWash(g, [22,40, 32,46, 42,40, 44,46, 32,53, 20,46], '#c42a1c', 0.95);                    // écharpe rouge
-  inkWash(g, [44,52, 58,44, 60,58, 46,56], '#c8b27a', 1); inkLine(g, [44,52, 58,44, 60,58, 46,56, 44,52], 1, 1);   // mégaphone
-};
 
 /* ---------- sprites cuits (une fois) ---------- */
 const M2_BAN = [M2T("GRÈVE GÉNÉRALE","GENERAL STRIKE","HUELGA GENERAL","GENERALSTREIK","SCIOPERO GENERALE","GREVE GERAL","ВСЕОБЩАЯ ЗАБАСТОВКА","总罢工","الإضراب العام"),
@@ -339,35 +326,8 @@ function m2Prop(kind){ return fxSprite('M2P'+kind+m2L(), 110, 90, g => {
     g.fillStyle = '#efe6cf'; g.fillRect(28,16,54,11); g.fillStyle = '#1f1b17'; lab(cT(M2_TXT.dock), 55, 21.5, 50, 8); }
 }); }
 
-/* ---------- PLANCHES (repère 480×270, encre sur page de carnet) ----------
-   Règles de la bible (§ 10) : un sujet par planche, au plus six éléments, un trait = un objet (contours fermés : le
-   premier point est répété), silhouette avant détail, une seule couleur d'accent, un seul mouvement, texte en Courier gras.  */
-const m2Circ = (cx, cy, r, n, a0, a1, ry) => { const o = []; a0 = a0==null? 0 : a0; a1 = a1==null? 6.2832 : a1; n = n||24;
-  for (let i=0;i<=n;i++){ const a = a0 + (a1-a0)*i/n; o.push(cx+Math.cos(a)*r, cy+Math.sin(a)*(ry||r)); } return o; };
+/* ---------- PLANCHES (repère 480×270, boîte à outils 16ca-encre.js) ---------- */
 const m2Txt = (g, s, x, y, px, col, al, mw) => { g.fillStyle = col || '#1f1b17'; g.textAlign = al || 'center'; g.textBaseline = 'middle'; m2Fit(g, s, mw || 340, px); g.fillText(s, x, y); };
-const m2Ground = (g, y, t, a) => { inkLine(g, [10,y, 470,y], clamp(t/1.2, 0, 1), 2.4); inkHatch(g, 10, y, 460, 270-y, 7, '#1f1b17', a==null? 0.2 : a); };
-// gant à plat (doigts vers le haut) : paume, manchette, quatre doigts, pouce ; (x, y) = bas de la manchette
-function m2Glove(g, x, y, flip, rot, n){
-  g.save(); g.translate(x, y); g.rotate(rot); g.scale(flip, 1);
-  const fing = [[-7.5,13],[-2.5,17],[2.5,16],[7.5,12]], fill = '#b08a52';
-  const fl = (pts, wd) => { g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#1f1b17'; g.lineWidth = wd+2; g.beginPath(); pts.forEach((p,i)=> i? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1])); g.stroke();
-    g.strokeStyle = fill; g.lineWidth = wd; g.stroke(); };
-  for (const [fx,fl2] of fing) fl([[fx,-26],[fx+(fx>0? 0.6 : -0.6)*0.5,-26-fl2]], 4.6);
-  fl([[9,-14],[17,-22],[20,-30]], 5);                                                          // le pouce
-  g.fillStyle = fill; g.fillRect(-10,-26,20,18); g.strokeStyle = '#1f1b17'; g.lineWidth = 1.8; g.strokeRect(-10,-26,20,18);
-  g.fillStyle = '#6b5a44'; g.fillRect(-11,-8,22,9); g.strokeRect(-11,-8,22,9);                 // la manchette
-  inkLine(g, [-6,-12, 6,-12], n, 0.9);
-  g.restore(); }
-// clé plate : tête ouverte (deux mâchoires), manche
-function m2Wrench(g, cx, cy, n){
-  const r = 13, hw = 3.6, sw = 4.6, pts = [];
-  const a0 = Math.PI + Math.asin(sw/r), a1 = 2*Math.PI - Math.asin(hw/r), a2 = 2*Math.PI + Math.asin(hw/r), a3 = 2*Math.PI + Math.PI - Math.asin(sw/r);
-  pts.push(cx + r*Math.cos(a0), cy + r*Math.sin(a0));
-  for (let a=a0; a<=a1; a+=0.12) pts.push(cx + r*Math.cos(a), cy + r*Math.sin(a));
-  pts.push(cx+r+4, cy-hw, cx+66, cy-hw, cx+70, cy-hw*0.4, cx+70, cy+hw*0.4, cx+66, cy+hw, cx+r+4, cy+hw);
-  for (let a=a2; a<=a3; a+=0.12) pts.push(cx + r*Math.cos(a), cy + r*Math.sin(a));
-  pts.push(cx+2, cy+sw, cx+2, cy-sw, pts[0], pts[1]);                                          // le fond de la fente : les mâchoires restent ouvertes à gauche
-  inkWash(g, pts, '#1f1b17', 0.3); inkLine(g, pts, n, 1.9); }
 const M2_PL = {
   gate1: M2T("SITE DÉSAFFECTÉ","SITE DECOMMISSIONED","SITIO DESAFECTADO","STANDORT STILLGELEGT","SITO DISMESSO","LOCAL DESATIVADO","ОБЪЕКТ ЗАКРЫТ","厂区已停用","موقع مُعطَّل"),
   gate2: M2T("CONTINUITÉ DE SERVICE","SERVICE CONTINUITY","CONTINUIDAD DEL SERVICIO","DIENSTKONTINUITÄT","CONTINUITÀ DI SERVIZIO","CONTINUIDADE DO SERVIÇO","НЕПРЕРЫВНОСТЬ РАБОТЫ","服务连续性","استمرارية الخدمة"),
@@ -378,175 +338,103 @@ const M2_PL = {
   noon:  M2T("ONZE VILLES · 12 h 00","ELEVEN CITIES · 12:00","ONCE CIUDADES · 12:00","ELF STÄDTE · 12:00","UNDICI CITTÀ · 12:00","ONZE CIDADES · 12h00","ОДИННАДЦАТЬ ГОРОДОВ · 12:00","十一座城市 · 12:00","إحدى عشرة مدينة · 12:00"),
   six:   M2T("6 h 00","6:00","6:00","6:00","6:00","6h00","6:00","6:00","6:00"),
 
-  // P1 · Les outils posés : un établi, trois outils à plat, l'horloge du mur — l'aiguille des minutes arrive sur 12 (6 h 00) et s'arrête
-  tools(g, w, h, t){ plateBase(g, w, h, 'rgba(232,120,130,0.08)');
-    const n = clamp(t/1.4, 0, 1);
-    m2Ground(g, 190, t, 0.22);
-    g.save(); g.translate(-20, -47.5); g.scale(1.25, 1.25);                                     // les objets, plus gros
-    m2Glove(g, 76, 190, 1, -0.12, n); m2Glove(g, 116, 190, -1, 0.12, n);                           // une paire de gants
-    m2Wrench(g, 190, 184, n);                                                                      // clé plate à mâchoires ouvertes
-    const hat = m2Circ(330,190,30,20, 3.1416, 6.2832, 28);                                         // casque de chantier : dôme, visière, nervure
-    inkWash(g, hat, '#1f1b17', 0.32); inkLine(g, hat, n, 2);
-    const vis = [302,190, 296,191, 284,194, 284,196, 302,196]; inkWash(g, vis, '#1f1b17', 0.5); inkLine(g, vis, n, 1.8);   // la visière (à gauche)
-    inkLine(g, [300,196, 362,196, 362,190], n, 1.8);
-    inkWash(g, m2Circ(330,190,9,10, 3.1416, 6.2832, 28).concat(m2Circ(330,190,14,10, 6.2832, 3.1416, 28)), '#1f1b17', 0.45);   // la nervure : une bande sur le dôme
-    inkLine(g, m2Circ(330,190,9,10, 3.1416, 6.2832, 28), n, 1.2); inkLine(g, m2Circ(330,190,14,10, 3.1416, 6.2832, 28), n, 1.2);
-    g.restore();
-    // la pointeuse murale : boîtier, afficheur (6 h 00), fente avec sa carte, voyant
-    const pt = [372,40, 448,40, 448,128, 372,128, 372,40];
-    inkWash(g, pt, '#3d4a5a', 0.4); inkLine(g, pt, n, 2.2);
-    inkWash(g, [380,48, 440,48, 440,76, 380,76], '#9db79a', 0.95); inkLine(g, [380,48, 440,48, 440,76, 380,76, 380,48], n, 1.4);
-    if (n>=1) m2Txt(g, cT(M2_PL.six), 410, 63, 17, '#1b2a1c', null, 54);
-    inkLine(g, [388,96, 432,96], n, 3.2); inkWash(g, [394,84, 426,84, 426,96, 394,96], '#efe9db', 0.95); inkLine(g, [394,84, 426,84, 426,96], n, 1.2);   // la carte à demi engagée
-    g.fillStyle = Math.sin(t*4)>0? '#c42a1c' : 'rgba(196,42,28,0.3)'; g.beginPath(); g.arc(440, 118, 3.2, 0, 6.283); g.fill();
+  // P1 · Les outils posés : l'atelier à l'aube, l'établi, les bleus au clou, la pointeuse qui marque 6 h 00
+  tools(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2tools', q => { aqua(q, inkRect(0,0,480,270), '#a38d78', { sh:0.3 });
+      bloc(q, inkRect(24,22,214,124), '#f0c79a', 2.2); q.save(); q.beginPath(); q.rect(25,23,212,122); q.clip(); halo(q, 190, 118, 120, '#ffe0a0', 0.9); skyline(q, 146, 34, '#8f7680', 0.8, 12); for (const x of [58,84,150]) { bloc(q, [x,146, x+3,64, x+13,64, x+16,146], '#7d646c', 1.1); } bloc(q, [100,146, 100,112, 116,100, 116,112, 132,100, 132,112, 146,100, 146,146], '#8a7078', 1.1); q.restore(); for (const x of [77,131,185]) pen(q, [x,22, x,146], 1.8); pen(q, [24,84, 238,84], 1.6); bloc(q, inkRect(18,146,226,7), '#7a5a40', 1.4);   // la verrière, l'usine dehors
+      pen(q, [252,52, 356,52], 3.2, '#6b4a30'); for (const [x,c] of [[270,'#5d7690'],[304,'#526a86'],[338,'#6a8098']]){ pen(q, [x,52, x,58], 1.6); bloc(q, [x-5,58, x+5,58, x+14,68, x+17,104, x+10,105, x+9,86, x+10,134, x+2,134, x,112, x-2,134, x-10,134, x-9,86, x-10,105, x-17,104, x-14,68], c, 1.3); pen(q, [x,60, x,108], 0.8, ENCRE, { a:0.6 }); }   // les bleus de travail au clou
+      bloc(q, inkRect(384,34,74,104), '#7c8890', 2); bloc(q, inkRect(392,42,58,30), '#a9c9a0', 1.4, { sh:0.2 }); m2Txt(q, cT(M2_PL.six), 421, 58, 17, '#17261a', null, 52); pen(q, [398,102, 444,102], 3); bloc(q, inkRect(406,82,30,20), '#f1e7cd', 1.1); for (let i=0;i<3;i++) pen(q, [410,87+i*4, 432,87+i*4], 0.7, ENCRE, { a:0.6 }); bloc(q, inkRect(392,114,58,14), '#5d6870', 1); // la pointeuse, la carte à demi engagée
+      bloc(q, [-6,190, 486,190, 486,206, -6,206], '#9a7046', 2.2); bloc(q, inkRect(-6,206,492,70), '#6a4a32', 1.6); for (const x of [120,250,380]) { bloc(q, inkRect(x-50,218,96,34), '#7a5638', 1.3); pen(q, [x-12,234, x+8,234], 3); } for (let i=0;i<9;i++) pen(q, [i*60,194+(i%3)*3, i*60+44,195+(i%3)*3], 0.7, ENCRE, { a:0.4 });
+      for (const [x,d] of [[86,1],[132,-1]]) { ombre(q, x+4, 200, 26, 5, 0.5); const G = (p) => p.map((v,i) => i%2? 198-v : x+d*v); bloc(q, G([-18,0, -20,12, 8,14, 16,16, 28,13, 28,9, 16,8, 30,7, 30,3, 16,3, 26,0]), '#c79a4c', 1.4, { s:false }); bloc(q, G([-26,0, -27,13, -17,14, -16,0]), '#8a4a34', 1.2); pen(q, G([-6,4, 6,5]), 0.8); }   // les gants posés à plat
+      ombre(q, 236, 202, 50, 5, 0.5); bloc(q, [196,199, 194,193, 201,190, 205,194, 211,194, 212,192, 268,193, 274,189, 283,191, 284,196, 279,196, 276,195, 275,199, 280,200, 279,203, 270,203, 266,198, 212,199, 206,202, 199,202], '#a9adb0', 1.4);           // la clé
+      ombre(q, 344, 201, 44, 6, 0.55); bloc(q, [310,198, 312,180, 322,166, 338,160, 354,162, 368,174, 372,198], '#e0b23a', 1.8, { s:false }); bloc(q, [300,200, 308,195, 374,195, 382,200], '#c99a2c', 1.4); pen(q, [334,161, 332,194], 1.2); pen(q, [348,161, 350,194], 1.2);   // le casque
+    });
+    const on = Math.sin(t*4)>0; g.fillStyle = on? '#e23a26' : '#6a2620'; g.beginPath(); g.arc(450, 121, 3, 0, 6.283); g.fill();
+    for (let i=0;i<14;i++){ const k = (t*0.05+i*0.071)%1; g.fillStyle = 'rgba(255,240,200,'+(0.5*Math.sin(k*3.14)).toFixed(2)+')'; g.beginPath(); g.arc(60+((i*47)%190)+Math.sin(t*0.6+i)*6, 60+k*120, 0.9, 0, 6.283); g.fill(); }   // la poussière dans la lumière
     plateEnd(g, w, h); },
 
-  // P2 · Désaffecté : une grille d'usine fermée, un panneau, un voyant bleu qui clignote
-  gate(g, w, h, t){ plateBase(g, w, h, 'rgba(140,150,175,0.12)');
-    const n = clamp(t/1.5, 0, 1);
-    m2Ground(g, 230, t, 0.2);
-    for (const x of [112,352]){ const p = [x,230, x,80, x+16,80, x+16,230, x,230]; inkWash(g, p, '#1f1b17', 0.2); inkLine(g, p, n, 2.2); }
-    inkLine(g, [128,96, 352,96], n, 2.2);
-    for (let x=140; x<352; x+=14) inkLine(g, [x,96, x,228], n, 1.4);                              // barreaux
-    const pn = [150,108, 330,108, 330,164, 150,164, 150,108];
-    inkWash(g, pn, '#efe9db', 0.96); inkLine(g, pn, n, 1.8);
-    inkLine(g, [180,96, 180,108], n, 1.2); inkLine(g, [300,96, 300,108], n, 1.2);
-    if (t>0.8){ m2Txt(g, cT(M2_PL.gate1), 240, 123, 12.5, null, null, 168); m2Txt(g, cT(M2_PL.gate2), 240, 136, 12.5, null, null, 168); m2Txt(g, cT(M2_PL.gate3), 240, 150, 12.5, null, null, 168); }   // le panneau fait 180 de large
-    g.fillStyle = Math.sin(t*5)>0? '#0b6fa8' : 'rgba(11,111,168,0.22)'; g.beginPath(); g.arc(360, 98, 4.6, 0, 6.283); g.fill();   // voyant bleu
+  // P2 · Désaffecté : la grille de l'usine, le panneau, une machine de garde derrière les barreaux, l'œil bleu de la caméra
+  gate(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2gate', q => { ciel(q, '#8793a2', '#d6cdbb', { n:6, c:'#eee6d4', ca:0.55, ch:50 }); for (const x of [96,128,350]) bloc(q, [x,196, x+5,62, x+19,62, x+24,196], '#96888a', 1.3); bloc(q, [36,202, 36,132, 84,108, 84,132, 132,108, 132,132, 180,108, 180,202], '#8a8088', 1.4); bloc(q, [300,202, 300,124, 446,124, 446,202], '#91868c', 1.4); for (let i=0;i<5;i++) bloc(q, inkRect(312+i*27,140,17,24), '#5a5e6a', 0.9);
+      sol(q, 200, '#9a9288', 'pave'); aqua(q, [196,200, 284,200, 340,270, 140,270], '#b3aa9c', { a:0.6, op:false }); machine(q, 170, 246, 88, { dir:1 }); });
+    const e = Math.sin(t*0.9)*2; g.fillStyle = '#23272b'; g.beginPath(); g.arc(173.5, 166.8, 5, 0, 6.283); g.fill(); g.fillStyle = '#8fd0ea'; g.beginPath(); g.arc(173.5+e*0.7, 166.8, 2.7, 0, 6.283); g.fill(); halo(g, 173.5, 166.8, 14, '#8fd0ea', 0.5);
+    plateLayer(g, 'm2gateb', q => { for (const x of [74,388]) { bloc(q, inkRect(x,74,22,168), '#a59a8c', 2, { h:6, ha:0.14 }); bloc(q, inkRect(x-5,66,32,10), '#857a6e', 1.4); }
+      pen(q, [96,92, 388,92], 3.4, '#2c2a2e'); pen(q, [96,226, 388,226], 3.4, '#2c2a2e'); for (let x=106;x<386;x+=13.4){ pen(q, [x,236, x,84], 2.3, '#2c2a2e'); pen(q, [x-2.5,86, x,78, x+2.5,86], 1.4, '#2c2a2e'); } pen(q, [240,88, 240,238], 3.6, '#2c2a2e'); pen(q, [244,88, 244,238], 3.6, '#2c2a2e');
+      for (let i=0;i<7;i++){ q.strokeStyle = ENCRE; q.lineWidth = 2; q.beginPath(); q.ellipse(228+i*5, 196+Math.sin(i*0.9)*6, 4, 2.6, i%2? 0.6 : -0.4, 0, 6.283); q.stroke(); } bloc(q, inkRect(236,200,14,14), '#c99a2c', 1.4);
+      bloc(q, inkRect(130,84,224,66), '#f1ead8', 2, { sh:0.15 }); bloc(q, inkRect(130,84,224,7), '#5f7484', 1); m2Txt(q, cT(M2_PL.gate1), 242, 104, 17, null, null, 208); m2Txt(q, cT(M2_PL.gate2), 242, 122, 12.5, null, null, 208); m2Txt(q, cT(M2_PL.gate3), 242, 138, 12.5, null, null, 208);
+      pen(q, [399,66, 399,52, 380,50], 2.4); bloc(q, [356,44, 384,46, 384,58, 356,60], '#6a737a', 1.4); bloc(q, inkRect(350,47,7,10), '#2c2f33', 1); });
+    const on = Math.sin(t*5)>0; g.fillStyle = on? '#4fb0e6' : '#24506a'; g.beginPath(); g.arc(353, 52, 3, 0, 6.283); g.fill(); if (on) halo(g, 353, 52, 20, '#4fb0e6', 0.6);
     plateEnd(g, w, h); },
 
-  // P3 · Radio-Quai à l'aube : le quai, l'eau, la maisonnette de briques, le mât, le soleil à demi levé, une mouette
-  dawn(g, w, h, t){ plateBase(g, w, h, 'rgba(250,150,100,0.12)');
-    const n = clamp(t/1.8, 0, 1), HY = 150, up = ease(clamp(t/8, 0, 1))*4;                          // l'horizon de la mer ; le soleil monte de 4 px
-    inkLine(g, [10,HY, 470,HY], n, 1.8);
-    g.save(); g.beginPath(); g.rect(0, 0, 480, HY); g.clip();                                          // le demi-disque du soleil, posé sur l'horizon
-    g.fillStyle = 'rgba(232,165,60,0.6)'; g.beginPath(); g.arc(96, HY-up+0, 36, 0, 6.283); g.fill();
-    g.strokeStyle = '#e8a53c'; g.lineWidth = 1.6; g.beginPath(); g.arc(96, HY-up, 36, 0, 6.283); g.stroke(); g.restore();
-    for (let i=0;i<6;i++){ const y = HY+6+i*8, wd = 56-i*7 + Math.sin(t*1.5+i)*4, off = Math.sin(t*0.9+i*1.7)*5;      // reflets : tirets sur l'eau
-      inkLine(g, [96-wd/2+off,y, 96+wd/2+off,y], n, 2, 'rgba(232,165,60,'+(0.85-i*0.1).toFixed(2)+')'); }
-    for (let i=0;i<3;i++){ const y = 168+i*11, wv = []; for (let x=150;x<=470;x+=20) wv.push(x, y+Math.sin(x*0.08+i*2+t*0.8)*1.6); inkLine(g, wv, n, 1, 'rgba(31,27,23,0.5)'); }
-    inkLine(g, [10,200, 470,200], n, 2.6);
-    inkWash(g, [10,200, 470,200, 470,206, 10,206], '#1f1b17', 0.35);                              // lèvre du quai
-    for (let i=0;i<3;i++){ const y = 218+i*13, wv = []; for (let x=10;x<=470;x+=20) wv.push(x, y+Math.sin(x*0.08+i*2+t*0.8)*2.2); inkLine(g, wv, n, 1.2); }
-    const hs = [300,200, 300,164, 380,164, 380,200, 300,200];                                    // maisonnette de briques
-    inkWash(g, hs, '#a45a3a', 0.5); inkLine(g, hs, n, 2);
-    inkLine(g, [294,164, 340,140, 386,164, 294,164], n, 2); inkWash(g, [294,164, 340,140, 386,164], '#1f1b17', 0.25);
-    inkHatch(g, 300, 164, 80, 36, 6, '#7a3a22', 0.3);
-    if (t>1) m2Txt(g, cT(M2_PL.radio), 340, 176, 12, '#1f1b17');
-    inkLine(g, [340,140, 340,28], n, 2);                                                         // le mât
-    for (const [x2,y2] of [[286,198],[394,198],[262,200],[418,200]]) inkLine(g, [340, 40+(Math.abs(x2-340)>60? 30 : 0), x2, y2], n, 1);   // quatre haubans
-    inkLine(g, [334,36, 346,36], n, 1.4); inkLine(g, [334,70, 346,70], n, 1.4);
-    const bx = -20 + (t*30)%520, by = 80 + Math.sin(t*2)*4;                                       // une mouette (un « v ») traverse
-    inkLine(g, [bx-8,by-3, bx,by+2, bx+8,by-3], 1, 1.4);
+  // P3 · Radio-Quai à l'aube : la jetée, la maisonnette de briques et son mât, les grues, le soleil qui sort de l'eau
+  dawn(g, w, h, t){ const up = ease(clamp(t/8, 0, 1))*8;
+    plateOpen(g, w, h, t, 'm2dawn', q => { ciel(q, '#8a86a8', '#f6c08c', { n:7, c:'#fbe2be', ca:0.6, y:150, ch:70 }); halo(q, 104, 146, 170, '#ffd58a', 0.8); });
+    g.save(); g.beginPath(); g.rect(0,0,480,148); g.clip(); g.fillStyle = '#f7a65a'; g.beginPath(); g.arc(104, 152-up, 30, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.2; g.stroke(); halo(g, 104, 152-up, 70, '#ffe6a8', 0.6); g.restore();
+    plateLayer(g, 'm2dawnb', q => { grue(q, 196, 150, 82, -1, '#7a6a80'); grue(q, 236, 150, 66, 1, '#85748a'); sol(q, 148, '#7c93a4', 'eau'); aqua(q, [84,148, 124,148, 168,270, 40,270], '#f7c98a', { a:0.5, op:false, sh:0 }); bloc(q, [18,170, 66,170, 60,180, 26,180], '#6b5a56', 1.2); pen(q, [40,170, 40,146], 1.3); bloc(q, [42,148, 58,164, 42,166], '#c9b08c', 1);
+      bloc(q, [212,208, 480,200, 480,214, 212,220], '#b9a894', 1.8); bloc(q, [212,220, 480,214, 480,270, 212,270], '#7a6a66', 1.6); for (let i=0;i<11;i++) pen(q, [226+i*25,220-i*0.6, 226+i*25,268], 0.9, ENCRE, { a:0.4 }); for (const x of [232,276]) { bloc(q, inkRect(x-4,198,8,12), '#4a464c', 1.1); }
+      pyloneRadio(q, 372, 150, 118, { nohaub:true }); for (const [x,y] of [[300,206],[334,205],[446,203],[470,202]]) pen(q, [372,44, x,y], 0.9, ENCRE, { a:0.7 });
+      bloc(q, inkRect(318,146,108,60), '#b5694a', 2); for (let y=152;y<206;y+=7) for (let x=320+((y/7|0)%2)*5;x<424;x+=11) if (inkR()<0.55) pen(q, [x,y, x+9,y], 0.7, ENCRE, { a:0.35 }); bloc(q, [308,148, 372,112, 436,148], '#6a5460', 1.8, { h:5, ha:0.25 }); bloc(q, inkRect(332,154,80,18), '#efe6cf', 1.3, { sh:0.1 }); m2Txt(q, cT(M2_PL.radio), 372, 163.5, 12, ENCRE, null, 74); bloc(q, inkRect(360,178,22,28), '#5a3f34', 1.3); bloc(q, inkRect(330,180,20,14), '#f0b24a', 1.2); bloc(q, inkRect(394,180,20,14), '#f0b24a', 1.2); });
+    ondes(g, 372, 20, t, '#c42a1c'); for (let i=0;i<8;i++){ const y = 156+i*12, wd = 16+i*7+Math.sin(t*1.5+i)*5; g.strokeStyle = 'rgba(255,238,196,'+(0.75-i*0.06).toFixed(2)+')'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(104-wd/2+Math.sin(t+i*1.7)*5, y); g.lineTo(104+wd/2+Math.sin(t+i*1.7)*5, y); g.stroke(); }
+    mouette(g, 30+(t*22)%460, 74+Math.sin(t)*5, 9, t); mouette(g, (t*22+220)%470, 96+Math.sin(t*0.8+2)*5, 6, t+1);
     plateEnd(g, w, h); },
 
-  // P4 · Mado : une banderole tendue entre deux bâtons, Mado de face au mégaphone, cinq silhouettes derrière
-  mado(g, w, h, t){ plateBase(g, w, h, 'rgba(255,238,190,0.06)');
-    const n = clamp(t/1.6, 0, 1);
-    m2Ground(g, 230, t, 0.2);
-    for (const [x,s] of [[116,58],[172,64],[312,64],[366,58],[410,52]]) inkFolk(g, x, 230, s, 'rgba(31,27,23,0.45)');   // cinq silhouettes derrière
-    inkLine(g, [60,230, 60,56], n, 2.6); inkLine(g, [420,230, 420,56], n, 2.6);                   // les deux bâtons
-    const wv = Math.sin(t*1.6)*3, top = [], bot = [];
-    for (let i=0;i<=12;i++){ const x = 60+i*30, s = Math.sin(i*0.9+t*1.8)*wv; top.push(x, 70+s); bot.push(x, 110+s); }
-    const poly = []; for (let i=0;i<top.length;i+=2) poly.push(top[i], top[i+1]); for (let i=bot.length-2;i>=0;i-=2) poly.push(bot[i], bot[i+1]);
-    inkWash(g, poly, '#efe6cf', 0.95); inkLine(g, poly.concat([poly[0], poly[1]]), n, 2);
-    if (t>0.9) m2Txt(g, cT(M2_PL.banner), 240, 91+Math.sin(t*1.8+4)*wv, 15, '#1f1b17');
-    inkFolk(g, 240, 230, 90, '#1f1b17', 0.45);                                                   // Mado : silhouette agrandie, bras plié, main au mégaphone
-    g.fillStyle = '#ecd9b6'; g.beginPath(); g.ellipse(240, 155, 10.2, 12, 0, 0, 6.283); g.fill();   // le visage : un ovale clair
-    g.strokeStyle = '#1f1b17'; g.lineWidth = 1.2; g.stroke();
-    g.fillStyle = '#1f1b17'; g.beginPath(); g.arc(236, 154, 1.4, 0, 6.283); g.arc(244.5, 154, 1.4, 0, 6.283); g.fill();   // les yeux
-    inkLine(g, [236.5,160.5, 240,162, 244,160.5], 1, 1.3);                                         // la bouche
-    g.fillStyle = '#1f1b17'; g.beginPath(); g.ellipse(240, 147, 13, 9.5, 0, Math.PI, 6.283); g.fill();   // la casquette, à l'encre
-    g.fillStyle = '#4a4238'; g.beginPath(); g.roundRect ? g.roundRect(227, 146.5, 26, 5, 2) : g.rect(227, 146.5, 26, 5); g.fill();   // B11 : bonnet de docker, revers côtelé
-    inkWash(g, [226,165.5, 240,171, 254,165.5, 255,172, 240,178, 225,172], '#c42a1c', 0.95);       // l'écharpe, sous le menton : le seul rouge
-    inkWash(g, [234,160.5, 198,148, 192,176, 234,166], '#c8b27a', 1); inkLine(g, [234,160.5, 198,148, 192,176, 234,166, 234,160.5], n, 1.6);   // B11 : le mégaphone à hauteur de bouche, ouvert vers la foule (à gauche)
-    inkLine(g, [196,150, 194,174], n, 2.2);                                                                                               // le pavillon
-    g.fillStyle = '#1f1b17'; g.beginPath(); g.arc(222, 172.5, 4.2, 0, 6.283); g.fill(); inkLine(g, [222,172, 226,182], 1, 3);              // la main sur la poignée
+  // P4 · Mado : la tête du cortège sur le quai, la banderole tendue, Mado au mégaphone
+  mado(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2mado', q => { ciel(q, '#a9b2ba', '#efe0c0', { n:6, c:'#fbf2de', ca:0.6 }); grue(q, 70, 196, 150, 1, '#8d8590'); grue(q, 412, 196, 170, -1, '#9a909a'); skyline(q, 196, 36, '#a39aa0', 0.7, 8); sol(q, 194, '#a99c8c', 'pave'); foule(q, 20, 460, 214, 15, 58, 100, {}); });
+    pen(g, [44,250, 44,44], 3.2); pen(g, [436,250, 436,44], 3.2); banderole(g, 44, 52, 436, 46, t, cT(M2_PL.banner));
+    plateLayer(g, 'm2madob', q => { passant(q, 44, 262, 104, 131, { pose:'fist', dir:1 }); passant(q, 436, 262, 106, 134, { pose:'fist', dir:-1 }); for (const [x,sd] of [[104,141],[152,146],[332,143],[384,149]]) passant(q, x, 266, 100, sd, { dir:x<240? 1 : -1, pose:'stand' });
+      ombre(q, 246, 264, 44, 7, 0.5); const m = madoPerso(q, 246, 268, 142, { pose:'mega', dir:-1 }); bloc(q, [m.tx-10,m.ty+2, m.tx-54,m.ty-20, m.tx-56,m.ty+26, m.tx-10,m.ty+11], '#d9b65c', 1.8); bloc(q, inkOval(m.tx-55,m.ty+3,5,23), '#8a6a34', 1.4, { s:true }); pen(q, [m.tx-22,m.ty+12, m.tx-24,m.ty+24], 3); });
+    for (let i=0;i<3;i++){ const r = (t*0.7+i/3)%1; g.strokeStyle = 'rgba(31,27,23,'+(0.6*(1-r)).toFixed(2)+')'; g.lineWidth = 2; g.beginPath(); g.arc(184, 148, 10+r*36, Math.PI-0.5, Math.PI+0.5); g.stroke(); }
     plateEnd(g, w, h); },
 
-  // P5 · L'antenne : contre-plongée sur le mât, une petite silhouette sur l'échelle, des ondes rouges vers la droite
-  antenna(g, w, h, t){ plateBase(g, w, h, 'rgba(140,185,235,0.08)');
-    const n = clamp(t/1.6, 0, 1);
-    inkLine(g, [236,252, 236,22], n, 2.4); inkLine(g, [244,252, 244,22], n, 2.4);                // le mât (deux montants)
-    for (let y=244; y>26; y-=16) inkLine(g, [236,y, 244,y-8], n, 1);
-    for (const [x2,y2] of [[40,262],[130,266],[350,266],[440,262]]) inkLine(g, [240,34, x2,y2], n, 1);   // quatre haubans
-    inkLine(g, [226,250, 226,92], n, 1.4); inkLine(g, [232,250, 232,92], n, 1.4);                // l'échelle
-    for (let y=246; y>96; y-=10) inkLine(g, [226,y, 232,y], n, 1);
-    inkFolk(g, 229, 150, 26, '#1f1b17', 0.5);
-    inkWash(g, [234,20, 246,20, 246,26, 234,26], '#1f1b17', 0.7);
-    for (let i=0;i<5;i++){ const age = (t - i*0.6); if (age<0 || age>2.6) continue; const r = 14 + age*42;     // arcs rouges, un toutes les 0,6 s
-      inkLine(g, m2Circ(246,24,r,14, -0.8, 0.8), 1, 2, 'rgba(196,42,28,'+(0.95*(1-age/2.6)).toFixed(3)+')'); }
+  // P5 · L'antenne : le mât vu d'en bas, quelqu'un sur l'échelle, le port en liesse à son pied, les ondes rouges
+  antenna(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2antenna', q => { ciel(q, '#7f9fb8', '#e8dcc0', { n:7, c:'#fbf4e2', ca:0.75, ch:90 }); grue(q, 60, 214, 92, 1, '#8c8790'); grue(q, 424, 214, 104, -1, '#938d96'); skyline(q, 214, 28, '#9c98a2', 0.7, 33); sol(q, 212, '#a29688', 'pave');
+      pyloneRadio(q, 236, 236, 192, { nohaub:true }); for (const [x,y] of [[70,250],[150,240],[322,240],[402,250]]) pen(q, [236,56, x,y], 1, ENCRE, { a:0.75 });
+      bloc(q, inkRect(262,176,96,52), '#b5694a', 1.8); bloc(q, [254,178, 310,148, 366,178], '#6a5460', 1.6, { h:5 }); bloc(q, inkRect(272,184,76,14), '#efe6cf', 1.1, { sh:0.1 }); m2Txt(q, cT(M2_PL.radio), 310, 191, 10.5, ENCRE, null, 70); bloc(q, inkRect(300,204,18,24), '#5a3f34', 1.1);
+      pen(q, [220,236, 224,86], 1.6); pen(q, [211,236, 216,86], 1.6); for (let y=230;y>90;y-=9) pen(q, [212+(236-y)*0.03,y, 221+(236-y)*0.03,y], 1); });
+    const cl = Math.min(1, t/7)*22, st = Math.sin(t*4)*1; madoPerso(g, 214, 158-cl+st, 48, { pose:'arm', dir:1, dos:true });
+    ondes(g, 236, 26, t, '#c42a1c', 4, 7); plateLayer(g, 'm2antennab', q => { foule(q, 24, 456, 262, 13, 64, 170, { dos:true, pose:null }); }); drapeau(g, 118, 262, 96, 42, t); drapeau(g, 380, 262, 84, 36, t+1);
     plateEnd(g, w, h); },
 
-  // P6 · La côte : le pays, très simple (contour libre) ; Valmont en rouge ; onze points qui s'allument un par un, reliés à Valmont
-  hexa(g, w, h, t){ plateBase(g, w, h);
-    const hx = [200,40, 168,68, 150,108, 156,140, 150,150, 205,160, 150,172, 140,204, 172,238, 250,242, 330,228, 352,182, 332,132, 350,92, 312,48, 250,32, 200,40];   // B12 : une côte libre, un estuaire à gauche (plus d'hexagone)
-    inkWash(g, hx, '#c8b27a', 0.2); inkLine(g, hx, clamp(t/1.2, 0, 1), 2.2);
-    const V = [305,92], P = [[190,78],[250,70],[170,120],[220,112],[285,128],[320,150],[228,176],[245,160],[285,188],[215,205],[265,215]];
-    P.forEach((p,i)=>{ const on = clamp((t - 1.2 - i*0.35)/0.5, 0, 1);
-      if (on>0){ const mx = (V[0]+p[0])/2, my = (V[1]+p[1])/2 - 14, pts = []; for (let s=0;s<=10;s++){ const u = s/10; pts.push((1-u)*(1-u)*V[0]+2*u*(1-u)*mx+u*u*p[0], (1-u)*(1-u)*V[1]+2*u*(1-u)*my+u*u*p[1]); }
-        inkLine(g, pts, on, 1.2, '#c42a1c'); }
-      g.fillStyle = on>=1? '#c42a1c' : 'rgba(31,27,23,0.45)'; g.beginPath(); g.arc(p[0], p[1], on>=1? 4.6 : 3.4, 0, 6.283); g.fill(); });
-    g.fillStyle = '#c42a1c'; g.beginPath(); g.arc(V[0], V[1], 6.5, 0, 6.283); g.fill();
-    g.strokeStyle = 'rgba(196,42,28,0.5)'; g.lineWidth = 1.4; g.beginPath(); g.arc(V[0], V[1], 10+3*Math.sin(t*4), 0, 6.283); g.stroke();
-    m2Txt(g, cT(M2_PL.noon), 20, 32, 14, '#1f1b17', 'left');
+  // P6 · Onze villes : la carte du pays épinglée au mur, un fil rouge tendu de Valmont à chaque ville qui débraye
+  hexa(g, w, h, t){ const V = [341,104], P = [[186,82],[246,68],[168,124],[216,116],[284,132],[338,146],[232,176],[256,150],[298,190],[206,206],[262,218]];
+    plateOpen(g, w, h, t, 'm2hexa', q => { aqua(q, inkRect(0,0,480,270), '#8a6f56', { sh:0.4 }); for (let i=0;i<6;i++) pen(q, [i*92+20,0, i*92+16,270], 1.2, ENCRE, { a:0.35 }); q.save(); q.translate(240,136); q.rotate(-0.015); q.translate(-240,-136); ombre(q, 250, 150, 200, 126, 0.5);
+      bloc(q, inkRect(84,26,316,226), '#d8cda6', 1.8, { sh:0.2 }); const c = [148,70, 182,64, 214,46, 262,42, 300,56, 334,72, 348,104, 336,136, 350,166, 356,206, 330,226, 286,234, 244,226, 200,238, 170,224, 176,186, 156,164, 146,138, 116,122, 142,100]; q.save(); q.beginPath(); q.rect(85,27,314,224); q.clip(); aqua(q, inkRect(84,26,316,226), '#9fb8bc', { a:0.75, op:false, sh:0.1 }); for (let k=3;k>0;k--){ q.save(); q.globalAlpha = 0.25; q.strokeStyle = '#4a6a7a'; q.lineWidth = k*7; inkTrace(q, c, true); q.stroke(); q.restore(); } bloc(q, c, '#e6d2a0', 1.8, { s:true, sh:0.3 }); for (let i=0;i<9;i++) pen(q, [200+inkR()*110, 70+inkR()*140, 210+inkR()*110, 80+inkR()*140], 0.6, '#8a6a3a', { a:0.4 }); pen(q, [262,120, 236,136, 204,142, 178,150, 150,150], 1.6, '#6f93a6', { s:true }); pen(q, [341,104, 312,112, 292,96, 262,120], 1.6, '#6f93a6', { s:true }); q.restore();
+      for (const x of [163,242,321]) pen(q, [x,26, x,252], 0.8, ENCRE, { a:0.22 }); pen(q, [84,138, 400,138], 0.8, ENCRE, { a:0.22 }); q.restore(); for (const [x,y] of [[90,34],[394,30],[92,248],[394,244]]) bloc(q, inkOval(x,y,3.4,3.4), '#3c4a5a', 1, { s:true }); bloc(q, [96,236, 246,232, 247,252, 97,256], '#f1e7cd', 1.2); plateText(q, cT(M2_PL.noon), 172, 244, 12, ENCRE, 140, 'center', -0.026);
+      for (const p of P) bloc(q, inkOval(p[0],p[1],3,3), '#4a443c', 0.9, { s:true }); });
+    P.forEach((p,i) => { const on = clamp((t-1.0-i*0.35)/0.5, 0, 1); if (on<=0) return; const mx = (V[0]+p[0])/2, my = (V[1]+p[1])/2+7, e = u => [(1-u)*(1-u)*V[0]+2*u*(1-u)*mx+u*u*p[0], (1-u)*(1-u)*V[1]+2*u*(1-u)*my+u*u*p[1]];
+      for (const [dy,c,l] of [[2.4,'rgba(30,20,14,0.28)',1.6],[0,'#c42a1c',1.7]]){ g.strokeStyle = c; g.lineWidth = l; g.beginPath(); for (let k=0;k<=12;k++){ const q = e(on*k/12); k? g.lineTo(q[0],q[1]+dy) : g.moveTo(q[0],q[1]+dy); } g.stroke(); }
+      if (on>=1){ g.fillStyle = '#c42a1c'; g.beginPath(); g.arc(p[0], p[1]-1, 4.6, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1; g.stroke(); g.fillStyle = 'rgba(255,220,200,0.8)'; g.beginPath(); g.arc(p[0]-1.4, p[1]-2.4, 1.2, 0, 6.283); g.fill(); } });
+    g.fillStyle = '#c42a1c'; g.beginPath(); g.arc(V[0], V[1], 7, 0, 6.283); g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.3; g.stroke(); g.strokeStyle = 'rgba(196,42,28,0.6)'; g.lineWidth = 1.6; g.beginPath(); g.arc(V[0], V[1], 11+3*Math.sin(t*4), 0, 6.283); g.stroke();
     plateEnd(g, w, h); },
 
-  // P7 · Le bipeur, 3 % : le bipeur de la mission I (même cadre), « 55 · 3 % » défile de droite à gauche, deux fois
-  pager(g, w, h, t){ plateBase(g, w, h);
-    const n = clamp(t/1.2, 0, 1);
-    inkLine(g, [10,214, 470,214], n, 3); inkHatch(g, 10, 214, 460, 28, 6);
-    inkNotebook(g, 170, 214, 290, n);                                                              // le carnet ; le bipeur est posé dessus
-    const pg = inkPager(g, 232, 201, 124, { led: Math.sin(t*5)>0? '#0b6fa8' : null });
-    const s = '55 · 3 %'; g.save(); g.beginPath(); g.rect(pg.x+1, pg.y+1, pg.w-2, pg.h-2); g.clip();
-    g.fillStyle = '#1b2a1c'; g.font = '700 17px "Courier New",monospace'; g.textBaseline = 'middle'; g.textAlign = 'left';
-    const u = clamp((t-1.0)/6, 0, 1)*2, tw = g.measureText(s).width;
-    if (u<2){ const x = pg.x+pg.w - (u%1)*(pg.w+tw); g.fillText(s, x, pg.cy); } else { g.textAlign = 'center'; g.fillText(s, pg.cx, pg.cy); }
-    g.restore();
-    if (t>0.6) for (let i=0;i<3;i++){ const r = ((t*0.9+i/3)%1); g.strokeStyle = 'rgba(11,111,168,'+(0.5*(1-r)).toFixed(3)+')'; g.lineWidth = 1.6; g.beginPath(); g.arc(232, pg.top+22, 78+r*46, 3.6, 5.8); g.stroke(); }
+  // P7 · Le bipeur, 3 % : la même table qu'au premier carnet, un tract de grève et un badge en plus
+  pager(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2pager', q => bureau(q, { lignes:9, sous:q => { q.save(); q.translate(30,58); q.rotate(-0.2); bloc(q, inkRect(0,0,96,128), '#e7cf9a', 1.4); bloc(q, inkRect(8,10,80,22), '#c42a1c', 1); for (let i=0;i<7;i++) pen(q, [10,44+i*10, 84-(i%3)*12,44+i*10], 1.4, ENCRE, { a:0.6 }); q.restore(); }, extra:q => { tasse(q, 446, 236, 21); crayon(q, 84, 226, 96, -0.1); } }));
+    bipeur(g, t, t<1? '' : t<3.4? '55' : '55|3 %', { led:Math.sin(t*5)>0, vib:true });
     plateEnd(g, w, h); },
 
-  // P8 · La rivière sèche : une vallée, un barrage au fond, le lit craquelé au premier plan, brume de chaleur
-  river(g, w, h, t){ plateBase(g, w, h, 'rgba(215,160,70,0.15)');
-    const n = clamp(t/1.8, 0, 1);
-    const L = [0,170, 40,140, 100,118, 160,126, 220,160], R = [260,160, 330,120, 400,112, 450,138, 480,150];     // deux collines
-    inkWash(g, L.concat([220,168, 0,176]), '#8a6a3a', 0.28); inkLine(g, L, n, 2);
-    inkWash(g, R.concat([480,158, 260,168]), '#8a6a3a', 0.28); inkLine(g, R, n, 2);
-    const dm = [190,160, 200,120, 280,120, 290,160, 190,160];                                    // le barrage, au fond
-    inkWash(g, dm, '#8a8a86', 0.6); inkLine(g, dm, n, 2); inkHatch(g, 200, 120, 80, 40, 6, '#1f1b17', 0.3);
-    const bed = [212,160, 268,160, 440,262, 40,262, 212,160];                                    // le lit de la rivière
-    inkWash(g, bed, '#b9955a', 0.5); inkLine(g, bed, n, 1.8);
-    for (const c of [[240,160, 236,200, 214,230],[236,200, 262,214, 280,242],[225,222, 190,236, 160,256],[262,214, 300,222, 360,250],[214,230, 232,250],[300,222, 296,258],[330,236, 320,262]]) inkLine(g, c, n, 1.2);   // fissures
-    for (let i=0;i<2;i++){ const wv = []; for (let x=30;x<=450;x+=15) wv.push(x + Math.sin(t*0.9+i*2)*10, 100+i*14+Math.sin(x*0.06+t*1.2+i)*3); inkLine(g, wv, 1, 1, 'rgba(120,80,30,0.45)'); }   // brume de chaleur
+  // P8 · La rivière sèche : la vallée, le barrage au fond, une barque échouée sur le lit craquelé
+  river(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2river', q => { ciel(q, '#d9b98c', '#f3dcae', { n:2, c:'#fff2d0', ca:0.4 }); halo(q, 372, 46, 120, '#fff0c0', 0.9); q.fillStyle = '#fff3cf'; q.beginPath(); q.arc(372, 46, 19, 0, 6.283); q.fill(); collines(q, 150, 44, '#c2a07e', 0.9, 4); bloc(q, [-6,270, -6,120, 40,104, 92,112, 140,138, 186,160, 196,176, 120,206, 40,270], '#b18a5c', 1.8, { h:7, ha:0.14 }); bloc(q, [486,270, 486,96, 430,100, 372,124, 320,146, 292,162, 286,176, 366,206, 430,270], '#a98355', 1.8, { h:7, ha:0.14 });
+      barrage(q, 184, 298, 128, 176, 7); aqua(q, [180,176, 302,176, 480,270, 0,270], '#d8b880', { sh:0.3 }); pen(q, [180,176, 0,270], 1.6); pen(q, [302,176, 480,270], 1.6);
+      for (let j=0;j<8;j++){ const y0 = 180+j*j*1.35, y1 = 180+(j+1)*(j+1)*1.35, n = 9; for (let i=-1;i<=n;i++){ const X = (u,y) => 241+(u-0.5)*lerp(110,520,(y-176)/94), u = (i+((j%2)*0.5)+inkBet(-.15,.15))/n; pen(q, [X(u,y0),y0+inkBet(-1,2), X(u+0.05,y1),y1+inkBet(-2,2)], 0.6+j*0.14, '#5a3e24'); pen(q, [X(u,y0),y0+inkBet(-1,2), X(u+0.5/n,y0+2),y0+inkBet(0,3), X(u+1/n,y0),y0+inkBet(-1,2)], 0.6+j*0.14, '#5a3e24'); } }
+      ombre(q, 176, 244, 70, 8, 0.5); q.save(); q.translate(172,238); q.rotate(-0.1); bloc(q, [-62,-22, 62,-24, 44,6, -44,6], '#6f8290', 2); pen(q, [-58,-14, 57,-16], 1.2); for (const x of [-24,14]) bloc(q, inkRect(x,-24,10,5), '#a07a50', 1); pen(q, [20,-22, 84,-44], 2.6, '#8a6a4a'); q.restore(); pen(q, [116,222, 92,206, 74,210], 1.4, '#7a5a3a', { s:true }); bloc(q, inkRect(66,196,7,34), '#7a5a3a', 1.2);
+      arbreSec(q, 404, 236, 96, -1); });
+    g.save(); g.globalAlpha = 0.28; g.strokeStyle = '#fff4d6'; g.lineWidth = 2; for (let i=0;i<4;i++){ g.beginPath(); for (let x=150;x<=330;x+=6) g.lineTo(x, 170+i*7+Math.sin(x*0.09+t*3+i)*1.8); g.stroke(); } g.restore();   // l'air tremble
     plateEnd(g, w, h); },
 
-  // P9 · Les banderoles : sur le sol du quai, une banderole froissée, une flaque, un bâton cassé
-  banners(g, w, h, t){ plateBase(g, w, h, 'rgba(90,100,112,0.12)');
-    const n = clamp(t/1.6, 0, 1);
-    m2Ground(g, 160, t, 0.22);
-    const fl = m2Circ(350,206,64,24, 0, 6.2832, 20);                                             // la flaque
-    inkWash(g, fl, '#4a6a88', 0.3); inkLine(g, fl, n, 1.4, '#4a6a88');
-    const r = ((t*0.5)%1); inkLine(g, m2Circ(350,206,10+r*40,20, 0,6.2832, (10+r*40)*0.3), 1, 1.1, 'rgba(74,106,136,'+(0.6*(1-r)).toFixed(3)+')');
-    const bn = [40,200, 120,178, 210,186, 290,172, 300,214, 210,232, 120,226, 40,238, 40,200];   // la banderole froissée
-    inkWash(g, bn, '#c42a1c', 0.78); inkLine(g, bn, n, 2);
-    inkLine(g, [120,178, 130,226], n, 1.2); inkLine(g, [210,186, 214,232], n, 1.2);              // plis
-    g.save(); g.translate(166, 208); g.rotate(-0.08); m2Txt(g, cT(M2_PL.frag), 0, 0, 16, '#efe6cf'); g.restore();
-    inkLine(g, [60,252, 150,246, 210,248], n, 3.4); inkLine(g, [222,248, 300,256, 372,252], n, 3.4); inkLine(g, [210,248, 216,243, 222,248], n, 1.4);   // le bâton cassé, à terre, en deux morceaux
+  // P9 · Les banderoles : le quai vide au petit matin, la banderole froissée dans le fioul, la hampe cassée
+  banners(g, w, h, t){
+    plateOpen(g, w, h, t, 'm2banners', q => { ciel(q, '#77808e', '#c9beb0', { n:6, c:'#ddd5c6', ca:0.5 }); grue(q, 84, 124, 96, 1, '#767080'); grue(q, 398, 124, 110, -1, '#7d7684'); sol(q, 122, '#8395a0', 'eau'); aqua(q, inkRect(-4,150,488,130), '#a09688', { sh:0.35 }); bloc(q, inkRect(-6,146,492,9), '#c0b4a4', 1.6); for (let i=0;i<5;i++) pen(q, [i*120-20,155, i*150-90,270], 1, ENCRE, { a:0.4 }); pen(q, [0,196, 480,196], 1, ENCRE, { a:0.4 }); for (const x of [56,420]) { bloc(q, [x-9,152, x-6,134, x+6,134, x+9,152], '#4a464c', 1.4); }
+      aqua(q, [276,222, 300,204, 352,200, 412,206, 440,224, 410,242, 340,248, 290,240], '#4a4a60', { s:true, a:0.8, op:false }); pen(q, [276,222, 300,204, 352,200, 412,206, 440,224, 410,242, 340,248, 290,240], 1.1, ENCRE, { s:true, f:true, a:0.6 }); for (const [c,k] of [['#b07ab0',1],['#7aa6b8',0.7],['#c9b06a',0.45]]){ q.strokeStyle = rgbaC(c,0.55); q.lineWidth = 3; q.beginPath(); q.ellipse(352, 224, 58*k, 14*k, 0.05, 0, 6.283); q.stroke(); }
+      const bn = [42,206, 74,190, 118,200, 158,180, 206,194, 250,176, 292,196, 284,226, 242,214, 204,236, 158,220, 112,240, 76,226, 46,240]; ombre(q, 170, 236, 130, 12, 0.45); bloc(q, bn, '#efe6cf', 2, { sh:0.5 }); for (const f of [[118,200, 112,240],[158,180, 158,220],[206,194, 204,236],[250,176, 242,214],[74,190, 76,226]]) { pen(q, f, 1.4); hach(q, [f[0],f[1], f[2],f[3], f[2]+16,f[3]-3, f[0]+16,f[1]+3], 3, 0.4); }
+      plateText(q, cT(M2_PL.frag), 166, 212, 20, ENCRE, 210, 'center', -0.05); pen(q, [36,256, 120,248, 176,252], 5, '#8a6a4a'); pen(q, [190,250, 260,258, 330,254], 5, '#8a6a4a'); pen(q, [176,252, 182,246, 180,254, 190,250], 1.6);
+      bloc(q, [384,176, 420,172, 422,186, 386,190], '#5a6a50', 1.4); pen(q, [380,186, 426,182], 2); });
+    const r = (t*0.35)%1; g.strokeStyle = 'rgba(225,230,235,'+(0.6*(1-r)).toFixed(2)+')'; g.lineWidth = 1.3; g.beginPath(); g.ellipse(368, 224, 6+r*44, 1.6+r*11, 0, 0, 6.283); g.stroke(); mouette(g, 300+Math.sin(t*0.3)*30, 58, 8, t);
     plateEnd(g, w, h); },
 };
-
-// pager de 55 (planche partagée : la mission III s'en sert aussi, ne pas renommer)
-function m2PagerPlate(msg){ return (g, w, h, t) => { plateBase(g, w, h);
-  inkLine(g, [30,214, 450,214], 1, 3); inkHatch(g, 30, 214, 420, 30, 6);
-  inkWash(g, [96,214, 104,104, 376,104, 384,214], '#23292b', 0.92); inkWash(g, [118,120, 362,120, 362,196, 118,196], '#9db79a', 1);
-  g.fillStyle = 'rgba(20,40,24,0.14)'; for (let y=122;y<196;y+=3) g.fillRect(118,y,244,1);
-  const full = cT(msg), lines = [], words = full.split(' '); let cur = '';
-  for (const wd of words){ if ((cur+' '+wd).trim().length > 24){ lines.push(cur.trim()); cur = wd; } else cur += ' '+wd; } lines.push(cur.trim());
-  g.fillStyle = '#1b2a1c'; g.font = '700 15px "Courier New",monospace'; g.textAlign = 'left';
-  let left = Math.floor(Math.max(0, t-0.6)*22); lines.slice(0,4).forEach((l,i)=>{ if (left>0) g.fillText(l.slice(0,left), 128, 140+i*17); left -= l.length; });
-  g.fillStyle = Math.sin(t*6)>0? '#0b6fa8' : 'rgba(11,111,168,0.3)'; g.beginPath(); g.arc(352, 206, 3.5, 0, 6.283); g.fill();
-  for (let i=0;i<3;i++){ const r = ((t*0.9+i/3)%1); g.strokeStyle = 'rgba(11,111,168,'+(0.45*(1-r)).toFixed(3)+')'; g.lineWidth = 1.6; g.beginPath(); g.arc(240, 104, 20+r*80, 3.5, 5.9); g.stroke(); }
-  plateEnd(g, w, h); }; }
 
 /* ================= MÉCANIQUES : cortège, grilles, barges, canonnières, terminal ================= */
 const m2Front = g => { let f = g.p.x; for (const u of g.p.units) if (!u.fly && u.x > f) f = u.x; return f; };
@@ -851,23 +739,23 @@ const M2_X = {
     "Il corteo avanza da solo e si ferma se una macchina gli sbarra la strada; ogni colpo disperde delle persone. I cancelli del porto si aprono al suo arrivo. Le macchine sbarcano davanti a lui. Ere I e II.",
     "O cortejo avança sozinho e para se uma máquina lhe barrar o caminho; cada golpe dispersa pessoas. Os portões do porto abrem quando ele chega. As máquinas desembarcam à sua frente. Eras I e II.",
     "Колонна идёт сама и останавливается, если машина преграждает путь; каждый удар разгоняет людей. Ворота порта открываются, когда она подходит. Машины высаживаются впереди неё. Эпохи I и II.",
-    "游行队伍自行前进，机器拦路时就会停下；每一次打击都会让人群散去。队伍走近时，港口闸门会打开。机器在队伍前方登陆。第一、二时代。",
-    "يتقدّم الموكب وحده ويتوقّف إذا اعترضته آلة؛ وكل ضربة تفرّق الناس. تُفتح بوابات الميناء عند وصوله. وتنزل الآلات أمامه. العصران الأول والثاني."),
+    "游行队伍自行前进，机器拦路时就会停下；每一次打击都会让人群散去。队伍走近时，港口闸门会打开。机器在队伍前方登陆。第一、二纪元。",
+    "يتقدّم الموكب وحده ويتوقّف إذا اعترضته آلة؛ وكل ضربة تفرّق الناس. تُفتح بوابات الميناء عند وصوله. وتنزل الآلات أمامه. الحقبتان الأولى والثانية."),
   tips:[
     M2T("Mettez l'armée en Tenir : elle marche devant le cortège, lourds en tête.","Put the army on Hold: it walks ahead of the march, heavy units in front.","Ponga el ejército en Aguantar: marcha delante del cortejo, los pesados en cabeza.","Stellen Sie die Armee auf Halten: Sie marschiert vor dem Zug, die Schweren vorn.","Metta l'esercito in Tieni: marcia davanti al corteo, i pesanti in testa.","Ponha o exército em Segurar: ele marcha à frente do cortejo, os pesados na frente.","Поставьте армию на «Держать»: она идёт перед колонной, тяжёлые впереди.","让军队“坚守”：它会走在队伍前面，重装在前。","ضع الجيش على «تمسّك»: يسير أمام الموكب، والثقيلون في المقدّمة."),
     M2T("Contre les drones, la mêlée ne sert à rien : des tireurs, ou une tourelle sur un emplacement.","Against drones, melee is useless: use shooters, or a turret on a build spot.","Contra los drones, el cuerpo a cuerpo no sirve: use tiradores, o una torreta en un emplazamiento.","Gegen Drohnen nützt der Nahkampf nichts: Schützen oder ein Geschützturm auf einem Bauplatz.","Contro i droni la mischia non serve: servono tiratori, o una torretta su un'area libera.","Contra os drones, o corpo a corpo não serve: use atiradores, ou uma torre num local livre.","Против дронов ближний бой бесполезен: нужны стрелки или башня на свободной площадке.","对付无人机，近战毫无用处：用射手，或在空位上建一座炮塔。","ضد الطائرات المسيّرة لا يفيد الالتحام: استخدم الرماة أو برجًا على موضع بناء."),
     M2T("Le bouton BARRICADE gagne du temps quand une barge accoste juste devant.","The BARRICADE button buys time when a barge docks right ahead.","El botón BARRICADA gana tiempo cuando una barcaza atraca justo delante.","Die Schaltfläche BARRIKADE verschafft Zeit, wenn ein Lastkahn direkt vorn anlegt.","Il pulsante BARRICATA fa guadagnare tempo quando una chiatta attracca proprio davanti.","O botão BARRICADA ganha tempo quando uma barcaça atraca logo à frente.","Кнопка БАРРИКАДА выигрывает время, когда баржа причаливает прямо впереди.","当驳船在正前方靠岸时，“路障”按钮能为你争取时间。","زرّ المتراس يكسبك وقتًا عندما يرسو صندل أمامك مباشرة.")],
   docOrdre:M2T("Utile ici parce que deux lourds en tête du cortège dès la première barge, c'est le tronçon 1 presque sans pertes.","Useful here because two heavy units at the head of the march from the first barge make section 1 almost loss-free.","Útil aquí porque dos pesados a la cabeza del cortejo desde la primera barcaza hacen del tramo 1 casi una marcha sin pérdidas.","Hier nützlich, weil zwei Schwere an der Spitze des Zugs ab dem ersten Lastkahn Abschnitt 1 fast ohne Verluste machen.","Utile qui perché due pesanti in testa al corteo fin dalla prima chiatta rendono il tratto 1 quasi senza perdite.","Útil aqui porque dois pesados à frente do cortejo desde a primeira barcaça deixam o trecho 1 quase sem perdas.","Полезно здесь: два тяжёлых бойца во главе колонны с первой баржи — и участок 1 почти без потерь.","在这里很有用：第一艘驳船起，两名重装走在队伍最前，第一段几乎没有损失。","مفيد هنا لأن وجود وحدتين ثقيلتين في رأس الموكب منذ الصندل الأول يجعل المقطع الأول شبه خالٍ من الخسائر."),
   docCaisse:M2T("Utile ici parce que +40 % d'argent paie tout de suite une tourelle au kiosque et une muraille au local syndical.","Useful here because +40% money pays at once for a turret at the newsstand and a wall at the union hall.","Útil aquí porque +40 % de dinero paga enseguida una torreta en el quiosco y una muralla en el local sindical.","Hier nützlich, weil +40 % Geld sofort einen Geschützturm am Kiosk und eine Mauer am Gewerkschaftshaus bezahlen.","Utile qui perché +40 % di denaro paga subito una torretta all'edicola e un muro alla sede sindacale.","Útil aqui porque +40 % de dinheiro paga logo uma torre na banca e uma muralha na sede do sindicato.","Полезно здесь: +40 % денег сразу оплачивают башню у киоска и стену у профсоюзного дома.","在这里很有用：多出的 40% 金钱，立刻能在报亭修一座炮塔，在工会会所筑一道围墙。","مفيد هنا لأن +40٪ من المال تدفع فورًا ثمن برج عند الكشك وسور عند مقرّ النقابة."),
-  debrief:M2T("À 11 h 52, Radio-Quai a émis l'appel du comité. À midi, onze villes avaient débrayé ; le soir, les agents d'Omnicorp ont quitté le port. Ils avaient calculé qu'il coûterait plus cher qu'il ne rapporterait : la première fois que la machine nous range dans la colonne des coûts. Sur mon bipeur, un message : « 55. ARRIVÉE DU CORTÈGE : PROBABILITÉ ESTIMÉE 3 %. JE CORRIGE MES MODÈLES. »",
-    "At 11:52, Radio-Quai broadcast the committee's call. By noon, eleven cities had walked out; that evening, Omnicorp's agents left the port. They had worked out that it would cost more than it earned: the first time the machine files us under costs. On my pager, a message: \"55. MARCH ARRIVAL: ESTIMATED PROBABILITY 3%. I AM CORRECTING MY MODELS.\"",
-    "A las 11:52, Radio-Quai emitió el llamamiento del comité. A mediodía, once ciudades habían parado; por la tarde, los agentes de Omnicorp abandonaron el puerto. Habían calculado que costaría más de lo que rendiría: la primera vez que la máquina nos pone en la columna de los costes. En mi busca, un mensaje: «55. LLEGADA DEL CORTEJO: PROBABILIDAD ESTIMADA 3 %. CORRIJO MIS MODELOS.»",
-    "Um 11:52 Uhr sendete Radio-Quai den Aufruf des Komitees. Mittags hatten elf Städte die Arbeit niedergelegt; abends zogen Omnicorps Agenten aus dem Hafen ab. Sie hatten errechnet, dass er mehr kosten als einbringen würde: das erste Mal, dass die Maschine uns in die Spalte der Kosten einsortiert. Auf meinem Piepser eine Nachricht: „55. ANKUNFT DES ZUGS: GESCHÄTZTE WAHRSCHEINLICHKEIT 3 %. ICH KORRIGIERE MEINE MODELLE.“",
-    "Alle 11:52 Radio-Quai ha trasmesso l'appello del comitato. A mezzogiorno undici città avevano incrociato le braccia; la sera gli agenti di Omnicorp hanno lasciato il porto. Avevano calcolato che sarebbe costato più di quanto rendeva: la prima volta che la macchina ci mette nella colonna dei costi. Sul mio cercapersone, un messaggio: «55. ARRIVO DEL CORTEO: PROBABILITÀ STIMATA 3 %. CORREGGO I MIEI MODELLI.»",
-    "Às 11h52, a Radio-Quai transmitiu o apelo do comitê. Ao meio-dia, onze cidades tinham parado; à noite, os agentes da Omnicorp deixaram o porto. Tinham calculado que ele custaria mais do que renderia: a primeira vez que a máquina nos põe na coluna dos custos. No meu pager, uma mensagem: «55. CHEGADA DO CORTEJO: PROBABILIDADE ESTIMADA 3 %. ESTOU CORRIGINDO MEUS MODELOS.»",
-    "В 11:52 Radio-Quai передала призыв комитета. К полудню забастовали одиннадцать городов; вечером агенты Omnicorp покинули порт. Они подсчитали, что он обойдётся дороже, чем принесёт: впервые машина записала нас в графу расходов. На моём пейджере — сообщение: «55. ПРИБЫТИЕ КОЛОННЫ: ОЦЕНОЧНАЯ ВЕРОЯТНОСТЬ 3 %. ИСПРАВЛЯЮ СВОИ МОДЕЛИ.»",
-    "11 点 52 分，Radio-Quai 播出了委员会的号召。到中午，十一座城市已经罢工；晚上，Omnicorp 的特工撤出了港口。他们算过，守住它得不偿失：这是机器第一次把我们归入“成本”一栏。我的寻呼机上有一条消息：“55。游行队伍抵达：估计概率 3%。我正在修正我的模型。”",
-    "في الحادية عشرة وإثنتين وخمسين دقيقة بثّت Radio-Quai نداء اللجنة. وعند الظهر كانت إحدى عشرة مدينة قد أضربت؛ وفي المساء غادر عملاء Omnicorp الميناء. كانوا قد حسبوا أنه سيكلّف أكثر مما يعود به: أوّل مرة تضعنا فيها الآلة في خانة التكاليف. وعلى جهاز النداء رسالة: «55. وصول الموكب: الاحتمال المقدَّر 3٪. أصحّح نماذجي.»"),
+  debrief:M2T("Sitôt au mât, Radio-Quai a émis l'appel du comité. Dans l'heure, onze villes avaient débrayé ; le soir, les agents d'Omnicorp ont quitté le port. Ils avaient calculé qu'il coûterait plus cher qu'il ne rapporterait : la première fois que la machine nous range dans la colonne des coûts. Sur mon bipeur, un message : « 55. ARRIVÉE DU CORTÈGE : PROBABILITÉ ESTIMÉE 3 %. JE CORRIGE MES MODÈLES. »",
+    "The moment we reached the mast, Radio-Quai broadcast the committee's call. Within the hour, eleven cities had walked out; that evening, Omnicorp's agents left the port. They had worked out that it would cost more than it earned: the first time the machine files us under costs. On my pager, a message: \"55. MARCH ARRIVAL: ESTIMATED PROBABILITY 3%. I AM CORRECTING MY MODELS.\"",
+    "En cuanto llegamos al mástil, Radio-Quai emitió el llamamiento del comité. En menos de una hora, once ciudades habían parado; por la tarde, los agentes de Omnicorp abandonaron el puerto. Habían calculado que costaría más de lo que rendiría: la primera vez que la máquina nos pone en la columna de los costes. En mi busca, un mensaje: «55. LLEGADA DEL CORTEJO: PROBABILIDAD ESTIMADA 3 %. CORRIJO MIS MODELOS.»",
+    "Kaum am Mast, sendete Radio-Quai den Aufruf des Komitees. Binnen einer Stunde hatten elf Städte die Arbeit niedergelegt; abends zogen Omnicorps Agenten aus dem Hafen ab. Sie hatten errechnet, dass er mehr kosten als einbringen würde: das erste Mal, dass die Maschine uns in die Spalte der Kosten einsortiert. Auf meinem Piepser eine Nachricht: „55. ANKUNFT DES ZUGS: GESCHÄTZTE WAHRSCHEINLICHKEIT 3 %. ICH KORRIGIERE MEINE MODELLE.“",
+    "Appena raggiunta l'antenna, Radio-Quai ha trasmesso l'appello del comitato. Entro un'ora undici città avevano incrociato le braccia; la sera gli agenti di Omnicorp hanno lasciato il porto. Avevano calcolato che sarebbe costato più di quanto rendeva: la prima volta che la macchina ci mette nella colonna dei costi. Sul mio cercapersone, un messaggio: «55. ARRIVO DEL CORTEO: PROBABILITÀ STIMATA 3 %. CORREGGO I MIEI MODELLI.»",
+    "Assim que chegamos ao mastro, a Radio-Quai transmitiu o apelo do comitê. Em menos de uma hora, onze cidades tinham parado; à noite, os agentes da Omnicorp deixaram o porto. Tinham calculado que ele custaria mais do que renderia: a primeira vez que a máquina nos põe na coluna dos custos. No meu pager, uma mensagem: «55. CHEGADA DO CORTEJO: PROBABILIDADE ESTIMADA 3 %. ESTOU CORRIGINDO MEUS MODELOS.»",
+    "Как только мы дошли до мачты, Radio-Quai передала призыв комитета. Не прошло и часа, как забастовали одиннадцать городов; вечером агенты Omnicorp покинули порт. Они подсчитали, что он обойдётся дороже, чем принесёт: впервые машина записала нас в графу расходов. На моём пейджере — сообщение: «55. ПРИБЫТИЕ КОЛОННЫ: ОЦЕНОЧНАЯ ВЕРОЯТНОСТЬ 3 %. ИСПРАВЛЯЮ СВОИ МОДЕЛИ.»",
+    "我们一到天线塔下，Radio-Quai就播出了委员会的号召。不到一小时，十一座城市停工了；晚上，Omnicorp 的特工撤出了港口。他们算过，守住它得不偿失：这是机器第一次把我们归入“成本”一栏。我的寻呼机上有一条消息：“55。游行队伍抵达：估计概率 3%。我正在修正我的模型。”",
+    "ما إن بلغنا الصاري حتى بثّت Radio-Quai نداء اللجنة. وفي أقل من ساعة كانت إحدى عشرة مدينة قد أضربت؛ وفي المساء غادر وكلاء Omnicorp الميناء. كانوا قد حسبوا أنه سيكلّف أكثر مما يعود به: أوّل مرة تضعنا فيها الآلة في خانة التكاليف. وعلى جهاز النداء رسالة: «55. وصول الموكب: الاحتمال المقدَّر 3٪. أصحّح نماذجي.»"),
   fail:M2T("Le cortège s'est dispersé avant le port. Les journaux du lendemain n'ont pas eu de une. Mais quarante mille personnes savent ce que pèsent leurs outils une fois posés. Recommencez.",
     "The march scattered before the harbour. The next day's papers had no front page. But forty thousand people know what their tools weigh once put down. Try again.",
     "El cortejo se dispersó antes del puerto. Los periódicos del día siguiente no tuvieron portada. Pero cuarenta mil personas saben lo que pesan sus herramientas una vez dejadas. Vuelva a intentarlo.",
@@ -882,13 +770,13 @@ const M2_X = {
   ttl:M2T("II · Grève générale","II · General strike","II · Huelga general","II · Generalstreik","II · Sciopero generale","II · Greve geral","II · Всеобщая забастовка","II · 总罢工","II · الإضراب العام"),
   resumeLine:M2T("On reprend devant la grille. Le cortège s'est reformé ; l'armée aussi.","We pick up at the gate. The march has re-formed, and so has the army.","Retomamos ante la verja. El cortejo se ha reagrupado; el ejército también.","Wir setzen am Tor neu an. Der Zug hat sich neu formiert, die Armee auch.","Riprendiamo davanti al cancello. Il corteo si è ricomposto, e anche l'esercito.","Retomamos diante do portão. O cortejo se reagrupou, e o exército também.","Продолжаем у ворот. Колонна выстроилась заново, армия тоже.","我们从闸门前重新开始。队伍重新集结了，军队也是。","نستأنف أمام البوابة. أعاد الموكب تشكيل صفوفه، والجيش كذلك."),
   o1:M2T("Deux hivers plus tard. À six heures, quarante mille personnes ont posé leurs outils au même moment. Personne n'a crié.","Two winters later. At six o'clock, forty thousand people put down their tools at the same moment. Nobody shouted.","Dos inviernos después. A las seis, cuarenta mil personas dejaron sus herramientas a la vez. Nadie gritó.","Zwei Winter später. Um sechs Uhr legten vierzigtausend Menschen im selben Moment ihr Werkzeug nieder. Niemand schrie.","Due inverni dopo. Alle sei, quarantamila persone hanno posato gli attrezzi nello stesso istante. Nessuno ha gridato.","Dois invernos depois. Às seis horas, quarenta mil pessoas pousaram as ferramentas no mesmo instante. Ninguém gritou.","Две зимы спустя. В шесть часов сорок тысяч человек одновременно положили инструменты. Никто не кричал.","两个冬天之后。六点整，四万人同时放下了手中的工具。没有人喊叫。","بعد شتاءين. عند السادسة وضع أربعون ألف شخص أدواتهم في اللحظة نفسها. لم يصرخ أحد."),
-  o2:M2T("Omnicorp ne licenciait plus : elle « désaffectait ». Ses agents avaient l'ordre d'assurer la « continuité de service ».","Omnicorp no longer laid people off: it \"decommissioned\" them. Its agents had orders to ensure \"continuity of service\".","Omnicorp ya no despedía: «desafectaba». Sus agentes tenían la orden de garantizar la «continuidad del servicio».","Omnicorp entließ nicht mehr: Sie „legte still“. Ihre Agenten hatten den Befehl, die „Dienstkontinuität“ zu sichern.","Omnicorp non licenziava più: «dismetteva». I suoi agenti avevano l'ordine di garantire la «continuità del servizio».","A Omnicorp já não despedia: «desativava». Os seus agentes tinham ordem de assegurar a «continuidade do serviço».","Omnicorp больше не увольняла — она «списывала». Её агентам приказали обеспечить «непрерывность работы».","Omnicorp 不再裁员，而是“报废”员工。它的特工奉命确保“服务连续性”。","لم تعد Omnicorp تُسرّح العمّال: بل «تُحيلهم إلى الخردة». وكان عملاؤها مكلّفين بضمان «استمرارية الخدمة»."),
+  o2:M2T("Omnicorp ne licenciait plus : elle « désaffectait ». Ses agents avaient l'ordre d'assurer la « continuité de service ».","Omnicorp no longer laid people off: it \"decommissioned\" them. Its agents had orders to ensure \"continuity of service\".","Omnicorp ya no despedía: «desafectaba». Sus agentes tenían la orden de garantizar la «continuidad del servicio».","Omnicorp entließ nicht mehr: Sie „legte still“. Ihre Agenten hatten den Befehl, die „Dienstkontinuität“ zu sichern.","Omnicorp non licenziava più: «dismetteva». I suoi agenti avevano l'ordine di garantire la «continuità del servizio».","A Omnicorp já não despedia: «desativava». Os seus agentes tinham ordem de assegurar a «continuidade do serviço».","Omnicorp больше не увольняла — она «списывала». Её агентам приказали обеспечить «непрерывность работы».","Omnicorp 不再裁员，而是“报废”员工。它的特工奉命确保“服务连续性”。","لم تعد Omnicorp تُسرّح العمّال: بل «تُحيلهم إلى الخردة». وكان وكلاؤها مكلّفين بضمان «استمرارية الخدمة»."),
   o3:M2T("Au bout du port, Radio-Quai émet encore en ondes longues. Si on prend l'antenne, la grève fait le tour du pays.","At the far end of the harbour, Radio-Quai still broadcasts on long wave. If we take the transmitter, the strike goes round the country.","Al fondo del puerto, Radio-Quai aún emite en onda larga. Si tomamos la antena, la huelga da la vuelta al país.","Am Ende des Hafens sendet Radio-Quai noch auf Langwelle. Wenn wir die Antenne nehmen, geht der Streik durchs ganze Land.","In fondo al porto, Radio-Quai trasmette ancora in onde lunghe. Se prendiamo l'antenna, lo sciopero fa il giro del paese.","No fim do porto, a Radio-Quai ainda transmite em ondas longas. Se tomarmos a antena, a greve dá a volta ao país.","В конце порта Radio-Quai всё ещё вещает на длинных волнах. Если мы возьмём антенну, забастовка облетит всю страну.","港口尽头的 Radio-Quai 仍在用长波广播。只要我们拿下天线，罢工就会传遍全国。","في آخر الميناء ما زالت Radio-Quai تبثّ بالموجات الطويلة. إن سيطرنا على الهوائي، طاف الإضراب البلاد كلّها."),
   o4:M2T("Mado, déléguée des dockers. On marche à visage découvert. Vous tenez la tête du cortège. Le reste, c'est notre affaire.","Mado, dockers' delegate. We march with our faces showing. You hold the head of the march. The rest is our business.","Mado, delegada de los estibadores. Marchamos a cara descubierta. Usted lleva la cabeza del cortejo. Lo demás es cosa nuestra.","Mado, Delegierte der Hafenarbeiter. Wir marschieren mit offenem Gesicht. Sie halten die Spitze des Zugs. Der Rest ist unsere Sache.","Mado, delegata dei portuali. Marciamo a viso scoperto. Lei tiene la testa del corteo. Il resto è affar nostro.","Mado, delegada dos estivadores. Marchamos de cara descoberta. Você segura a cabeça do cortejo. O resto é conosco.","Мадо, делегат докеров. Мы идём с открытыми лицами. Вы держите голову колонны. Остальное — наше дело.","我是 Mado，码头工人代表。我们公开露脸游行。队伍的最前面交给您。其余的是我们的事。","Mado، مندوبة عمّال الرصيف. نسير بوجوه مكشوفة. أنتم تتولّون رأس الموكب. والباقي شأننا."),
   o6:M2T("Voilà le cortège. Il avance seul, à son pas. Une machine en travers de sa tête, et il s'arrête.","There is the march. It moves on its own, at its own pace. One machine across its head, and it stops.","Ahí está el cortejo. Avanza solo, a su paso. Una máquina atravesada ante su cabeza, y se detiene.","Da ist der Zug. Er marschiert von allein, in seinem Tempo. Eine Maschine quer vor seiner Spitze, und er hält an.","Ecco il corteo. Avanza da solo, al suo passo. Una macchina di traverso davanti alla testa, e si ferma.","Aí está o cortejo. Avança sozinho, ao seu passo. Uma máquina atravessada à sua frente, e ele para.","Вот колонна. Она идёт сама, в своём темпе. Машина поперёк её головы — и она встаёт.","这就是游行队伍。它自己前进，按自己的步子。只要有一台机器横在队首，它就会停下。","هذا هو الموكب. يتقدّم وحده بخطوته. آلة واحدة في وجه رأسه، فيتوقّف."),
   o7:M2T("Chaque coup qu'il prend, ce sont des gens qui rentrent chez eux. La jauge, en haut : c'est eux.","Every blow it takes means people going home. The gauge at the top: that is them.","Cada golpe que recibe son personas que se vuelven a casa. El indicador de arriba: son ellas.","Jeder Schlag, den er einsteckt, schickt Menschen nach Hause. Die Anzeige oben: das sind sie.","Ogni colpo che subisce sono persone che tornano a casa. L'indicatore in alto: sono loro.","Cada golpe que ele leva são pessoas que voltam para casa. O medidor, no alto: são elas.","Каждый удар — это люди, которые идут домой. Шкала сверху — это они.","它每挨一下，就有人回家去了。上面的量表，就是他们。","كل ضربة يتلقّاها تعني أناسًا يعودون إلى بيوتهم. المؤشّر في الأعلى: هم أولئك."),
   o8:M2T("Le port est fermé par des grilles. Personne ne passe, ni eux ni nous. Les dockers ouvrent quand le cortège arrive.","The harbour is closed off by gates. Nobody gets through, neither them nor us. The dockers open up when the march arrives.","El puerto está cerrado con verjas. Nadie pasa, ni ellos ni nosotros. Los estibadores abren cuando llega el cortejo.","Der Hafen ist durch Tore abgesperrt. Niemand kommt durch, weder sie noch wir. Die Hafenarbeiter öffnen, wenn der Zug ankommt.","Il porto è chiuso da cancelli. Non passa nessuno, né loro né noi. I portuali aprono quando arriva il corteo.","O porto está fechado por portões. Ninguém passa, nem eles nem nós. Os estivadores abrem quando o cortejo chega.","Порт перекрыт воротами. Не пройдёт никто — ни они, ни мы. Докеры открывают, когда подходит колонна.","港口被几道闸门封住了。谁也过不去，他们不行，我们也不行。队伍一到，码头工人就会开门。","الميناء مغلق ببوابات. لا يعبر أحد، لا هم ولا نحن. يفتحها عمّال الرصيف حين يصل الموكب."),
-  o9:M2T("Leurs agents débarquent des barges, devant le cortège. Une corne de brume, une ancre rouge : c'est là.","Their agents come ashore from barges, ahead of the march. A foghorn, a red anchor: that is where.","Sus agentes desembarcan de barcazas, delante del cortejo. Una sirena de niebla, un ancla roja: ahí es.","Ihre Agenten gehen von Lastkähnen an Land, vor dem Zug. Ein Nebelhorn, ein roter Anker: dort.","I loro agenti sbarcano dalle chiatte, davanti al corteo. Una sirena da nebbia, un'ancora rossa: è lì.","Os agentes deles desembarcam de barcaças, à frente do cortejo. Uma buzina de nevoeiro, uma âncora vermelha: é ali.","Их агенты высаживаются с барж впереди колонны. Туманный горн, красный якорь — значит, там.","他们的特工从驳船上岸，就在队伍前方。一声雾角，一枚红色船锚：就是那里。","عملاؤهم ينزلون من الصنادل أمام الموكب. بوق ضباب ومرساة حمراء: هناك."),
+  o9:M2T("Leurs agents débarquent des barges, devant le cortège. Une corne de brume, une ancre rouge : c'est là.","Their agents come ashore from barges, ahead of the march. A foghorn, a red anchor: that is where.","Sus agentes desembarcan de barcazas, delante del cortejo. Una sirena de niebla, un ancla roja: ahí es.","Ihre Agenten gehen von Lastkähnen an Land, vor dem Zug. Ein Nebelhorn, ein roter Anker: dort.","I loro agenti sbarcano dalle chiatte, davanti al corteo. Una sirena da nebbia, un'ancora rossa: è lì.","Os agentes deles desembarcam de barcaças, à frente do cortejo. Uma buzina de nevoeiro, uma âncora vermelha: é ali.","Их агенты высаживаются с барж впереди колонны. Туманный горн, красный якорь — значит, там.","他们的特工从驳船上岸，就在队伍前方。一声雾角，一枚红色船锚：就是那里。","وكلاؤهم ينزلون من الصنادل أمام الموكب. بوق ضباب ومرساة حمراء: هناك."),
   o10:M2T("Au bout : Radio-Quai. Amenez le cortège au pied du mât. Avant midi, si on peut.","At the end: Radio-Quai. Bring the march to the foot of the mast. Before noon, if we can.","Al final: Radio-Quai. Lleve el cortejo hasta el pie del mástil. Antes del mediodía, si se puede.","Am Ende: Radio-Quai. Bringen Sie den Zug an den Fuß des Mastes. Vor Mittag, wenn es geht.","In fondo: Radio-Quai. Porti il corteo ai piedi dell'antenna. Prima di mezzogiorno, se possibile.","No fim: Radio-Quai. Leve o cortejo até o pé do mastro. Antes do meio-dia, se der.","В конце — Radio-Quai. Приведите колонну к подножию мачты. До полудня, если получится.","尽头就是 Radio-Quai。把队伍带到天线塔下。能赶在中午之前最好。","في الآخر: Radio-Quai. أوصلوا الموكب إلى قدم الصاري. قبل الظهر إن أمكن."),
   o11:M2T("En Tenir, nos troupes marchent devant lui : les lourds en tête, les tireurs derrière. À vous, commandant.","On Hold, our troops walk ahead of it: heavy units in front, shooters behind. Over to you, commander.","En Aguantar, nuestras tropas marchan delante: los pesados en cabeza, los tiradores detrás. Es suyo, comandante.","Auf Halten marschieren unsere Truppen vor ihm: die Schweren vorn, die Schützen dahinter. Sie haben das Kommando, Kommandant.","In Tieni, le nostre truppe marciano davanti: i pesanti in testa, i tiratori dietro. A lei, comandante.","Em Segurar, as nossas tropas marcham à frente: os pesados na frente, os atiradores atrás. É com você, comandante.","На «Держать» наши войска идут перед ней: тяжёлые впереди, стрелки позади. Дальше — ваше слово, командир.","在“坚守”下，我们的部队走在队伍前面：重装在前，射手在后。交给您了，指挥官。","على «تمسّك» تسير قواتنا أمامه: الثقيلون في المقدّمة والرماة خلفهم. الأمر لك أيها القائد."),
 };

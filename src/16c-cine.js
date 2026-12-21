@@ -293,7 +293,7 @@ function cineVig(w, h){
   const im = g.createImageData(w, h), d = im.data, r0 = h*0.35, r1 = h*0.95; let sd = 4242;
   for (let y=0;y<h;y++) for (let x=0;x<w;x++){
     const q = (Math.hypot(x-w/2, y-h/2) - r0)/(r1-r0), t = q<=0? 0 : q>=1? 1 : q;
-    sd = (sd*16807)%2147483647; const a = t*107 + (sd/2147483647 - 0.5);
+    sd = (sd*16807)%2147483647; const a = t*72 + (sd/2147483647 - 0.5);
     const o = (y*w+x)*4; d[o] = 40; d[o+1] = 24; d[o+2] = 10; d[o+3] = a<0? 0 : a>255? 255 : Math.round(a); }
   g.putImageData(im, 0, 0);
   return (CINE_VIG = c);
@@ -308,59 +308,6 @@ function cineGrain(g){
 function plateEnd(g, w, h){ g.restore();
   g.drawImage(cineVig(w, h), 0, 0);
   const pt = cineGrain(g); if (pt){ g.save(); g.globalAlpha = 0.04; g.fillStyle = pt; g.fillRect(0, 0, w, h); g.restore(); } }
-// trait d'encre légèrement tremblé entre des points [x,y,…] ; n = part du tracé déjà dessinée (0..1)
-function inkLine(g, pts, n, wd, col){
-  const m = pts.length/2; if (m<2) return; n = clamp(n==null? 1 : n, 0, 1); if (n<=0) return;
-  g.strokeStyle = col || '#1f1b17'; g.lineWidth = wd || 1.6; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.beginPath(); const last = (m-1)*n;
-  for (let i=0;i<m;i++){ if (i>Math.ceil(last)) break;
-    let x = pts[i*2], y = pts[i*2+1];
-    if (i>last){ const f = last-(i-1); x = lerp(pts[i*2-2], x, f); y = lerp(pts[i*2-1], y, f); }
-    const j = Math.sin(i*12.9+pts[0])*0.7; x += j; y += Math.cos(i*7.3+pts[1])*0.7;
-    i? g.lineTo(x,y) : g.moveTo(x,y); }
-  g.stroke();
-}
-// lavis : aplat d'encre diluée dans un polygone
-function inkWash(g, pts, col, a){ g.fillStyle = col || '#1f1b17'; g.globalAlpha = a==null? 0.18 : a; g.beginPath();
-  for (let i=0;i<pts.length;i+=2) i? g.lineTo(pts[i],pts[i+1]) : g.moveTo(pts[i],pts[i+1]); g.closePath(); g.fill(); g.globalAlpha = 1; }
-// hachures dans un rectangle (ombres)
-function inkHatch(g, x, y, w, h, step, col, a){ g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip(); g.strokeStyle = col || '#1f1b17'; g.globalAlpha = a==null? 0.3 : a; g.lineWidth = 0.8;
-  g.beginPath(); for (let k=-h; k<w; k+=step||5){ g.moveTo(x+k, y+h); g.lineTo(x+k+h, y); } g.stroke(); g.restore(); }
-// petit personnage à l'encre (silhouette) : pieds en (x,y), hauteur s ; arm = 0..1 : hauteur du bras levé ;
-// card = vrai : la main tient un carton de vote blanc au lieu d'une paume ouverte
-function inkFolk(g, x, y, s, col, arm, card){ g.fillStyle = col || '#1f1b17';
-  g.beginPath(); g.arc(x, y-s*0.86, s*0.13, 0, 6.283); g.fill();
-  g.beginPath(); g.moveTo(x-s*0.17, y-s*0.72); g.lineTo(x+s*0.17, y-s*0.72); g.lineTo(x+s*0.13, y-s*0.3); g.lineTo(x+s*0.16, y); g.lineTo(x+s*0.04, y);
-  g.lineTo(x, y-s*0.26); g.lineTo(x-s*0.04, y); g.lineTo(x-s*0.16, y); g.lineTo(x-s*0.13, y-s*0.3); g.closePath(); g.fill();
-  if (arm){ const ex = x+s*0.24, ey = y-s*(0.66+0.14*arm), hx = x+s*0.22, hy = y-s*(0.66+0.46*arm);     // épaule → coude → main
-    g.strokeStyle = g.fillStyle; g.lineWidth = s*0.08; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(x+s*0.14, y-s*0.66); g.lineTo(ex, ey); g.lineTo(hx, hy); g.stroke();
-    if (card){ const cw = s*0.2, ch = s*0.15; g.fillStyle = '#f4f1e8'; g.fillRect(hx-cw/2, hy-ch-s*0.02, cw, ch);   // carton de vote
-      g.strokeStyle = '#1f1b17'; g.lineWidth = Math.max(0.5, s*0.02); g.strokeRect(hx-cw/2, hy-ch-s*0.02, cw, ch); }
-    else { g.beginPath(); g.arc(hx, hy-s*0.04, s*0.06, 0, 6.283); g.fill(); } } }                          // paume ouverte
-
-// bipeur de poche (v1.17 : plus un moniteur) : boîtier arrondi, petit écran à cristaux, deux boutons, voyant, et le
-// CLIP DE CEINTURE qui dépasse derrière le haut. (x, y) = milieu du bas ; ws = largeur. Renvoie l'écran {x,y,w,h,cx,cy}
-// et le voyant {lx,ly,lr} : la planche y écrit son texte et allume le voyant.
-function inkPager(g, x, y, ws, o){
-  o = o || {}; const hs = ws*0.72, x0 = x-ws/2, y0 = y-hs, r = ws*0.08;
-  g.fillStyle = '#8f949a'; g.fillRect(x0+ws*0.58, y0-ws*0.06, ws*0.24, ws*0.1);                            // le clip, derrière
-  g.strokeStyle = '#1f1b17'; g.lineWidth = 1.2; g.strokeRect(x0+ws*0.58, y0-ws*0.06, ws*0.24, ws*0.1);
-  g.beginPath(); g.moveTo(x0+r, y0); g.lineTo(x0+ws-r, y0); g.quadraticCurveTo(x0+ws, y0, x0+ws, y0+r); g.lineTo(x0+ws, y);
-  g.lineTo(x0, y); g.lineTo(x0, y0+r); g.quadraticCurveTo(x0, y0, x0+r, y0); g.closePath();
-  g.fillStyle = o.body || '#23292b'; g.fill(); g.lineWidth = 2; g.stroke();
-  const sx = x0+ws*0.09, sy = y0+hs*0.12, sw = ws*0.82, sh = hs*0.5;
-  g.fillStyle = o.fill || '#9db79a'; g.fillRect(sx, sy, sw, sh); g.strokeStyle = '#0d1416'; g.lineWidth = 1.4; g.strokeRect(sx, sy, sw, sh);
-  g.fillStyle = '#4a5558'; g.fillRect(x0+ws*0.1, y0+hs*0.74, ws*0.2, hs*0.1); g.fillRect(x0+ws*0.34, y0+hs*0.74, ws*0.2, hs*0.1);
-  const lx = x0+ws*0.84, ly = y0+hs*0.79, lr = Math.max(1.8, ws*0.028);
-  g.fillStyle = o.led || 'rgba(11,111,168,0.3)'; g.beginPath(); g.arc(lx, ly, lr, 0, 6.283); g.fill();
-  return { x:sx, y:sy, w:sw, h:sh, cx:sx+sw/2, cy:sy+sh/2, lx, ly, lr, top:y0 };
-}
-// carnet de Sol posé à plat (vu de trois quarts) : deux pages, quelques lignes ; (x, y) = milieu de l'arête avant
-function inkNotebook(g, x, y, ws, n){
-  const hs = ws*0.09, x0 = x-ws/2, p = [x0,y, x0+ws*0.08,y-hs, x0+ws*0.92,y-hs, x0+ws,y];
-  inkWash(g, p, '#e9dfc6', 0.9); inkLine(g, p.concat(p.slice(0,2)), n, 2); inkLine(g, [x, y, x, y-hs], n, 1.2);
-  for (let i=0;i<2;i++){ inkLine(g, [x0+ws*0.14, y-hs*(0.3+0.3*i), x0+ws*0.44, y-hs*(0.3+0.3*i)], n, 0.9, '#8a7a5a'); inkLine(g, [x+ws*0.06, y-hs*(0.3+0.3*i), x+ws*0.36, y-hs*(0.3+0.3*i)], n, 0.9, '#8a7a5a'); } }
 // drone de la G·P·T : coque ovale, quatre bras à hélices, œil (voyant) ; (x, y) = centre
 function inkDrone(g, x, y, s, led, col){
   g.strokeStyle = col || '#1f1b17'; g.fillStyle = col || '#1f1b17'; g.lineWidth = Math.max(1, s*0.07); g.lineCap = 'round';
@@ -371,44 +318,9 @@ function inkDrone(g, x, y, s, led, col){
 
 function cinePortrait(id){
   const p = CINE_PORTRAITS[id]; if (!p) return null;
-  return fxSprite('CINEP_'+id, 128, 128, g => { g.scale(2,2); g.drawImage(cinePaper(), 0, 0, 64, 64); p(g);
+  return fxSprite('CINEP_'+id, 192, 192, g => { g.scale(3,3); g.drawImage(cinePaper(), 0, 0, 64, 64); g.save(); g.beginPath(); g.rect(0,0,64,64); g.clip(); p(g); g.restore();
     g.strokeStyle = '#1f1b17'; g.lineWidth = 1.5; g.strokeRect(0.75,0.75,62.5,62.5); });
 }
-// SOL : soixantaine, chignon gris, lunettes rondes, casque radio, foulard rouge
-CINE_PORTRAITS.sol = g => {
-  inkWash(g, [10,64, 14,50, 24,44, 40,44, 50,50, 54,64], '#3d4a3a', 0.85);                       // vareuse
-  inkWash(g, [22,46, 32,54, 42,46, 40,42, 24,42], '#c42a1c', 0.95);                              // foulard
-  g.fillStyle = '#e2c4a2'; g.beginPath(); g.ellipse(32, 28, 11, 13.5, 0, 0, 6.283); g.fill();     // visage
-  g.fillStyle = '#b9b4ac'; g.beginPath(); g.ellipse(32, 17, 12.5, 7.5, 0, 3.14, 6.283); g.fill(); // cheveux
-  g.beginPath(); g.arc(41, 12, 5, 0, 6.283); g.fill();                                           // chignon
-  inkLine(g, [21,20, 24,14, 32,11, 40,14, 43,20], 1, 1.2);
-  g.strokeStyle = '#1f1b17'; g.lineWidth = 1.2;
-  g.beginPath(); g.arc(27, 28, 4, 0, 6.283); g.stroke(); g.beginPath(); g.arc(37, 28, 4, 0, 6.283); g.stroke();   // lunettes
-  g.beginPath(); g.moveTo(31,28); g.lineTo(33,28); g.stroke();
-  g.fillStyle = '#1f1b17'; g.fillRect(26,27.4,1.6,1.6); g.fillRect(36,27.4,1.6,1.6);
-  inkLine(g, [28,36, 32,37.4, 36,36], 1, 1.1);                                                    // bouche
-  inkLine(g, [24,33, 26,35], 1, 0.7); inkLine(g, [40,33, 38,35], 1, 0.7);                         // rides
-  g.strokeStyle = '#1f1b17'; g.lineWidth = 2.2; g.beginPath(); g.arc(32, 22, 13.5, 3.5, 5.9); g.stroke();          // arceau du casque
-  g.fillStyle = '#1f1b17'; g.fillRect(17,23,4.5,9); g.fillRect(42.5,23,4.5,9);                    // écouteurs
-  inkLine(g, [19,32, 20,38, 26,40], 1, 1.1); g.beginPath(); g.arc(27, 40, 1.8, 0, 6.283); g.fill();                // micro
-};
-// 55 (Kassandre) : un bipeur, deux chiffres sur un écran à cristaux
-CINE_PORTRAITS.k55 = g => {
-  g.fillStyle = '#23292b'; g.fillRect(9,16,46,34); g.fillStyle = '#31393c'; g.fillRect(9,16,46,5);
-  g.fillStyle = '#9db79a'; g.fillRect(14,24,36,17);
-  g.fillStyle = 'rgba(20,40,24,0.14)'; for (let y=25;y<41;y+=2) g.fillRect(14,y,36,1);
-  g.fillStyle = '#1b2a1c'; g.font = '700 15px "Courier New",monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('55', 32, 33);
-  g.fillStyle = '#0b6fa8'; g.beginPath(); g.arc(49, 45.5, 1.6, 0, 6.283); g.fill();
-  g.fillStyle = '#4a5558'; g.fillRect(14,44,10,3); g.fillRect(27,44,10,3);
-  inkLine(g, [20,16, 20,9, 24,9], 1, 1.4);
-};
-// « NOUS » : la Singularité — un cercle vide, parfaitement régulier, sur fond de trame
-CINE_PORTRAITS.nous = g => {
-  g.fillStyle = '#dfe6ea'; g.fillRect(0,0,64,64);
-  g.fillStyle = 'rgba(40,60,80,0.16)'; for (let y=2;y<64;y+=4) for (let x=(y%8? 2:4); x<64; x+=4) g.fillRect(x,y,1.2,1.2);
-  g.strokeStyle = '#26323c'; g.lineWidth = 3; g.beginPath(); g.arc(32,32,15,0,6.283); g.stroke();
-  g.lineWidth = 1; g.beginPath(); g.arc(32,32,21,0,6.283); g.stroke();
-};
 
 /* ---------- rendu (espace écran, par-dessus le monde ; remplace le HUD pendant la scène) ---------- */
 function drawCine(){

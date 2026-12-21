@@ -418,7 +418,7 @@ function drawHUD(){
   ctx.fillText('👥 '+unitTotal(p)+'/'+p.cap+(qn? ' ⏳'+qn:''), RX, 13);
   // ligne 2 : ennemi (couleur faction) puis difficulté (gris), tous deux calés à droite
   ctx.font='9.5px '+UI_TYPE; ctx.fillStyle=DESK_DIM;
-  const diffTxt = tr('diff_'+game.diff).toUpperCase();
+  const diffTxt = game.net? '' : tr('diff_'+game.diff).toUpperCase();   // en ligne : pas de difficulté
   ctx.fillText(diffTxt, RX, 28);
   const dw = ctx.measureText(diffTxt).width;
   ctx.font=HF(11); ctx.fillStyle=game.e.fac.accent;
@@ -649,7 +649,7 @@ function drawUnitCard(b){
   paperChip(b.x, b.y, b.w, b.h, pal, ok? null : pal.dull);
   ctx.fillStyle = cat; ctx.globalAlpha = A0*(ok? 1 : 0.55); ctx.fillRect(b.x, b.y, b.w, 3); ctx.globalAlpha = A0;   // onglet de vocation
   if (ok){ ctx.strokeStyle = pal.ink; ctx.lineWidth = 1; ctx.strokeRect(b.x+0.5, b.y+0.5, b.w-1, b.h-1); }
-  // nom : une taille commune aux six cartes ; deux lignes pour les noms trop longs (« Guérisseur solaire »), jamais écrasés
+  // nom : une taille commune aux six cartes ; deux lignes pour les noms trop longs (« Médic de barricade »), jamais écrasés
   // téléphone (compact) : une seule ligne, la plus grande taille lisible qui tient (≥ 9 px réels), tronquée par « … » au-delà
   const compact = uiK()<1;
   const name = lUnit(p.facKey, role.key, p.era), NL = compact? null : unitNameLayout(p, b.w-8);
