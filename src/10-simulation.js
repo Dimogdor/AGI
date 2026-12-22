@@ -781,7 +781,6 @@ function update(dt){
   game.t += dt;
   if (game.boomAt!==undefined && game.t>=game.boomAt){ game.boomAt = undefined; sfxAt('boom', WORLD/2); }   // détonation de la Bombe H
   const p=game.p, e=game.e, d=game.d;
-  if (CHEAT.god){ p.hp=p.maxhp; for (const u of p.units) u.hp=u.maxhp; }   // MODE TRICHE : base + troupes du joueur invincibles
   // comeback RENFORCÉ : le camp qui perd produit nettement plus, recharge son ultime plus
   // vite, frappe plus fort (combatBuff) et encaisse un peu mieux.
   const lp = losing01(p), le = losing01(e);

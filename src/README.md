@@ -31,7 +31,7 @@ de concaténation = l'ordre d'origine, donc le comportement est identique.
 | `03c-music.js` | thèmes de campagne joués aux instruments échantillonnés (`m_night`… `e_ash`), ritournelles ; refaire les sons : `tools/audio/build.py`, banc : `tools/test-audio.mjs` |
 | `04-data.js` | données : `ROLES`, `BUILDS`, `FACTIONS`, ères |
 | `05-state.js` | variables d'état globales |
-| `06-cheat.js` | mode triche (dev — à retirer avant release) |
+| `06-carte.js` | état de l'intro, habillage fixe de la carte (arbres, rochers) |
 | `07-decor.js` | habillage des cartes (décor non-interactif) |
 | `08-actions.js` | actions joueur : recruter, bâtir, ordres, pouvoirs |
 | `09-ai.js` | IA adverse |

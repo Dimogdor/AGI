@@ -57,7 +57,14 @@
 - Audit du code : 21 défauts corrigés (jeu sans audio, tutoriel en chinois et étapes bloquantes, victoire par abandon en ligne…),
   test durable `tools/test-bugs-v120.mjs`.
 
+## Fait — v1.20.1
+- Mode triche de développement retiré du jeu (décision de l'auteur).
+
 ## À venir
+- **Signature Android** : ajouter `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` dans les secrets GitHub (PUBLIER.md, étape 1), puis relancer
+  la construction. Les fichiers produits jusqu'ici par la CI ne sont pas signés : Google Play les refuse.
+- **À décider par l'auteur avant la sortie publique** : adresse e-mail de contact visible dans le menu (`21-menu.js`).
+- Cohérence : inscriptions des décors encore en français dans les autres langues ; quelques noms d'unités russes coupés sur petit téléphone.
 - Refonte audio finale (voix procédurales à l'accent correct, répliques réécrites) — à la demande de l'auteur. Pistes proposées :
   ElevenLabs (voix natives 9 langues, émotions), OpenAI gpt-4o-mini-tts, Google/Azure, Chatterbox (libre) ; test d'écoute à l'aveugle d'abord.
 - Second avis de Fable (conseiller) quand il sera disponible.

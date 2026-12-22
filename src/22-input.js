@@ -1,7 +1,7 @@
 /* ================= CLAVIER ================= */
 const kdown = new Set();
 // attribution d'une touche (menu PARAMÈTRES) : Échap annule (sauf pour l'action « menu ⚙ »
-// elle-même), F8/F9 sont réservées, et une touche déjà utilisée par une autre action est
+// elle-même), F8 est réservée, et une touche déjà utilisée par une autre action est
 // ÉCHANGÉE — avant, deux actions pouvaient partager une touche et la seconde ne marchait plus.
 function assignKey(k, code){
   if (RESERVED_KEYS[code]) return false;
@@ -19,9 +19,7 @@ window.addEventListener('keydown', e=>{
     return;
   }
   kdown.add(e.code);
-  cheatFeed(e);                                                         // séquence secrète du mode triche (dev)
   if (e.code==='F8'){ PERF.on=!PERF.on; e.preventDefault(); return; }   // profileur perf (diagnostic)
-  if (e.code==='F9' && CHEAT.unlocked && !(game && game.net)){ CHEAT.open=!CHEAT.open; e.preventDefault(); return; }   // panneau de triche (hors ligne)
   if (intro>=0){
     if (e.code==='Escape') finishIntro(); else advanceIntro();
     e.preventDefault(); return;
@@ -255,10 +253,6 @@ function finishLasso(){
 function handleTap(sx, sy, shift, opts){
   if (!game) return;
   if (game.over) return;
-  // MODE TRICHE (dev) : le panneau capte les clics en priorité tant qu'il est ouvert
-  if (CHEAT.unlocked && CHEAT.open && CHEAT.rects && !game.net){
-    for (const r of CHEAT.rects) if (inRect(sx,sy,r)){ cheatAction(r.k); return; }
-  }
   // proposition de vitesse reçue (en ligne) : modal Oui/Non prioritaire
   if (speedVote){
     if (speedVote.rects) for (const r of speedVote.rects) if (inRect(sx,sy,r)){ castSpeedVote(r.ok); sfx('sel'); return; }
