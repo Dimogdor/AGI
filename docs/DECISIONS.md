@@ -46,3 +46,5 @@
   détailler sans coût par image. Règles : BIBLE §10.
 - **2026-12 · Noms (v1.20)** : une unité, une ère, un lieu = un seul nom par langue, partout (jeu, guide, tutoriel, campagne, boutique).
   Les répliques déjà enregistrées ne changent pas (voix gelées), sauf une, devenue muette.
+- **2026-12 · Avant la sortie publique (auteur)** : mode triche retiré (v1.20.1) ; l'adresse e-mail de contact du menu est **conservée** dans le jeu,
+  en connaissance de cause. Elle reste privée partout ailleurs (services externes, documents, journaux).
