@@ -264,40 +264,8 @@ function loop(now){
   try { render(dt); }
   catch(err){ for (let i=0;i<40;i++) ctx.restore(); ctx.setTransform(SCALE,0,0,SCALE,0,0); console.error(err); }   // pile vidée : sinon un clip resté ouvert rogne toutes les images suivantes
   if (PERF.on){ PERF.rend += (performance.now()-PERF.t0 - PERF.rend)*0.15; drawPerfHud(); }
-  if (CHEAT.unlocked && CHEAT.open && game && !game.over && !game.net) drawCheatPanel();
   if (WARMQ.length) warmTick(2);           // préchauffe étalée des sprites (voir prewarmSprites)
   requestAnimationFrame(loop);
-}
-// MODE TRICHE (dev) — panneau d'actions de test, n'apparaît qu'une fois déverrouillé
-function drawCheatPanel(){
-  ctx.setTransform(SCALE,0,0,SCALE,0,0);
-  const items = [
-    {k:'res',     l:'💰 +10000 ressources'},
-    {k:'xp',      l:'✦ +2000 XP'},
-    {k:'evolve',  l:'⚡ Évoluer (ère +1)'},
-    {k:'special', l:'✸ Pouvoir prêt'},
-    {k:'hero',    l:'🦸 Héros dispo + ressources'},
-    {k:'mature',  l:'🌾 Fermes au régime max (×3)'},
-    {k:'wave',    l:'☠ Vague ennemie (+5)'},
-    {k:'god',     l:(CHEAT.god?'🛡 GOD: ON':'🛡 GOD: OFF')},
-    {k:'win',     l:'🏆 Gagner (base ennemie)'},
-  ];
-  const pw=192, rh=24, pad=8, ph=pad*2+18+items.length*rh;
-  const px=W-pw-10, py=64;
-  ctx.fillStyle='rgba(14,8,16,0.94)'; rr(px,py,pw,ph,7); ctx.fill();
-  ctx.strokeStyle='#ff5af0'; ctx.lineWidth=1.4; rr(px,py,pw,ph,7); ctx.stroke();
-  ctx.textAlign='left'; ctx.font=HF(11); ctx.fillStyle='#ff9bf0';
-  ctx.fillText('★ TRICHE (DEV) — F9', px+pad, py+pad+8);
-  CHEAT.rects = [];
-  for (let i=0;i<items.length;i++){
-    const it=items[i], y=py+pad+16+i*rh;
-    const on = it.k==='god' && CHEAT.god;
-    ctx.fillStyle = on? 'rgba(255,90,240,0.22)':'rgba(255,255,255,0.06)';
-    rr(px+pad, y, pw-pad*2, rh-4, 4); ctx.fill();
-    ctx.fillStyle = '#f0d8f0'; ctx.font=HF(11);
-    ctx.fillText(it.l, px+pad+8, y+(rh-4)/2+1);
-    CHEAT.rects.push({x:px+pad, y, w:pw-pad*2, h:rh-4, k:it.k});
-  }
 }
 // overlay de diagnostic perf (coin haut-gauche) — n'apparaît que si PERF.on
 function drawPerfHud(){

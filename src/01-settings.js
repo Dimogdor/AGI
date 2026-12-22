@@ -3,8 +3,8 @@ const DEFKEYS = { buy1:'Digit1', buy2:'Digit2', buy3:'Digit3', buy4:'Digit4', bu
   evolve:'KeyE', special:'Space', charge:'KeyC', hold:'KeyV', retreat:'KeyB', formation:'KeyG',
   follow:'KeyF', left:'ArrowLeft', right:'ArrowRight', zoomin:'Equal', zoomout:'Minus',
   capup:'KeyU', repairall:'KeyR', hero:'KeyH', herostance:'KeyJ', softpause:'KeyP', pause:'Escape' };
-// touches réservées (profileur F8, panneau dev F9) : jamais attribuables à une action
-const RESERVED_KEYS = { F8:1, F9:1 };
+// touches réservées (profileur F8) : jamais attribuable à une action
+const RESERVED_KEYS = { F8:1 };
 const LANG_CODES = ['fr','en','es','de','it','pt','ru','zh','ar'];
 // libellés des touches : traduits (clés key_*, voir 02-i18n.js) — fonction plutôt que
 // table statique pour toujours refléter la langue courante, y compris après un changement.

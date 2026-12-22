@@ -1,6 +1,6 @@
 # Avancement — v1.20 (mis à jour par l'orchestrateur à chaque étape)
 
-Branche de travail : `claude/age-of-war-online-balance-xn6ump` · v1.20.0 livrée (cd02acf, PR #62). **À faire par l'auteur** : ajouter les deux secrets de signature Android (PUBLIER.md, étape 1) — sans eux Google Play refuse le fichier. Prochaine étape : choix de l'auteur pour des voix plus naturelles (test d'écoute proposé) ; restes dans ROADMAP.
+Branche de travail : `claude/age-of-war-online-balance-xn6ump` · v1.20.0 livrée (cd02acf, PR #62) ; v1.20.1 (mode triche retiré) en livraison, PR #63. **À faire par l'auteur** : ajouter les deux secrets de signature Android (PUBLIER.md, étape 1) — sans eux Google Play refuse le fichier. Prochaine étape : choix de l'auteur pour des voix plus naturelles (test d'écoute proposé) ; restes dans ROADMAP.
 Audits : `docs/audit/` (BUGS, VISUEL, LORE-CHRONO, FACTIONS). Arbitrages de l'auteur : `docs/DECISIONS.md`.
 **Audio et voix gelés** jusqu'à la version finale.
 
